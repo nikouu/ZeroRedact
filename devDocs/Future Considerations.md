@@ -11,3 +11,5 @@ Possible ideas and todos to come back to.
 1. Investigate each `.Fill('*')` call to see if overwriting redaction characters in the buffer can be removed.
 1. In `CreateFirstHalfStringRedaction` look at possible improvements via https://source.dot.net/#Microsoft.Extensions.Compliance.Abstractions/Redaction/Redactor.cs,41
 1. Investigate splitting `CreateFullRedactionWithSymbols` into ASCII and Unicode variants so network/card callers can use `char.IsAsciiLetterOrDigit` while `StringRedaction.IgnoreSymbols` keeps `char.IsLetterOrDigit`
+1. Investigate replacing `char.IsDigit`/`char.IsLetterOrDigit` with `char.IsAsciiDigit`/`char.IsAsciiLetterOrDigit` in redaction methods to avoid Unicode table lookups. Requires validators to reject non-ASCII input first?
+1. Investigate `Unsafe.Add` ref iteration in `string.Create` callback loops to bypass potential bounds checks on `outputBuffer[i]`
