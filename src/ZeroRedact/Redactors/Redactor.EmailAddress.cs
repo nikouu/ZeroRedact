@@ -176,8 +176,7 @@ namespace ZeroRedact
                 var secondHalfDomainIndex = finalAtIndex + halfDomain;
 
                 username[..secondHalfUsernameIndex].CopyTo(outputBuffer);
-                outputBuffer[secondHalfUsernameIndex..finalAtIndex].Fill(state.RedactionCharacter);
-                outputBuffer[finalAtIndex..secondHalfDomainIndex].Fill(state.RedactionCharacter);
+                outputBuffer[secondHalfUsernameIndex..secondHalfDomainIndex].Fill(state.RedactionCharacter);
                 domain[halfDomain..].CopyTo(outputBuffer[secondHalfDomainIndex..]);
             });
 

@@ -10,3 +10,4 @@ Possible ideas and todos to come back to.
 1. Improve `CreateDateRedaction(DateOnly date, ReadOnlySpan<char> formatCharacters, char redactionCharacter)` to be less "magic number"y with formatCharacters
 1. Investigate each `.Fill('*')` call to see if overwriting redaction characters in the buffer can be removed.
 1. In `CreateFirstHalfStringRedaction` look at possible improvements via https://source.dot.net/#Microsoft.Extensions.Compliance.Abstractions/Redaction/Redactor.cs,41
+1. Investigate splitting `CreateFullRedactionWithSymbols` into ASCII and Unicode variants so network/card callers can use `char.IsAsciiLetterOrDigit` while `StringRedaction.IgnoreSymbols` keeps `char.IsLetterOrDigit`
