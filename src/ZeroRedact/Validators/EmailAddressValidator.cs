@@ -4,17 +4,15 @@
     {
         public static bool IsValidForRedaction(ReadOnlySpan<char> email)
         {
-            // Use SIMD-optimized operations
-            var atCount = email.Count('@');
-            if (atCount < 1)
+            var finalAtIndex = email.LastIndexOf('@');
+            if (finalAtIndex < 1)
             {
                 return false;
             }
 
-            var finalAtIndex = email.LastIndexOf('@');
+            
             var finalDotIndex = email.LastIndexOf('.');
-
-            if (finalDotIndex == -1 || finalAtIndex == 0)
+            if (finalDotIndex == -1)
             {
                 return false;
             }
