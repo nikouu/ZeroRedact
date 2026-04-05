@@ -73,9 +73,13 @@ namespace ZeroRedact
             {
                 var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
 
-                var lastColon = input.LastIndexOf(':');
+                var lastSeparator = input.LastIndexOf(':');
+                if (lastSeparator == -1)
+                {
+                    lastSeparator = input.LastIndexOf('-');
+                }
 
-                for (int i = 0; i < lastColon; i++)
+                for (int i = 0; i < lastSeparator; i++)
                 {
                     if (char.IsLetterOrDigit(input[i]))
                     {
@@ -87,7 +91,7 @@ namespace ZeroRedact
                     }
                 }
 
-                input[lastColon..].CopyTo(outputBuffer[lastColon..]);
+                input[lastSeparator..].CopyTo(outputBuffer[lastSeparator..]);
             });
 
             return result;
