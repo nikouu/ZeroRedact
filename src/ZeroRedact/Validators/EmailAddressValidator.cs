@@ -30,7 +30,8 @@
                 }
             }
 
-            if (atCount < 1 || finalDotIndex == -1 || finalAtIndex == -1 || finalAtIndex == 0)
+            // False if no @ sign, or dot isn't in the domain after @ sign, or if @ is the first character (no username)
+            if (atCount < 1 || finalDotIndex < finalAtIndex || finalAtIndex == -1 || finalAtIndex == 0)
             {
                 return false;
             }

@@ -7,6 +7,7 @@
         {
             yield return new object[] { "", "" };
             yield return new object[] { "email@example.com", "*****************" };
+            yield return new object[] { "john.smith@companyname", "********" };
             yield return new object[] { "firstname.lastname@example.com", "******************************" };
             yield return new object[] { "email@subdomain.example.com", "***************************" };
             yield return new object[] { "firstname+lastname@example.com", "******************************" };
@@ -56,6 +57,7 @@
         {
             yield return new object[] { "", "" };
             yield return new object[] { "email@example.com", "********" };
+            yield return new object[] { "john.smith@companyname", "********" };
             yield return new object[] { "firstname.lastname@example.com", "********" };
             yield return new object[] { "email@subdomain.example.com", "********" };
             yield return new object[] { "firstname+lastname@example.com", "********" };
@@ -105,6 +107,7 @@
         {
             yield return new object[] { "", "" };
             yield return new object[] { "email@example.com", "*****@*******.***" };
+            yield return new object[] { "john.smith@companyname", "********" };
             yield return new object[] { "firstname.lastname@example.com", "******************@*******.***" };
             yield return new object[] { "email@subdomain.example.com", "*****@*****************.***" };
             yield return new object[] { "firstname+lastname@example.com", "******************@*******.***" };
@@ -154,6 +157,7 @@
         {
             yield return new object[] { "", "" };
             yield return new object[] { "email@example.com", "*****@example.com" };
+            yield return new object[] { "john.smith@companyname", "********" };
             yield return new object[] { "firstname.lastname@example.com", "******************@example.com" };
             yield return new object[] { "email@subdomain.example.com", "*****@subdomain.example.com" };
             yield return new object[] { "firstname+lastname@example.com", "******************@example.com" };
@@ -203,6 +207,7 @@
         {
             yield return new object[] { "", "" };
             yield return new object[] { "email@example.com", "***il@example.com" };
+            yield return new object[] { "john.smith@companyname", "********" };
             yield return new object[] { "firstname.lastname@example.com", "*********.lastname@example.com" };
             yield return new object[] { "email@subdomain.example.com", "***il@subdomain.example.com" };
             yield return new object[] { "firstname+lastname@example.com", "*********+lastname@example.com" };
@@ -252,6 +257,7 @@
         {
             yield return new object[] { "", "" };
             yield return new object[] { "email@example.com", "em*********le.com" };
+            yield return new object[] { "john.smith@companyname", "********" };
             yield return new object[] { "firstname.lastname@example.com", "firstname***************le.com" };
             yield return new object[] { "email@subdomain.example.com", "em**************example.com" };
             yield return new object[] { "firstname+lastname@example.com", "firstname***************le.com" };
@@ -301,6 +307,7 @@
         {
             yield return new object[] { "", "" };
             yield return new object[] { "email@example.com", "e***l@example.com" };
+            yield return new object[] { "john.smith@companyname", "********" };
             yield return new object[] { "firstname.lastname@example.com", "f****************e@example.com" };
             yield return new object[] { "email@subdomain.example.com", "e***l@subdomain.example.com" };
             yield return new object[] { "firstname+lastname@example.com", "f****************e@example.com" };
@@ -350,6 +357,7 @@
         {
             yield return new object[] { "", "" };
             yield return new object[] { "email@example.com", "e****@e******.com" };
+            yield return new object[] { "john.smith@companyname", "********" };
             yield return new object[] { "firstname.lastname@example.com", "f*****************@e******.com" };
             yield return new object[] { "email@subdomain.example.com", "e****@s****************.com" };
             yield return new object[] { "firstname+lastname@example.com", "f*****************@e******.com" };
