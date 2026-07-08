@@ -125,6 +125,17 @@ namespace ZeroRedact
                         }
                     }
 
+                    // Fewer than four digits in total: redact every digit (preserving non-digits)
+                    if (lastFourCount < 4)
+                    {
+                        for (int i = 0; i < input.Length; i++)
+                        {
+                            outputBuffer[i] = char.IsDigit(input[i]) ? state.RedactionCharacter : input[i];
+                        }
+
+                        return;
+                    }
+
                     // Deal with remaining
                     for (int i = 0; i < lastFourFinalIndex; i++)
                     {
