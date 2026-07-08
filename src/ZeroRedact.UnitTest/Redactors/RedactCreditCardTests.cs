@@ -102,6 +102,9 @@
             yield return new object[] { "4111 1111 1111 1", "**** **** *111 1" };
             yield return new object[] { "4111-1111-1111-1", "****-****-*111-1" };
 
+            yield return new object[] { "1234 5678 9012 3456 789", "**** **** **** ***6 789" };
+            yield return new object[] { "1234-5678-90", "********" };
+
             yield return new object[] { "2023/06/15", "********" };
             yield return new object[] { "email@example.com", "********" };
             yield return new object[] { "100.100.100.100", "********" };
