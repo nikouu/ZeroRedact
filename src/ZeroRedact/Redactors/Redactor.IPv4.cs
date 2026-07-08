@@ -66,37 +66,39 @@ namespace ZeroRedact
 
         private static unsafe string CreateShowLastOctetRedaction(ReadOnlySpan<char> ipv4Address, char redactionCharacter)
         {
-            ref var valueRef = ref MemoryMarshal.GetReference(ipv4Address);
-            var valuePtr = (IntPtr)Unsafe.AsPointer(ref valueRef);
-
-            var redactorState = new RedactorState
+            // The input must be pinned for the duration of string.Create: its allocation can trigger a
+            // GC that would otherwise move the underlying string, leaving the captured pointer dangling.
+            fixed (char* valuePtr = ipv4Address)
             {
-                StartPointer = valuePtr,
-                RedactionCharacter = redactionCharacter
-            };
-
-            var result = string.Create(ipv4Address.Length, redactorState, static (outputBuffer, state) =>
-            {
-                var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
-
-                var lastDot = input.LastIndexOf('.');
-
-                for (int i = 0; i < lastDot; i++)
+                var redactorState = new RedactorState
                 {
-                    if (char.IsDigit(input[i]))
-                    {
-                        outputBuffer[i] = state.RedactionCharacter;
-                    }
-                    else
-                    {
-                        outputBuffer[i] = input[i];
-                    }
-                }
+                    StartPointer = (IntPtr)valuePtr,
+                    RedactionCharacter = redactionCharacter
+                };
 
-                input[lastDot..].CopyTo(outputBuffer[lastDot..]);
-            });
+                var result = string.Create(ipv4Address.Length, redactorState, static (outputBuffer, state) =>
+                {
+                    var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
 
-            return result;
+                    var lastDot = input.LastIndexOf('.');
+
+                    for (int i = 0; i < lastDot; i++)
+                    {
+                        if (char.IsDigit(input[i]))
+                        {
+                            outputBuffer[i] = state.RedactionCharacter;
+                        }
+                        else
+                        {
+                            outputBuffer[i] = input[i];
+                        }
+                    }
+
+                    input[lastDot..].CopyTo(outputBuffer[lastDot..]);
+                });
+
+                return result;
+            }
         }
     }
 }

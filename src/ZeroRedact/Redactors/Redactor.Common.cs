@@ -57,86 +57,90 @@ namespace ZeroRedact
 
         private static unsafe string CreateFullRedactionWithSymbols(ReadOnlySpan<char> input, char redactionCharacter)
         {
-            ref var valueRef = ref MemoryMarshal.GetReference(input);
-            var valuePtr = (IntPtr)Unsafe.AsPointer(ref valueRef);
-
-            var redactorState = new RedactorState
+            // The input must be pinned for the duration of string.Create: its allocation can trigger a
+            // GC that would otherwise move the underlying string, leaving the captured pointer dangling.
+            fixed (char* valuePtr = input)
             {
-                StartPointer = valuePtr,
-                RedactionCharacter = redactionCharacter
-            };
-
-            var result = string.Create(input.Length, redactorState, static (outputBuffer, state) =>
-            {
-                var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
-
-                for (int i = 0; i < input.Length; i++)
+                var redactorState = new RedactorState
                 {
-                    if (char.IsLetterOrDigit(input[i]))
-                    {
-                        outputBuffer[i] = state.RedactionCharacter;
-                    }
-                    else
-                    {
-                        outputBuffer[i] = input[i];
-                    }
-                }
-            });
+                    StartPointer = (IntPtr)valuePtr,
+                    RedactionCharacter = redactionCharacter
+                };
 
-            return result;
+                var result = string.Create(input.Length, redactorState, static (outputBuffer, state) =>
+                {
+                    var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
+
+                    for (int i = 0; i < input.Length; i++)
+                    {
+                        if (char.IsLetterOrDigit(input[i]))
+                        {
+                            outputBuffer[i] = state.RedactionCharacter;
+                        }
+                        else
+                        {
+                            outputBuffer[i] = input[i];
+                        }
+                    }
+                });
+
+                return result;
+            }
         }
 
         private static unsafe string CreateShowLastFourDigitRedaction(ReadOnlySpan<char> input, char redactionCharacter)
         {
-            ref var valueRef = ref MemoryMarshal.GetReference(input);
-            var valuePtr = (IntPtr)Unsafe.AsPointer(ref valueRef);
-
-            var redactorState = new RedactorState
+            // The input must be pinned for the duration of string.Create: its allocation can trigger a
+            // GC that would otherwise move the underlying string, leaving the captured pointer dangling.
+            fixed (char* valuePtr = input)
             {
-                StartPointer = valuePtr,
-                RedactionCharacter = redactionCharacter
-            };
-
-            var result = string.Create(input.Length, redactorState, static (outputBuffer, state) =>
-            {
-                var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
-
-                // Deal with last four
-                var lastFourCount = 0;
-                var lastFourFinalIndex = 0;
-                for (int i = input.Length - 1; i >= 0; i--)
+                var redactorState = new RedactorState
                 {
-                    if (char.IsDigit(input[i]))
+                    StartPointer = (IntPtr)valuePtr,
+                    RedactionCharacter = redactionCharacter
+                };
+
+                var result = string.Create(input.Length, redactorState, static (outputBuffer, state) =>
+                {
+                    var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
+
+                    // Deal with last four
+                    var lastFourCount = 0;
+                    var lastFourFinalIndex = 0;
+                    for (int i = input.Length - 1; i >= 0; i--)
                     {
-                        lastFourCount++;
-                        outputBuffer[i] = input[i];
-                        if (lastFourCount == 4)
+                        if (char.IsDigit(input[i]))
                         {
-                            lastFourFinalIndex = i;
-                            break;
+                            lastFourCount++;
+                            outputBuffer[i] = input[i];
+                            if (lastFourCount == 4)
+                            {
+                                lastFourFinalIndex = i;
+                                break;
+                            }
+                        }
+                        else
+                        {
+                            outputBuffer[i] = input[i];
                         }
                     }
-                    else
-                    {
-                        outputBuffer[i] = input[i];
-                    }
-                }
 
-                // Deal with remaining 
-                for (int i = 0; i < lastFourFinalIndex; i++)
-                {
-                    if (char.IsDigit(input[i]))
+                    // Deal with remaining
+                    for (int i = 0; i < lastFourFinalIndex; i++)
                     {
-                        outputBuffer[i] = state.RedactionCharacter;
+                        if (char.IsDigit(input[i]))
+                        {
+                            outputBuffer[i] = state.RedactionCharacter;
+                        }
+                        else
+                        {
+                            outputBuffer[i] = input[i];
+                        }
                     }
-                    else
-                    {
-                        outputBuffer[i] = input[i];
-                    }
-                }
-            });
+                });
 
-            return result;
+                return result;
+            }
         }
     }
 }
