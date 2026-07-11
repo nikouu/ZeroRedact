@@ -1,0 +1,285 @@
+{
+   "Title":"ZeroRedact.Benchmark.Validators.PhoneNumberValidatorBenchmarks-20260711-174219",
+   "HostEnvironmentInfo":{
+      "BenchmarkDotNetCaption":"BenchmarkDotNet",
+      "BenchmarkDotNetVersion":"0.15.8",
+      "OsVersion":"Windows 11 (10.0.26200.8655/25H2/2025Update/HudsonValley2)",
+      "ProcessorName":"Intel Core Ultra 7 265KF",
+      "PhysicalProcessorCount":1,
+      "PhysicalCoreCount":20,
+      "LogicalCoreCount":20,
+      "RuntimeVersion":".NET 10.0.5 (10.0.5, 10.0.526.15411)",
+      "Architecture":"X64",
+      "HasAttachedDebugger":false,
+      "HasRyuJit":true,
+      "Configuration":"RELEASE",
+      "DotNetCliVersion":"10.0.300-preview.0.26177.108",
+      "ChronometerFrequency":{
+         "Hertz":10000000
+      },
+      "HardwareTimerKind":"Unknown"
+   },
+   "Benchmarks":[
+      {
+         "DisplayInfo":"PhoneNumberValidatorBenchmarks.ValidatePhoneNumber: DefaultJob [phoneNumber=+1 (555) 123-4567]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"PhoneNumberValidatorBenchmarks",
+         "Method":"ValidatePhoneNumber",
+         "MethodTitle":"ValidatePhoneNumber",
+         "Parameters":"phoneNumber=+1 (555) 123-4567",
+         "FullName":"ZeroRedact.Benchmark.Validators.PhoneNumberValidatorBenchmarks.ValidatePhoneNumber(phoneNumber: \"+1 (555) 123-4567\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               4.113795608282089,4.114628583192825,4.175805300474167,4.106888920068741,4.108697921037674,4.125017672777176,4.134640842676163,4.129010438919067,4.169970750808716,4.117003083229065,4.116998612880707,4.14014607667923,4.1405633091926575,4.1189588606357574
+            ],
+            "N":14,
+            "Min":4.106888920068741,
+            "LowerFence":4.079898074269295,
+            "Q1":4.115221090614796,
+            "Median":4.121988266706467,
+            "Mean":4.129437570061002,
+            "Q3":4.138769768178463,
+            "UpperFence":4.174092784523964,
+            "Max":4.175805300474167,
+            "InterquartileRange":0.023548677563667297,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               4.175805300474167
+            ],
+            "AllOutliers":[
+               4.175805300474167
+            ],
+            "StandardError":0.0056935719091928995,
+            "Variance":0.00045383465519210675,
+            "StandardDeviation":0.021303395391160225,
+            "Skewness":1.008340834676503,
+            "Kurtosis":2.761407158934227,
+            "ConfidenceInterval":{
+               "N":14,
+               "Mean":4.129437570061002,
+               "StandardError":0.0056935719091928995,
+               "Level":12,
+               "Margin":0.024031608950653573,
+               "Lower":4.105405961110349,
+               "Upper":4.153469179011656
+            },
+            "Percentiles":{
+               "P0":4.106888920068741,
+               "P25":4.115221090614796,
+               "P50":4.121988266706467,
+               "P67":4.133008025586605,
+               "P80":4.140312969684601,
+               "P85":4.14203368127346,
+               "P90":4.161148518323898,
+               "P95":4.172012843191624,
+               "P100":4.175805300474167
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":134217728,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"PhoneNumberValidatorBenchmarks.ValidatePhoneNumber: DefaultJob [phoneNumber=+15551234567]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"PhoneNumberValidatorBenchmarks",
+         "Method":"ValidatePhoneNumber",
+         "MethodTitle":"ValidatePhoneNumber",
+         "Parameters":"phoneNumber=+15551234567",
+         "FullName":"ZeroRedact.Benchmark.Validators.PhoneNumberValidatorBenchmarks.ValidatePhoneNumber(phoneNumber: \"+15551234567\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               3.6646202206611633,3.6691807210445404,3.534308820962906,3.5224124789237976,3.7189923226833344,3.6077097058296204,3.87914776802063,3.724610060453415,3.7019237875938416,3.6706961691379547,3.472653031349182,3.5357072949409485,3.34821417927742,3.416284918785095,3.452155739068985,3.521900624036789,3.3527716994285583,3.6032117903232574,3.3540554344654083,3.443022072315216,3.356717526912689,3.369443118572235,3.3508121967315674,3.3731356263160706,3.372354805469513,3.8985900580883026,3.944549709558487,3.746645897626877,3.8113512098789215,3.781481832265854,3.7629447877407074,3.9259932935237885,3.8583628833293915,3.812514990568161,3.6680378019809723,3.800427168607712,3.754798322916031,3.6481335759162903,3.7797681987285614,3.714602440595627,3.6169156432151794,3.8169078528881073,3.6499634385108948,3.757508099079132,3.519579768180847,3.531930595636368,3.4181341528892517,3.593052923679352,3.640115261077881
+            ],
+            "N":49,
+            "Min":3.34821417927742,
+            "LowerFence":3.045370429754257,
+            "Q1":3.472653031349182,
+            "Median":3.6481335759162903,
+            "Mean":3.621803102444629,
+            "Q3":3.757508099079132,
+            "UpperFence":4.184790700674057,
+            "Max":3.944549709558487,
+            "InterquartileRange":0.28485506772994995,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.025061372423309726,
+            "Variance":0.03077554699925163,
+            "StandardDeviation":0.1754296069631681,
+            "Skewness":-0.07291131114622328,
+            "Kurtosis":1.835373478284967,
+            "ConfidenceInterval":{
+               "N":49,
+               "Mean":3.621803102444629,
+               "StandardError":0.025061372423309726,
+               "Level":12,
+               "Margin":0.08784181374841141,
+               "Lower":3.5339612886962177,
+               "Upper":3.7096449161930405
+            },
+            "Percentiles":{
+               "P0":3.34821417927742,
+               "P25":3.472653031349182,
+               "P50":3.6481335759162903,
+               "P67":3.7198911607265472,
+               "P80":3.7804536521434784,
+               "P85":3.8091664016246796,
+               "P90":3.8251988589763646,
+               "P95":3.8908131420612335,
+               "P100":3.944549709558487
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":134217728,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"PhoneNumberValidatorBenchmarks.ValidatePhoneNumber: DefaultJob [phoneNumber=+81-90-1234-5678]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"PhoneNumberValidatorBenchmarks",
+         "Method":"ValidatePhoneNumber",
+         "MethodTitle":"ValidatePhoneNumber",
+         "Parameters":"phoneNumber=+81-90-1234-5678",
+         "FullName":"ZeroRedact.Benchmark.Validators.PhoneNumberValidatorBenchmarks.ValidatePhoneNumber(phoneNumber: \"+81-90-1234-5678\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               3.647201508283615,3.6639250814914703,3.6576293408870697,3.662816435098648,3.679482638835907,3.653755784034729,3.652641922235489,3.666708618402481,3.658321499824524,3.652317076921463,3.6748848855495453,3.687415271997452,3.675861656665802,3.679381310939789
+            ],
+            "N":14,
+            "Min":3.647201508283615,
+            "LowerFence":3.6233842372894287,
+            "Q1":3.654724173247814,
+            "Median":3.663370758295059,
+            "Mean":3.665167359369142,
+            "Q3":3.675617463886738,
+            "UpperFence":3.7069573998451233,
+            "Max":3.687415271997452,
+            "InterquartileRange":0.020893290638923645,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.0033140367941906427,
+            "Variance":0.00015375975822549148,
+            "StandardDeviation":0.01239999025102405,
+            "Skewness":0.25571451253093636,
+            "Kurtosis":1.5960982605541958,
+            "ConfidenceInterval":{
+               "N":14,
+               "Mean":3.665167359369142,
+               "StandardError":0.0033140367941906427,
+               "Level":12,
+               "Margin":0.013987991643255954,
+               "Lower":3.6511793677258857,
+               "Upper":3.679155351012398
+            },
+            "Percentiles":{
+               "P0":3.647201508283615,
+               "P25":3.654724173247814,
+               "P50":3.663370758295059,
+               "P67":3.6725137680768967,
+               "P80":3.6772695183753967,
+               "P85":3.6793863773345947,
+               "P90":3.6794522404670715,
+               "P95":3.6822590604424477,
+               "P100":3.687415271997452
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":134217728,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"PhoneNumberValidatorBenchmarks.ValidatePhoneNumber: DefaultJob [phoneNumber=15551234567]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"PhoneNumberValidatorBenchmarks",
+         "Method":"ValidatePhoneNumber",
+         "MethodTitle":"ValidatePhoneNumber",
+         "Parameters":"phoneNumber=15551234567",
+         "FullName":"ZeroRedact.Benchmark.Validators.PhoneNumberValidatorBenchmarks.ValidatePhoneNumber(phoneNumber: \"15551234567\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               3.3775195479393005,3.3031977713108063,3.2557353377342224,3.359178453683853,3.230919688940048,3.339792788028717,3.3339858055114746,3.3805571496486664,3.3228151500225067,3.356257826089859,3.27439084649086,3.2997995615005493,3.286951780319214,3.248049318790436,3.2827116549015045
+            ],
+            "N":15,
+            "Min":3.230919688940048,
+            "LowerFence":3.1743401661515236,
+            "Q1":3.2785512506961823,
+            "Median":3.3031977713108063,
+            "Mean":3.310124178727468,
+            "Q3":3.348025307059288,
+            "UpperFence":3.4522363916039467,
+            "Max":3.3805571496486664,
+            "InterquartileRange":0.06947405636310577,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.012238283941443443,
+            "Variance":0.002246633907470887,
+            "StandardDeviation":0.04739866989136812,
+            "Skewness":-0.03979549580771798,
+            "Kurtosis":1.613199260676232,
+            "ConfidenceInterval":{
+               "N":15,
+               "Mean":3.310124178727468,
+               "StandardError":0.012238283941443443,
+               "Level":12,
+               "Margin":0.050672053057974085,
+               "Lower":3.259452125669494,
+               "Upper":3.360796231785442
+            },
+            "Percentiles":{
+               "P0":3.230919688940048,
+               "P25":3.2785512506961823,
+               "P50":3.3031977713108063,
+               "P67":3.3361924588680267,
+               "P80":3.356841951608658,
+               "P85":3.3588863909244537,
+               "P90":3.3701831102371216,
+               "P95":3.3784308284521103,
+               "P100":3.3805571496486664
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":134217728,
+            "BytesAllocatedPerOperation":0
+         }
+      }
+   ]
+}
