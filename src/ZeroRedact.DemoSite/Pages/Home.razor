@@ -34,39 +34,17 @@
     </div>
 
     <div class="grid is-col-min-15">
-        @foreach (var method in RedactorMethods)
+        @foreach (var tile in RedactorCatalog.Tiles)
         {
             <div class="cell">
-                <RedactorComponent @ref="redactorComponents[method]" FunctionName="@method" InputText="@StringToRedact" />
+                <RedactorComponent @ref="redactorComponents[tile.Name]" Tile="@tile" InputText="@StringToRedact" />
             </div>
         }
     </div>
 </div>
 
 @code {
-    public List<string> RedactorMethods = new();
     private Dictionary<string, RedactorComponent> redactorComponents = new();
-
-    protected override async Task OnInitializedAsync()
-    {
-        //Console.WriteLine($"Initializing home");
-
-        var redactor = new Redactor();
-
-        var g = redactor.GetType().GetMethods();
-
-        var methods = redactor.GetType().GetMethods()
-            .Where(m => m.Name.StartsWith("Redact") &&
-                         m.ReturnType == typeof(string) &&
-                         m.GetParameters()[0].ParameterType == typeof(string) &&
-                         m.GetParameters().Length == 2)
-            .ToList();
-
-        foreach (var method in methods)
-        {
-            RedactorMethods.Add(method.Name);
-        }
-    }
 
     private void Clear() => StringToRedact = string.Empty;
 
@@ -78,5 +56,5 @@
         }
     }
 
-    public string StringToRedact { get; set; }
+    public string StringToRedact { get; set; } = string.Empty;
 }

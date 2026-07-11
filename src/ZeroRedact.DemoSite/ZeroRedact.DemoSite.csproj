@@ -17,6 +17,11 @@
     <Folder Include="wwwroot\css\" />
   </ItemGroup>
 
+  <!-- The demo invokes ZeroRedact only via reflection, so keep the whole assembly from being trimmed. -->
+  <ItemGroup>
+    <TrimmerRootAssembly Include="ZeroRedact" />
+  </ItemGroup>
+
   <PropertyGroup>
   	  <TrimmerRemoveSymbols>false</TrimmerRemoveSymbols>
   </PropertyGroup>
