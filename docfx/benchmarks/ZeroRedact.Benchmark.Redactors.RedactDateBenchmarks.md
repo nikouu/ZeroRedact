@@ -74,11 +74,11 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactDate_DateTime</td><td class="number-col">43.985 ns</td><td class="number-col">42.685 ns</td><td class="number-col">43.192 ns</td><td class="number-col">46.569 ns</td><td class="number-col">43.026 ns</td><td class="number-col">29.077 ns</td></tr><tr><td class="method-col">RedactDate_DateOnly</td><td class="number-col">44.162 ns</td><td class="number-col">42.711 ns</td><td class="number-col">44.258 ns</td><td class="number-col">44.343 ns</td><td class="number-col">42.962 ns</td><td class="number-col">31.620 ns</td></tr>
+            <tr><td class="method-col">RedactDate_DateTime</td><td class="number-col">43.985 ns</td><td class="number-col">42.685 ns</td><td class="number-col">43.192 ns</td><td class="number-col">46.569 ns</td><td class="number-col">43.026 ns</td><td class="number-col">29.077 ns</td><td class="number-col">30.855 ns</td></tr><tr><td class="method-col">RedactDate_DateOnly</td><td class="number-col">44.162 ns</td><td class="number-col">42.711 ns</td><td class="number-col">44.258 ns</td><td class="number-col">44.343 ns</td><td class="number-col">42.962 ns</td><td class="number-col">31.620 ns</td><td class="number-col">31.608 ns</td></tr>
         </tbody>
     </table>
 </div>
@@ -95,17 +95,17 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactDate_DateTime</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td></tr><tr><td class="method-col">RedactDate_DateOnly</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td></tr>
+            <tr><td class="method-col">RedactDate_DateTime</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td></tr><tr><td class="method-col">RedactDate_DateOnly</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td><td class="number-col">40 B</td></tr>
         </tbody>
     </table>
 </div>
 
 <script>
-    const versions_ZeroRedact_Benchmark_Redactors_RedactDateBenchmarks = ["2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0"];
+    const versions_ZeroRedact_Benchmark_Redactors_RedactDateBenchmarks = ["2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0", "3.0.1"];
     
     // Duration Chart
     new Chart(document.getElementById('durationChart_ZeroRedact_Benchmark_Redactors_RedactDateBenchmarks'), {
@@ -115,14 +115,14 @@
             datasets: [
             {
                 label: 'RedactDate_DateTime',
-                data: [43.99, 42.69, 43.19, 46.57, 43.03, 29.08],
+                data: [43.99, 42.69, 43.19, 46.57, 43.03, 29.08, 30.85],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
                 tension: 0.1
             },
             {
                 label: 'RedactDate_DateOnly',
-                data: [44.16, 42.71, 44.26, 44.34, 42.96, 31.62],
+                data: [44.16, 42.71, 44.26, 44.34, 42.96, 31.62, 31.61],
                 borderColor: '#36A2EB',
                 backgroundColor: '#36A2EB33',
                 tension: 0.1
@@ -168,14 +168,14 @@
             datasets: [
             {
                 label: 'RedactDate_DateTime',
-                data: [40, 40, 40, 40, 40, 40],
+                data: [40, 40, 40, 40, 40, 40, 40],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
                 tension: 0.1
             },
             {
                 label: 'RedactDate_DateOnly',
-                data: [40, 40, 40, 40, 40, 40],
+                data: [40, 40, 40, 40, 40, 40, 40],
                 borderColor: '#36A2EB',
                 backgroundColor: '#36A2EB33',
                 tension: 0.1

@@ -1,0 +1,350 @@
+{
+   "Title":"ZeroRedact.Benchmark.Validators.CreditCardValidatorBenchmarks-20260711-172653",
+   "HostEnvironmentInfo":{
+      "BenchmarkDotNetCaption":"BenchmarkDotNet",
+      "BenchmarkDotNetVersion":"0.15.8",
+      "OsVersion":"Windows 11 (10.0.26200.8655/25H2/2025Update/HudsonValley2)",
+      "ProcessorName":"Intel Core Ultra 7 265KF",
+      "PhysicalProcessorCount":1,
+      "PhysicalCoreCount":20,
+      "LogicalCoreCount":20,
+      "RuntimeVersion":".NET 10.0.5 (10.0.5, 10.0.526.15411)",
+      "Architecture":"X64",
+      "HasAttachedDebugger":false,
+      "HasRyuJit":true,
+      "Configuration":"RELEASE",
+      "DotNetCliVersion":"10.0.300-preview.0.26177.108",
+      "ChronometerFrequency":{
+         "Hertz":10000000
+      },
+      "HardwareTimerKind":"Unknown"
+   },
+   "Benchmarks":[
+      {
+         "DisplayInfo":"CreditCardValidatorBenchmarks.ValidateCreditCardNumbers: DefaultJob [creditCardNumber=3000 0000 0000 04]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"CreditCardValidatorBenchmarks",
+         "Method":"ValidateCreditCardNumbers",
+         "MethodTitle":"ValidateCreditCardNumbers",
+         "Parameters":"creditCardNumber=3000 0000 0000 04",
+         "FullName":"ZeroRedact.Benchmark.Validators.CreditCardValidatorBenchmarks.ValidateCreditCardNumbers(creditCardNumber: \"3000 0000 0000 04\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               7.35822319984436,6.944890320301056,7.462531328201294,7.131052017211914,7.104827463626862,6.927181780338287,6.9780707359313965,6.617531180381775,6.640087068080902,7.1638524532318115,6.5510094165802,6.564001739025116,6.52974396944046,6.647589802742004,7.298365235328674,7.0879727602005005,7.078297436237335,7.302297651767731,6.929507851600647,7.228647172451019,6.774021685123444,6.743529438972473,6.612369418144226,6.558249890804291,6.783004105091095,7.285328209400177,7.293935120105743,7.038223743438721,6.731787323951721,7.455195486545563,7.187043130397797,7.490269839763641,7.017499208450317,7.135426998138428,7.042039930820465,6.9886282086372375,6.838776171207428,6.964664161205292,6.904487311840057,7.0361316204071045
+            ],
+            "N":40,
+            "Min":6.52974396944046,
+            "LowerFence":6.161521375179291,
+            "Q1":6.766398623585701,
+            "Median":7.0030637085437775,
+            "Mean":6.985657289624214,
+            "Q3":7.169650122523308,
+            "UpperFence":7.774527370929718,
+            "Max":7.490269839763641,
+            "InterquartileRange":0.4032514989376068,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.04351195487804282,
+            "Variance":0.07573160869235337,
+            "StandardDeviation":0.2751937657221787,
+            "Skewness":-0.017868241556927747,
+            "Kurtosis":1.9590739619776423,
+            "ConfidenceInterval":{
+               "N":40,
+               "Mean":6.985657289624214,
+               "StandardError":0.04351195487804282,
+               "Level":12,
+               "Margin":0.1548207602180881,
+               "Lower":6.830836529406126,
+               "Upper":7.140478049842303
+            },
+            "Percentiles":{
+               "P0":6.52974396944046,
+               "P25":6.766398623585701,
+               "P50":7.0030637085437775,
+               "P67":7.108236655592918,
+               "P80":7.239983379840851,
+               "P85":7.294599637389183,
+               "P90":7.307890206575394,
+               "P95":7.455562278628349,
+               "P100":7.490269839763641
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":67108864,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"CreditCardValidatorBenchmarks.ValidateCreditCardNumbers: DefaultJob [creditCardNumber=3400 0000 0000 009]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"CreditCardValidatorBenchmarks",
+         "Method":"ValidateCreditCardNumbers",
+         "MethodTitle":"ValidateCreditCardNumbers",
+         "Parameters":"creditCardNumber=3400 0000 0000 009",
+         "FullName":"ZeroRedact.Benchmark.Validators.CreditCardValidatorBenchmarks.ValidateCreditCardNumbers(creditCardNumber: \"3400 0000 0000 009\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               6.749892234802246,6.58220499753952,6.775116920471191,5.996371805667877,6.721977889537811,6.612803041934967,6.810316443443298,6.762103736400604,6.83811753988266,6.7083388566970825,6.850947439670563,7.214021682739258,7.07804262638092,7.165427505970001,7.348740100860596,7.189053297042847,7.167500257492065,7.116413116455078,7.2142452001571655,7.187111675739288,7.190433144569397,7.254040241241455,7.14869350194931,7.161851227283478,7.143709063529968,7.270000874996185,7.275390625,7.1976155042648315,6.978650391101837,7.128928601741791,7.213109731674194,7.15612918138504,7.242770493030548,6.992512941360474,7.174085080623627,7.163473963737488,7.135769724845886,7.221762835979462,7.418924570083618,7.193489372730255
+            ],
+            "N":40,
+            "Min":5.996371805667877,
+            "LowerFence":6.317116320133209,
+            "Q1":6.847739964723587,
+            "Median":7.158990204334259,
+            "Mean":7.043752186000347,
+            "Q3":7.201489061117172,
+            "UpperFence":7.73211270570755,
+            "Max":7.418924570083618,
+            "InterquartileRange":0.3537490963935852,
+            "LowerOutliers":[
+               5.996371805667877
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               5.996371805667877
+            ],
+            "StandardError":0.04290564726989178,
+            "Variance":0.07363578270593488,
+            "StandardDeviation":0.2713591397132864,
+            "Skewness":-1.6526207532785955,
+            "Kurtosis":6.348225871563739,
+            "ConfidenceInterval":{
+               "N":40,
+               "Mean":7.043752186000347,
+               "StandardError":0.04290564726989178,
+               "Level":12,
+               "Margin":0.15266344494500844,
+               "Lower":6.891088741055339,
+               "Upper":7.1964156309453555
+            },
+            "Percentiles":{
+               "P0":5.996371805667877,
+               "P25":6.847739964723587,
+               "P50":7.158990204334259,
+               "P67":7.189232677221298,
+               "P80":7.214066386222839,
+               "P85":7.224913984537125,
+               "P90":7.255636304616928,
+               "P95":7.27905809879303,
+               "P100":7.418924570083618
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":67108864,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"CreditCardValidatorBenchmarks.ValidateCreditCardNumbers: DefaultJob [creditCardNumber=4111 1111 1111 1111]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"CreditCardValidatorBenchmarks",
+         "Method":"ValidateCreditCardNumbers",
+         "MethodTitle":"ValidateCreditCardNumbers",
+         "Parameters":"creditCardNumber=4111 1111 1111 1111",
+         "FullName":"ZeroRedact.Benchmark.Validators.CreditCardValidatorBenchmarks.ValidateCreditCardNumbers(creditCardNumber: \"4111 1111 1111 1111\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               7.804155349731445,7.773280143737793,7.803459465503693,7.770180702209473,7.7706992626190186,7.8263238072395325,7.803034782409668,7.8238800168037415,7.752898335456848,7.77449756860733,8.374540507793427,8.256201446056366,8.237472176551819,8.253112435340881,8.259333670139313,8.251933753490448,8.615681529045105,7.830345630645752,8.220407366752625,8.238653838634491,8.240954577922821,8.216433227062225,8.229613304138184,8.259519934654236,8.273857831954956,8.266869187355042,8.256040513515472,8.18677693605423
+            ],
+            "N":28,
+            "Min":7.752898335456848,
+            "LowerFence":7.125832326710224,
+            "Q1":7.803981378674507,
+            "Median":8.225010335445404,
+            "Mean":8.084648475050926,
+            "Q3":8.256080746650696,
+            "UpperFence":8.934229798614979,
+            "Max":8.615681529045105,
+            "InterquartileRange":0.45209936797618866,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.04724077044436244,
+            "Variance":0.06248733098095454,
+            "StandardDeviation":0.24997466067774657,
+            "Skewness":-0.09036852420468712,
+            "Kurtosis":1.6399669476204943,
+            "ConfidenceInterval":{
+               "N":28,
+               "Mean":8.084648475050926,
+               "StandardError":0.04724077044436244,
+               "Level":12,
+               "Margin":0.17429915509292845,
+               "Lower":7.910349319957998,
+               "Upper":8.258947630143854
+            },
+            "Percentiles":{
+               "P0":7.752898335456848,
+               "P25":7.803981378674507,
+               "P50":8.225010335445404,
+               "P67":8.252039834856987,
+               "P80":8.258080780506134,
+               "P85":8.25951062142849,
+               "P90":8.268965780735016,
+               "P95":8.339301571249962,
+               "P100":8.615681529045105
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":67108864,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"CreditCardValidatorBenchmarks.ValidateCreditCardNumbers: DefaultJob [creditCardNumber=4111111111111111]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"CreditCardValidatorBenchmarks",
+         "Method":"ValidateCreditCardNumbers",
+         "MethodTitle":"ValidateCreditCardNumbers",
+         "Parameters":"creditCardNumber=4111111111111111",
+         "FullName":"ZeroRedact.Benchmark.Validators.CreditCardValidatorBenchmarks.ValidateCreditCardNumbers(creditCardNumber: \"4111111111111111\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               3.859100490808487,3.8695454597473145,3.867276757955551,3.8417279720306396,3.8472481071949005,3.841754049062729,3.851316124200821,3.8443148136138916,3.8430608808994293,3.8524702191352844,3.8406655192375183,3.8689136505126953,3.8488462567329407,3.855554759502411,3.854094445705414
+            ],
+            "N":15,
+            "Min":3.8406655192375183,
+            "LowerFence":3.823228180408478,
+            "Q1":3.8436878472566605,
+            "Median":3.851316124200821,
+            "Mean":3.852392633756002,
+            "Q3":3.857327625155449,
+            "UpperFence":3.8777872920036316,
+            "Max":3.8695454597473145,
+            "InterquartileRange":0.013639777898788452,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.002585280192166795,
+            "Variance":0.00010025510508014975,
+            "StandardDeviation":0.010012747129541909,
+            "Skewness":0.5074076469871327,
+            "Kurtosis":1.7884269244269995,
+            "ConfidenceInterval":{
+               "N":15,
+               "Mean":3.852392633756002,
+               "StandardError":0.002585280192166795,
+               "Level":12,
+               "Margin":0.010704233999963423,
+               "Lower":3.8416883997560385,
+               "Upper":3.8630968677559654
+            },
+            "Percentiles":{
+               "P0":3.8406655192375183,
+               "P25":3.8436878472566605,
+               "P50":3.851316124200821,
+               "P67":3.8546493649482727,
+               "P80":3.8607357442379,
+               "P85":3.8664591312408447,
+               "P90":3.8682588934898376,
+               "P95":3.869103193283081,
+               "P100":3.8695454597473145
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":134217728,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"CreditCardValidatorBenchmarks.ValidateCreditCardNumbers: DefaultJob [creditCardNumber=5500-0000-0000-0004]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"CreditCardValidatorBenchmarks",
+         "Method":"ValidateCreditCardNumbers",
+         "MethodTitle":"ValidateCreditCardNumbers",
+         "Parameters":"creditCardNumber=5500-0000-0000-0004",
+         "FullName":"ZeroRedact.Benchmark.Validators.CreditCardValidatorBenchmarks.ValidateCreditCardNumbers(creditCardNumber: \"5500-0000-0000-0004\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               7.121855020523071,7.119517028331757,7.157287001609802,7.1814388036727905,7.182587683200836,7.172998785972595,7.184901833534241,7.194852828979492,7.1954503655433655,7.167704403400421,7.154315710067749,7.181797921657562,7.164564728736877
+            ],
+            "N":13,
+            "Min":7.119517028331757,
+            "LowerFence":7.119335979223251,
+            "Q1":7.157287001609802,
+            "Median":7.172998785972595,
+            "Mean":7.167636316556197,
+            "Q3":7.182587683200836,
+            "UpperFence":7.220538705587387,
+            "Max":7.1954503655433655,
+            "InterquartileRange":0.025300681591033936,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.006775330547727603,
+            "Variance":0.0005967663524026207,
+            "StandardDeviation":0.02442880169804939,
+            "Skewness":-0.818303995922143,
+            "Kurtosis":2.4106785957159684,
+            "ConfidenceInterval":{
+               "N":13,
+               "Mean":7.167636316556197,
+               "StandardError":0.006775330547727603,
+               "Level":12,
+               "Margin":0.029254463174648394,
+               "Lower":7.138381853381548,
+               "Upper":7.196890779730846
+            },
+            "Percentiles":{
+               "P0":7.119517028331757,
+               "P25":7.157287001609802,
+               "P50":7.172998785972595,
+               "P67":7.181829512119293,
+               "P80":7.183976173400879,
+               "P85":7.186892032623291,
+               "P90":7.192862629890442,
+               "P95":7.1950918436050415,
+               "P100":7.1954503655433655
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":67108864,
+            "BytesAllocatedPerOperation":0
+         }
+      }
+   ]
+}

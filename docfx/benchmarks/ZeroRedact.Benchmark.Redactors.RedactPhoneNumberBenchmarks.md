@@ -74,11 +74,11 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactPhoneNumber_String</td><td class="number-col">22.730 ns</td><td class="number-col">21.809 ns</td><td class="number-col">21.193 ns</td><td class="number-col">21.977 ns</td><td class="number-col">18.023 ns</td><td class="number-col">12.773 ns</td></tr><tr><td class="method-col">RedactPhoneNumber_ReadOnlySpan</td><td class="number-col">23.235 ns</td><td class="number-col">23.733 ns</td><td class="number-col">22.046 ns</td><td class="number-col">22.753 ns</td><td class="number-col">22.513 ns</td><td class="number-col">13.899 ns</td></tr>
+            <tr><td class="method-col">RedactPhoneNumber_String</td><td class="number-col">22.730 ns</td><td class="number-col">21.809 ns</td><td class="number-col">21.193 ns</td><td class="number-col">21.977 ns</td><td class="number-col">18.023 ns</td><td class="number-col">12.773 ns</td><td class="number-col">12.301 ns</td></tr><tr><td class="method-col">RedactPhoneNumber_ReadOnlySpan</td><td class="number-col">23.235 ns</td><td class="number-col">23.733 ns</td><td class="number-col">22.046 ns</td><td class="number-col">22.753 ns</td><td class="number-col">22.513 ns</td><td class="number-col">13.899 ns</td><td class="number-col">13.815 ns</td></tr>
         </tbody>
     </table>
 </div>
@@ -95,17 +95,17 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactPhoneNumber_String</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td></tr><tr><td class="method-col">RedactPhoneNumber_ReadOnlySpan</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td></tr>
+            <tr><td class="method-col">RedactPhoneNumber_String</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td></tr><tr><td class="method-col">RedactPhoneNumber_ReadOnlySpan</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td></tr>
         </tbody>
     </table>
 </div>
 
 <script>
-    const versions_ZeroRedact_Benchmark_Redactors_RedactPhoneNumberBenchmarks = ["2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0"];
+    const versions_ZeroRedact_Benchmark_Redactors_RedactPhoneNumberBenchmarks = ["2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0", "3.0.1"];
     
     // Duration Chart
     new Chart(document.getElementById('durationChart_ZeroRedact_Benchmark_Redactors_RedactPhoneNumberBenchmarks'), {
@@ -115,14 +115,14 @@
             datasets: [
             {
                 label: 'RedactPhoneNumber_String',
-                data: [22.73, 21.81, 21.19, 21.98, 18.02, 12.77],
+                data: [22.73, 21.81, 21.19, 21.98, 18.02, 12.77, 12.30],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
                 tension: 0.1
             },
             {
                 label: 'RedactPhoneNumber_ReadOnlySpan',
-                data: [23.23, 23.73, 22.05, 22.75, 22.51, 13.90],
+                data: [23.23, 23.73, 22.05, 22.75, 22.51, 13.90, 13.81],
                 borderColor: '#36A2EB',
                 backgroundColor: '#36A2EB33',
                 tension: 0.1
@@ -168,14 +168,14 @@
             datasets: [
             {
                 label: 'RedactPhoneNumber_String',
-                data: [48, 48, 48, 48, 48, 48],
+                data: [48, 48, 48, 48, 48, 48, 48],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
                 tension: 0.1
             },
             {
                 label: 'RedactPhoneNumber_ReadOnlySpan',
-                data: [48, 48, 48, 48, 48, 48],
+                data: [48, 48, 48, 48, 48, 48, 48],
                 borderColor: '#36A2EB',
                 backgroundColor: '#36A2EB33',
                 tension: 0.1

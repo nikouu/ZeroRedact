@@ -13,6 +13,18 @@
 The decision making to include a redaction type:
 1. It should be clear a phone number is being redacted.
 
+### Show four with fewer than four digits
+
+"Show four" is only meaningful when there are more than four digits: the point of the type is that most of the number stays hidden. The boundaries are:
+
+| Digits in input | Behaviour                                                                | Example               |
+| --------------- | ------------------------------------------------------------------------ | --------------------- |
+| 5 or more       | Last four shown, the rest redacted                                        | "12345" → "*2345"     |
+| Exactly 4       | Shown in full — the "last four" is the entire number, as literally asked | "1234" → "1234"       |
+| 3 or fewer      | Every digit redacted (non-digits preserved) — treated as invalid          | "911" → "***"         |
+
+With fewer than four digits the type's contract ("show the last four") is unsatisfiable, so the redactor falls back towards secrecy, consistent with the [data safety](general-design.md#data-safety) principle that failed validation produces the strongest redaction rather than showing the original values. Exactly four digits is grandfathered in because the caller has asked to see four digits.
+
 ## Notes
 - [E.164](https://en.wikipedia.org/wiki/E.164) phone number format preferred, but it should be fine without
 - Example formats via [Why You Should Care About Phone Number Formatting In Your CRM (and How to Fix Them)](https://blog.insycle.com/phone-number-formatting-crm)
