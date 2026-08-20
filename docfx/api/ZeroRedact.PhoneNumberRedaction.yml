@@ -137,12 +137,26 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: ShowLastFour
     path: ../src/ZeroRedact/Enums/PhoneNumberRedaction.cs
-    startLine: 30
+    startLine: 38
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
-  summary: The last four digits of the credit card number are shown.
-  remarks: 'Example: "212-456-7890" becomes "***-***-7890"'
+  summary: The last four digits of the phone number are shown, all other digits are redacted.
+  remarks: >-
+    Example: "212-456-7890" becomes "***-***-7890".
+
+
+    <p>
+
+    A phone number with exactly four digits is shown in full, as those four digits are the
+
+    "last four". With fewer than four digits the "last four" cannot exist, so the input is
+
+    treated as invalid and every digit is redacted (non-digit characters are preserved),
+
+    e.g. "911" becomes "***"
+
+    </p>
   example: []
   syntax:
     content: ShowLastFour = 3

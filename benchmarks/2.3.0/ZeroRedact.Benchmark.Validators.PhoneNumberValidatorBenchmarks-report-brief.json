@@ -1,19 +1,19 @@
 {
-   "Title":"ZeroRedact.Benchmark.Validators.PhoneNumberValidatorBenchmarks-20251002-110755",
+   "Title":"ZeroRedact.Benchmark.Validators.PhoneNumberValidatorBenchmarks-20260401-041149",
    "HostEnvironmentInfo":{
       "BenchmarkDotNetCaption":"BenchmarkDotNet",
-      "BenchmarkDotNetVersion":"0.14.0",
-      "OsVersion":"Windows 10 (10.0.19045.6332/22H2/2022Update)",
-      "ProcessorName":"Intel Core i7-7700K CPU 4.20GHz (Kaby Lake)",
+      "BenchmarkDotNetVersion":"0.15.8",
+      "OsVersion":"Windows 11 (10.0.26200.8037/25H2/2025Update/HudsonValley2)",
+      "ProcessorName":"Intel Core Ultra 7 265KF",
       "PhysicalProcessorCount":1,
-      "PhysicalCoreCount":4,
-      "LogicalCoreCount":8,
-      "RuntimeVersion":".NET 8.0.20 (8.0.2025.41914)",
+      "PhysicalCoreCount":20,
+      "LogicalCoreCount":20,
+      "RuntimeVersion":".NET 8.0.23 (8.0.23, 8.0.2325.60607)",
       "Architecture":"X64",
       "HasAttachedDebugger":false,
       "HasRyuJit":true,
       "Configuration":"RELEASE",
-      "DotNetCliVersion":"10.0.100-rc.1.25451.107",
+      "DotNetCliVersion":"10.0.200-preview.0.26103.119",
       "ChronometerFrequency":{
          "Hertz":10000000
       },
@@ -28,21 +28,21 @@
          "MethodTitle":"ValidatePhoneNumber",
          "Parameters":"macAddress=+1 (555) 123-4567",
          "FullName":"ZeroRedact.Benchmark.Validators.PhoneNumberValidatorBenchmarks.ValidatePhoneNumber(macAddress: \"+1 (555) 123-4567\")",
-         "HardwareIntrinsics":"AVX2,AES,BMI1,BMI2,FMA,LZCNT,PCLMUL,POPCNT VectorSize=256",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
          "Statistics":{
             "OriginalValues":[
-               13.06314468383789,13.093990087509155,13.112401962280273,13.166213035583496,13.045817613601685,13.175499439239502,13.149100542068481,13.067999482154846,13.211685419082642,13.015905022621155,13.121232390403748,13.130179047584534,13.03747296333313,13.1077378988266
+               8.019694685935974,8.062224090099335,7.971183955669403,7.911691069602966,7.998667657375336,7.969781756401062,7.96927809715271,7.957816123962402,7.896988093852997,8.00367146730423,7.923272252082825,7.913674414157867,8.000127971172333,7.975657284259796,7.920745015144348
             ],
-            "N":14,
-            "Min":13.015905022621155,
-            "LowerFence":12.944340705871582,
-            "Q1":13.06435838341713,
-            "Median":13.110069930553436,
-            "Mean":13.107027113437653,
-            "Q3":13.144370168447495,
-            "UpperFence":13.264387845993042,
-            "Max":13.211685419082642,
-            "InterquartileRange":0.08001178503036499,
+            "N":15,
+            "Min":7.896988093852997,
+            "LowerFence":7.805924862623215,
+            "Q1":7.922008633613586,
+            "Median":7.969781756401062,
+            "Mean":7.966298262278239,
+            "Q3":7.999397814273834,
+            "UpperFence":8.115481585264206,
+            "Max":8.062224090099335,
+            "InterquartileRange":0.0773891806602478,
             "LowerOutliers":[
                
             ],
@@ -52,95 +52,30 @@
             "AllOutliers":[
                
             ],
-            "StandardError":0.015225154334457298,
-            "Variance":0.0032452745431126137,
-            "StandardDeviation":0.05696731118029544,
-            "Skewness":0.11437802523497204,
-            "Kurtosis":1.8320890993453343,
+            "StandardError":0.012017407655061048,
+            "Variance":0.0021662713012187986,
+            "StandardDeviation":0.04654321971263697,
+            "Skewness":0.2277570064732495,
+            "Kurtosis":2.0534633230355794,
             "ConfidenceInterval":{
-               "N":14,
-               "Mean":13.107027113437653,
-               "StandardError":0.015225154334457298,
+               "N":15,
+               "Mean":7.966298262278239,
+               "StandardError":0.012017407655061048,
                "Level":12,
-               "Margin":0.0642628144536586,
-               "Lower":13.042764298983993,
-               "Upper":13.171289927891312
+               "Margin":0.04975752492998092,
+               "Lower":7.916540737348258,
+               "Upper":8.01605578720822
             },
             "Percentiles":{
-               "P0":13.015905022621155,
-               "P25":13.06435838341713,
-               "P50":13.110069930553436,
-               "P67":13.127584517002106,
-               "P80":13.155945539474487,
-               "P85":13.166677355766296,
-               "P90":13.1727135181427,
-               "P95":13.1881645321846,
-               "P100":13.211685419082642
-            }
-         },
-         "Memory":{
-            "Gen0Collections":0,
-            "Gen1Collections":0,
-            "Gen2Collections":0,
-            "TotalOperations":33554432,
-            "BytesAllocatedPerOperation":0
-         }
-      },{
-         "DisplayInfo":"PhoneNumberValidatorBenchmarks.ValidatePhoneNumber: DefaultJob [macAddress=+15551234567]",
-         "Namespace":"ZeroRedact.Benchmark.Validators",
-         "Type":"PhoneNumberValidatorBenchmarks",
-         "Method":"ValidatePhoneNumber",
-         "MethodTitle":"ValidatePhoneNumber",
-         "Parameters":"macAddress=+15551234567",
-         "FullName":"ZeroRedact.Benchmark.Validators.PhoneNumberValidatorBenchmarks.ValidatePhoneNumber(macAddress: \"+15551234567\")",
-         "HardwareIntrinsics":"AVX2,AES,BMI1,BMI2,FMA,LZCNT,PCLMUL,POPCNT VectorSize=256",
-         "Statistics":{
-            "OriginalValues":[
-               9.800423681735992,9.89358276128769,9.86430048942566,9.804165363311768,9.764117002487183,9.724296629428864,9.775473177433014,9.752753376960754,9.755422174930573,9.828658401966095,9.872788190841675,9.788790345191956,9.828609228134155,9.790340065956116
-            ],
-            "N":14,
-            "Min":9.724296629428864,
-            "LowerFence":9.674420952796936,
-            "Q1":9.76695604622364,
-            "Median":9.795381873846054,
-            "Mean":9.803122920649392,
-            "Q3":9.82864610850811,
-            "UpperFence":9.921181201934814,
-            "Max":9.89358276128769,
-            "InterquartileRange":0.061690062284469604,
-            "LowerOutliers":[
-               
-            ],
-            "UpperOutliers":[
-               
-            ],
-            "AllOutliers":[
-               
-            ],
-            "StandardError":0.013212078872330913,
-            "Variance":0.0024438263938016997,
-            "StandardDeviation":0.04943507250729688,
-            "Skewness":0.3126793542580182,
-            "Kurtosis":1.8963911883744564,
-            "ConfidenceInterval":{
-               "N":14,
-               "Mean":9.803122920649392,
-               "StandardError":0.013212078872330913,
-               "Level":12,
-               "Margin":0.055765961675551624,
-               "Lower":9.74735695897384,
-               "Upper":9.858888882324942
-            },
-            "Percentiles":{
-               "P0":9.724296629428864,
-               "P25":9.76695604622364,
-               "P50":9.795381873846054,
-               "P67":9.821520507335663,
-               "P80":9.84291523694992,
-               "P85":9.86472487449646,
-               "P90":9.87024188041687,
-               "P95":9.88006629049778,
-               "P100":9.89358276128769
+               "P0":7.896988093852997,
+               "P25":7.922008633613586,
+               "P50":7.969781756401062,
+               "P67":7.984401226043701,
+               "P80":8.000836670398712,
+               "P85":8.00331711769104,
+               "P90":8.013285398483276,
+               "P95":8.032453507184982,
+               "P100":8.062224090099335
             }
          },
          "Memory":{
@@ -151,6 +86,71 @@
             "BytesAllocatedPerOperation":0
          }
       },{
+         "DisplayInfo":"PhoneNumberValidatorBenchmarks.ValidatePhoneNumber: DefaultJob [macAddress=+15551234567]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"PhoneNumberValidatorBenchmarks",
+         "Method":"ValidatePhoneNumber",
+         "MethodTitle":"ValidatePhoneNumber",
+         "Parameters":"macAddress=+15551234567",
+         "FullName":"ZeroRedact.Benchmark.Validators.PhoneNumberValidatorBenchmarks.ValidatePhoneNumber(macAddress: \"+15551234567\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               5.991987884044647,5.9852927923202515,5.994065850973129,5.983144789934158,5.937854200601578,5.995619297027588,5.972227454185486,5.999165773391724,5.9746332466602325,5.99563792347908,6.024817377328873,5.983058363199234,5.531995743513107,5.540411174297333,5.533303320407867,6.009259074926376,5.527719110250473,6.032317131757736,5.514156073331833,5.999955534934998,6.00319430232048,5.99759966135025,5.9985145926475525,5.993550270795822,5.998681485652924,5.995752662420273,5.955726653337479
+            ],
+            "N":27,
+            "Min":5.514156073331833,
+            "LowerFence":5.9120455756783485,
+            "Q1":5.963977053761482,
+            "Median":5.993550270795822,
+            "Mean":5.9062830275959435,
+            "Q3":5.998598039150238,
+            "UpperFence":6.050529517233372,
+            "Max":6.032317131757736,
+            "InterquartileRange":0.0346209853887558,
+            "LowerOutliers":[
+               5.514156073331833,5.527719110250473,5.531995743513107,5.533303320407867,5.540411174297333
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               5.514156073331833,5.527719110250473,5.531995743513107,5.533303320407867,5.540411174297333
+            ],
+            "StandardError":0.0354056679129409,
+            "Variance":0.03384615564975923,
+            "StandardDeviation":0.18397324710337432,
+            "Skewness":-1.4985744614076957,
+            "Kurtosis":3.3176066618205433,
+            "ConfidenceInterval":{
+               "N":27,
+               "Mean":5.9062830275959435,
+               "StandardError":0.0354056679129409,
+               "Level":12,
+               "Margin":0.13123506442052954,
+               "Lower":5.775047963175414,
+               "Upper":6.037518092016473
+            },
+            "Percentiles":{
+               "P0":5.514156073331833,
+               "P25":5.963977053761482,
+               "P50":5.993550270795822,
+               "P67":5.996528401970863,
+               "P80":5.999068915843964,
+               "P85":6.000279411673546,
+               "P90":6.005620211362839,
+               "P95":6.020149886608124,
+               "P100":6.032317131757736
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":134217728,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
          "DisplayInfo":"PhoneNumberValidatorBenchmarks.ValidatePhoneNumber: DefaultJob [macAddress=+81-90-1234-5678]",
          "Namespace":"ZeroRedact.Benchmark.Validators",
          "Type":"PhoneNumberValidatorBenchmarks",
@@ -158,54 +158,54 @@
          "MethodTitle":"ValidatePhoneNumber",
          "Parameters":"macAddress=+81-90-1234-5678",
          "FullName":"ZeroRedact.Benchmark.Validators.PhoneNumberValidatorBenchmarks.ValidatePhoneNumber(macAddress: \"+81-90-1234-5678\")",
-         "HardwareIntrinsics":"AVX2,AES,BMI1,BMI2,FMA,LZCNT,PCLMUL,POPCNT VectorSize=256",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
          "Statistics":{
             "OriginalValues":[
-               12.462492287158966,12.487336993217468,12.599067389965057,12.457512319087982,12.576133012771606,12.455438077449799,12.48360425233841,12.542301416397095,12.593409419059753,12.572863698005676,12.5227689743042,12.478359043598175,12.490598857402802,12.490905821323395,12.444551289081573
+               7.640625536441803,7.632599771022797,7.585646212100983,7.593794167041779,7.571561634540558,6.978338956832886,6.986263394355774,7.002416253089905,7.581157982349396,7.627253234386444,7.563075423240662,7.551294565200806,7.587938010692596,7.5829580426216125,7.580329477787018,7.617168128490448,7.573013007640839,7.576262950897217,7.22818523645401,7.561212778091431,7.5328052043914795,7.488542795181274,7.595376670360565,7.597872614860535
             ],
-            "N":15,
-            "Min":12.444551289081573,
-            "LowerFence":12.339690327644348,
-            "Q1":12.47042566537857,
-            "Median":12.490598857402802,
-            "Mean":12.510489523410797,
-            "Q3":12.557582557201385,
-            "UpperFence":12.688317894935608,
-            "Max":12.599067389965057,
-            "InterquartileRange":0.08715689182281494,
+            "N":24,
+            "Min":6.978338956832886,
+            "LowerFence":7.4753958731889725,
+            "Q1":7.546672224998474,
+            "Median":7.578296214342117,
+            "Mean":7.493153835336368,
+            "Q3":7.594189792871475,
+            "UpperFence":7.665466144680977,
+            "Max":7.640625536441803,
+            "InterquartileRange":0.0475175678730011,
             "LowerOutliers":[
-               
+               6.978338956832886,6.986263394355774,7.002416253089905,7.22818523645401
             ],
             "UpperOutliers":[
                
             ],
             "AllOutliers":[
-               
+               6.978338956832886,6.986263394355774,7.002416253089905,7.22818523645401
             ],
-            "StandardError":0.013739645594549682,
-            "Variance":0.002831667915957427,
-            "StandardDeviation":0.05321341857048302,
-            "Skewness":0.456371896711152,
-            "Kurtosis":1.5550922154128703,
+            "StandardError":0.04285927770778177,
+            "Variance":0.04408602445518622,
+            "StandardDeviation":0.2099667222566143,
+            "Skewness":-1.7276026566074054,
+            "Kurtosis":4.318722876593247,
             "ConfidenceInterval":{
-               "N":15,
-               "Mean":12.510489523410797,
-               "StandardError":0.013739645594549682,
+               "N":24,
+               "Mean":7.493153835336368,
+               "StandardError":0.04285927770778177,
                "Level":12,
-               "Margin":0.056888372086803064,
-               "Lower":12.453601151323994,
-               "Upper":12.5673778954976
+               "Margin":0.16147776345881473,
+               "Lower":7.331676071877553,
+               "Upper":7.6546315987951825
             },
             "Percentiles":{
-               "P0":12.444551289081573,
-               "P25":12.47042566537857,
-               "P50":12.490598857402802,
-               "P67":12.5301913022995,
-               "P80":12.573517560958862,
-               "P85":12.575806081295013,
-               "P90":12.586498856544495,
-               "P95":12.595106810331345,
-               "P100":12.599067389965057
+               "P0":6.978338956832886,
+               "P25":7.546672224998474,
+               "P50":7.578296214342117,
+               "P67":7.586585849523544,
+               "P80":7.596375048160553,
+               "P85":7.608485147356987,
+               "P90":7.624227702617645,
+               "P95":7.631797790527344,
+               "P100":7.640625536441803
             }
          },
          "Memory":{
@@ -223,61 +223,61 @@
          "MethodTitle":"ValidatePhoneNumber",
          "Parameters":"macAddress=15551234567",
          "FullName":"ZeroRedact.Benchmark.Validators.PhoneNumberValidatorBenchmarks.ValidatePhoneNumber(macAddress: \"15551234567\")",
-         "HardwareIntrinsics":"AVX2,AES,BMI1,BMI2,FMA,LZCNT,PCLMUL,POPCNT VectorSize=256",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
          "Statistics":{
             "OriginalValues":[
-               9.076574444770813,9.060393273830414,9.012135863304138,8.990173041820526,9.08280462026596,9.033338725566864,9.056143462657928,9.036603569984436,9.03918445110321,9.051348268985748,9.040987491607666,9.047520160675049
+               5.165378749370575,5.141642689704895,5.158662796020508,5.6179821491241455,5.603805184364319,5.551367998123169,5.609806627035141,5.538615584373474,5.611132830381393,5.593256652355194,5.600591003894806,5.5986568331718445,5.608548223972321,5.588904023170471,5.596382170915604,5.5917128920555115,5.5973537266254425,5.1605224609375,5.158067494630814,5.138731002807617,5.153915286064148,5.601438134908676,5.605638772249222,5.54557740688324,5.14567568898201,5.142541974782944,5.147187411785126,5.1615893840789795,5.144559592008591,5.168340355157852,5.568800121545792,5.586978048086166,5.5898696184158325,5.584193766117096,5.600420385599136,5.602440237998962,5.588066577911377,5.6068189442157745
             ],
-            "N":12,
-            "Min":8.990173041820526,
-            "LowerFence":9.003659524023533,
-            "Q1":9.035787358880043,
-            "Median":9.044253826141357,
-            "Mean":9.043933947881063,
-            "Q3":9.05720591545105,
-            "UpperFence":9.08933375030756,
-            "Max":9.08280462026596,
-            "InterquartileRange":0.021418556571006775,
+            "N":38,
+            "Min":5.138731002807617,
+            "LowerFence":4.501150455325842,
+            "Q1":5.16078919172287,
+            "Median":5.587522312998772,
+            "Mean":5.441451915784886,
+            "Q3":5.6005483493208885,
+            "UpperFence":6.2601870857179165,
+            "Max":5.6179821491241455,
+            "InterquartileRange":0.43975915759801865,
             "LowerOutliers":[
-               8.990173041820526
+               
             ],
             "UpperOutliers":[
                
             ],
             "AllOutliers":[
-               8.990173041820526
+               
             ],
-            "StandardError":0.007366350425334032,
-            "Variance":0.0006511574230658264,
-            "StandardDeviation":0.025517786406070303,
-            "Skewness":-0.4464065968886919,
-            "Kurtosis":2.53704795310967,
+            "StandardError":0.034330972765161206,
+            "Variance":0.04478739625808512,
+            "StandardDeviation":0.21163032924910627,
+            "Skewness":-0.6243139490269624,
+            "Kurtosis":1.373227566727462,
             "ConfidenceInterval":{
-               "N":12,
-               "Mean":9.043933947881063,
-               "StandardError":0.007366350425334032,
+               "N":38,
+               "Mean":5.441451915784886,
+               "StandardError":0.034330972765161206,
                "Level":12,
-               "Margin":0.0326843446273899,
-               "Lower":9.011249603253674,
-               "Upper":9.076618292508453
+               "Margin":0.12268773361326987,
+               "Lower":5.318764182171616,
+               "Upper":5.564139649398156
             },
             "Percentiles":{
-               "P0":8.990173041820526,
-               "P25":9.035787358880043,
-               "P50":9.044253826141357,
-               "P67":9.053122490644455,
-               "P80":9.059543311595917,
-               "P85":9.066056683659554,
-               "P90":9.074956327676773,
-               "P95":9.07937802374363,
-               "P100":9.08280462026596
+               "P0":5.138731002807617,
+               "P25":5.16078919172287,
+               "P50":5.587522312998772,
+               "P67":5.597149699926376,
+               "P80":5.602039396762848,
+               "P85":5.604630298912525,
+               "P90":5.607337728142738,
+               "P95":5.610005557537079,
+               "P100":5.6179821491241455
             }
          },
          "Memory":{
             "Gen0Collections":0,
             "Gen1Collections":0,
             "Gen2Collections":0,
-            "TotalOperations":67108864,
+            "TotalOperations":134217728,
             "BytesAllocatedPerOperation":0
          }
       }

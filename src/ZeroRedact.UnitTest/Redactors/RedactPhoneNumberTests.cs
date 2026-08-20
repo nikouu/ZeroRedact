@@ -156,6 +156,16 @@
             yield return new object[] { null!, "" };
             yield return new object[] { "15551hello234567", "********" };
 
+            yield return new object[] { "911", "***" };
+            yield return new object[] { "12", "**" };
+            yield return new object[] { "1-2", "*-*" };
+            yield return new object[] { "5", "*" };
+
+            yield return new object[] { "1 2 3", "* * *" };
+            yield return new object[] { "(555)", "(***)" };
+            yield return new object[] { "1234", "1234" };
+            yield return new object[] { "12 34", "12 34" };
+
             yield return new object[] { "+15551234567", "+*******4567" };
             yield return new object[] { "+441632960961", "+********0961" };
             yield return new object[] { "+8613712345678", "+*********5678" };

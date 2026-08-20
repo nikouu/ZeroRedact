@@ -1,16 +1,16 @@
 ```
 
-BenchmarkDotNet v0.14.0, Windows 10 (10.0.19045.6691/22H2/2022Update)
-Intel Core i7-7700K CPU 4.20GHz (Kaby Lake), 1 CPU, 8 logical and 4 physical cores
-.NET SDK 10.0.101
-  [Host]     : .NET 10.0.1 (10.0.125.57005), X64 RyuJIT AVX2
-  DefaultJob : .NET 10.0.1 (10.0.125.57005), X64 RyuJIT AVX2
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.8655/25H2/2025Update/HudsonValley2)
+Intel Core Ultra 7 265KF 3.90GHz, 1 CPU, 20 logical and 20 physical cores
+.NET SDK 10.0.300-preview.0.26177.108
+  [Host]     : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v3
+  DefaultJob : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v3
 
 
 ```
 | Method              | phoneNumber       | Mean     | Error     | StdDev    | Allocated |
 |-------------------- |------------------ |---------:|----------:|----------:|----------:|
-| ValidatePhoneNumber | +1 (555) 123-4567 | 7.947 ns | 0.0687 ns | 0.0574 ns |         - |
-| ValidatePhoneNumber | +15551234567      | 5.674 ns | 0.0358 ns | 0.0318 ns |         - |
-| ValidatePhoneNumber | +81-90-1234-5678  | 7.482 ns | 0.0541 ns | 0.0506 ns |         - |
-| ValidatePhoneNumber | 15551234567       | 5.183 ns | 0.0182 ns | 0.0152 ns |         - |
+| ValidatePhoneNumber | +1 (555) 123-4567 | 4.129 ns | 0.0240 ns | 0.0213 ns |         - |
+| ValidatePhoneNumber | +15551234567      | 3.622 ns | 0.0878 ns | 0.1754 ns |         - |
+| ValidatePhoneNumber | +81-90-1234-5678  | 3.665 ns | 0.0140 ns | 0.0124 ns |         - |
+| ValidatePhoneNumber | 15551234567       | 3.310 ns | 0.0507 ns | 0.0474 ns |         - |

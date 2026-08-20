@@ -1,8 +1,13 @@
 # Versions to benchmark (edit this array for future runs)
 $versions = @("3.0.0", "2.4.1", "2.4.0", "2.3.0", "2.2.0", "2.1.0")
 
-# Versions that contain the RedactkDate typo
-$typoVersions = @("2.1.0", "2.2.0", "2.3.0")
+# Versions that contain the RedactkDate typo (method was misspelled in source, fixed in 2.4.1)
+$redactkDateTypoVersions = @("2.1.0", "2.2.0", "2.3.0", "2.4.0")
+
+# Versions where PhoneNumberValidatorBenchmarks has method named "ValidateMacAddresses" instead of
+# "ValidatePhoneNumber" due to a copy-paste error in the benchmark source. Tags are immutable so we
+# fix the JSON output after the run.
+$phoneNumberTypoVersions = @("2.2.0", "2.3.0", "2.4.0", "2.4.1")
 
 # Output directory for benchmark results
 $outputBase = "C:\temp\ZeroRedactBenchmarks"
@@ -108,24 +113,36 @@ foreach ($version in $versions) {
 
     Write-Host "Copied $($jsonFiles.Count) JSON files to $versionOutputDir"
 
-    # 7. Fix RedactkDate typo for affected versions
-    if ($typoVersions -contains $version) {
+    # 7. Fix known typos in benchmark output for affected versions
+
+    # Fix "RedactkDate" -> "RedactDate" (misspelled method name in source, fixed in 2.4.0)
+    if ($redactkDateTypoVersions -contains $version) {
         Write-Host "Fixing RedactkDate typo in JSON files..."
         $copiedFiles = Get-ChildItem -Path $versionOutputDir -Filter "*.json"
 
         foreach ($file in $copiedFiles) {
-            # Fix content
             $content = Get-Content -Path $file.FullName -Raw
             if ($content -match "RedactkDate") {
                 $content = $content -replace "RedactkDate", "RedactDate"
                 Set-Content -Path $file.FullName -Value $content -NoNewline
             }
 
-            # Rename file if needed
             if ($file.Name -match "RedactkDate") {
                 $newName = $file.Name -replace "RedactkDate", "RedactDate"
                 Rename-Item -Path $file.FullName -NewName $newName
             }
+        }
+    }
+
+    # Fix PhoneNumber validator method name: "ValidateMacAddresses" -> "ValidatePhoneNumber"
+    # (copy-paste error in benchmark source, fixed in 3.0.0. Tags are immutable so we fix the output here)
+    if ($phoneNumberTypoVersions -contains $version) {
+        $phoneFile = Join-Path $versionOutputDir "ZeroRedact.Benchmark.Validators.PhoneNumberValidatorBenchmarks-report-brief.json"
+        if (Test-Path -Path $phoneFile) {
+            Write-Host "Fixing PhoneNumber validator method name in JSON..."
+            $content = Get-Content -Path $phoneFile -Raw
+            $content = $content -replace "ValidateMacAddresses", "ValidatePhoneNumber"
+            Set-Content -Path $phoneFile -Value $content -NoNewline
         }
     }
 

@@ -1,15 +1,15 @@
 ```
 
-BenchmarkDotNet v0.14.0, Windows 10 (10.0.19045.6691/22H2/2022Update)
-Intel Core i7-7700K CPU 4.20GHz (Kaby Lake), 1 CPU, 8 logical and 4 physical cores
-.NET SDK 10.0.101
-  [Host]     : .NET 10.0.1 (10.0.125.57005), X64 RyuJIT AVX2
-  DefaultJob : .NET 10.0.1 (10.0.125.57005), X64 RyuJIT AVX2
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.8655/25H2/2025Update/HudsonValley2)
+Intel Core Ultra 7 265KF 3.90GHz, 1 CPU, 20 logical and 20 physical cores
+.NET SDK 10.0.300-preview.0.26177.108
+  [Host]     : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v3
+  DefaultJob : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v3
 
 
 ```
-| Method                | ipAddress   | Mean     | Error     | StdDev    | Allocated |
-|---------------------- |------------ |---------:|----------:|----------:|----------:|
-| ValidateIPv4Addresses | 10.0.0.1    | 2.617 ns | 0.0128 ns | 0.0100 ns |         - |
-| ValidateIPv4Addresses | 192.168.1.1 | 3.059 ns | 0.0181 ns | 0.0151 ns |         - |
-| ValidateIPv4Addresses | 8.8.8.8     | 7.293 ns | 0.0323 ns | 0.0286 ns |         - |
+| Method                | ipAddress   | Mean     | Error     | StdDev    | Median   | Allocated |
+|---------------------- |------------ |---------:|----------:|----------:|---------:|----------:|
+| ValidateIPv4Addresses | 10.0.0.1    | 1.116 ns | 0.0032 ns | 0.0027 ns | 1.117 ns |         - |
+| ValidateIPv4Addresses | 192.168.1.1 | 1.205 ns | 0.0054 ns | 0.0051 ns | 1.205 ns |         - |
+| ValidateIPv4Addresses | 8.8.8.8     | 4.337 ns | 0.1002 ns | 0.1979 ns | 4.432 ns |         - |

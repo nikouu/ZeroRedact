@@ -60,41 +60,43 @@ namespace ZeroRedact
         // Technically the same as the IPv6 redaction
         private static unsafe string CreateShowLastByteRedaction(ReadOnlySpan<char> macAddress, char redactionCharacter)
         {
-            ref var valueRef = ref MemoryMarshal.GetReference(macAddress);
-            var valuePtr = (IntPtr)Unsafe.AsPointer(ref valueRef);
-
-            var redactorState = new RedactorState
+            // The input must be pinned for the duration of string.Create: its allocation can trigger a
+            // GC that would otherwise move the underlying string, leaving the captured pointer dangling.
+            fixed (char* valuePtr = macAddress)
             {
-                StartPointer = valuePtr,
-                RedactionCharacter = redactionCharacter
-            };
-
-            var result = string.Create(macAddress.Length, redactorState, static (outputBuffer, state) =>
-            {
-                var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
-
-                var lastSeparator = input.LastIndexOf(':');
-                if (lastSeparator == -1)
+                var redactorState = new RedactorState
                 {
-                    lastSeparator = input.LastIndexOf('-');
-                }
+                    StartPointer = (IntPtr)valuePtr,
+                    RedactionCharacter = redactionCharacter
+                };
 
-                for (int i = 0; i < lastSeparator; i++)
+                var result = string.Create(macAddress.Length, redactorState, static (outputBuffer, state) =>
                 {
-                    if (char.IsLetterOrDigit(input[i]))
-                    {
-                        outputBuffer[i] = state.RedactionCharacter;
-                    }
-                    else
-                    {
-                        outputBuffer[i] = input[i];
-                    }
-                }
+                    var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
 
-                input[lastSeparator..].CopyTo(outputBuffer[lastSeparator..]);
-            });
+                    var lastSeparator = input.LastIndexOf(':');
+                    if (lastSeparator == -1)
+                    {
+                        lastSeparator = input.LastIndexOf('-');
+                    }
 
-            return result;
+                    for (int i = 0; i < lastSeparator; i++)
+                    {
+                        if (char.IsLetterOrDigit(input[i]))
+                        {
+                            outputBuffer[i] = state.RedactionCharacter;
+                        }
+                        else
+                        {
+                            outputBuffer[i] = input[i];
+                        }
+                    }
+
+                    input[lastSeparator..].CopyTo(outputBuffer[lastSeparator..]);
+                });
+
+                return result;
+            }
         }
     }
 }

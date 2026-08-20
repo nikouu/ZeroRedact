@@ -1,0 +1,285 @@
+{
+   "Title":"ZeroRedact.Benchmark.Validators.MACAddressValidatorBenchmarks-20260711-174032",
+   "HostEnvironmentInfo":{
+      "BenchmarkDotNetCaption":"BenchmarkDotNet",
+      "BenchmarkDotNetVersion":"0.15.8",
+      "OsVersion":"Windows 11 (10.0.26200.8655/25H2/2025Update/HudsonValley2)",
+      "ProcessorName":"Intel Core Ultra 7 265KF",
+      "PhysicalProcessorCount":1,
+      "PhysicalCoreCount":20,
+      "LogicalCoreCount":20,
+      "RuntimeVersion":".NET 10.0.5 (10.0.5, 10.0.526.15411)",
+      "Architecture":"X64",
+      "HasAttachedDebugger":false,
+      "HasRyuJit":true,
+      "Configuration":"RELEASE",
+      "DotNetCliVersion":"10.0.300-preview.0.26177.108",
+      "ChronometerFrequency":{
+         "Hertz":10000000
+      },
+      "HardwareTimerKind":"Unknown"
+   },
+   "Benchmarks":[
+      {
+         "DisplayInfo":"MACAddressValidatorBenchmarks.ValidateMacAddresses: DefaultJob [macAddress=00-1A-2B-3C-4D-5E]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"MACAddressValidatorBenchmarks",
+         "Method":"ValidateMacAddresses",
+         "MethodTitle":"ValidateMacAddresses",
+         "Parameters":"macAddress=00-1A-2B-3C-4D-5E",
+         "FullName":"ZeroRedact.Benchmark.Validators.MACAddressValidatorBenchmarks.ValidateMacAddresses(macAddress: \"00-1A-2B-3C-4D-5E\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               1.1000709608197212,1.0982517153024673,1.100018434226513,1.106249913573265,1.102401502430439,1.1027580127120018,1.102793775498867,1.0974584147334099,1.1066371574997902,1.1010756716132164,1.09765212982893,1.1041272431612015,1.096467673778534,1.0983655229210854
+            ],
+            "N":14,
+            "Min":1.096467673778534,
+            "LowerFence":1.0915231658145785,
+            "Q1":1.0982801672071218,
+            "Median":1.1005733162164688,
+            "Mean":1.1010234377213888,
+            "Q3":1.1027848348021507,
+            "UpperFence":1.109541836194694,
+            "Max":1.1066371574997902,
+            "InterquartileRange":0.004504667595028877,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.0008707784700643357,
+            "Variance":1.0615572014986192e-05,
+            "StandardDeviation":0.003258154694759933,
+            "Skewness":0.29497072563108245,
+            "Kurtosis":1.7030389708926463,
+            "ConfidenceInterval":{
+               "N":14,
+               "Mean":1.1010234377213888,
+               "StandardError":0.0008707784700643357,
+               "Level":12,
+               "Margin":0.0036754093930818446,
+               "Lower":1.097348028328307,
+               "Upper":1.1046988471144705
+            },
+            "Percentiles":{
+               "P0":1.096467673778534,
+               "P25":1.0982801672071218,
+               "P50":1.1005733162164688,
+               "P67":1.1026546247303486,
+               "P80":1.1033271625638008,
+               "P85":1.1042333766818047,
+               "P90":1.105613112449646,
+               "P95":1.1063854489475489,
+               "P100":1.1066371574997902
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":536870912,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"MACAddressValidatorBenchmarks.ValidateMacAddresses: DefaultJob [macAddress=00-1A(...)6F-70 [23]]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"MACAddressValidatorBenchmarks",
+         "Method":"ValidateMacAddresses",
+         "MethodTitle":"ValidateMacAddresses",
+         "Parameters":"macAddress=00-1A(...)6F-70 [23]",
+         "FullName":"ZeroRedact.Benchmark.Validators.MACAddressValidatorBenchmarks.ValidateMacAddresses(macAddress: \"00-1A-2B-3C-4D-5E-6F-70\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               1.2526899576187134,1.2523099780082703,1.2495651841163635,1.2442924082279205,1.2450609356164932,1.24659463763237,1.2509923428297043,1.249530166387558,1.2559771537780762,1.252453401684761,1.2525901198387146,1.2487106025218964,1.2515854090452194
+            ],
+            "N":13,
+            "Min":1.2442924082279205,
+            "LowerFence":1.2430964037775993,
+            "Q1":1.2487106025218964,
+            "Median":1.2509923428297043,
+            "Mean":1.25018094594662,
+            "Q3":1.252453401684761,
+            "UpperFence":1.258067600429058,
+            "Max":1.2559771537780762,
+            "InterquartileRange":0.003742799162864685,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.0009293593525393495,
+            "Variance":1.1228214479980664e-05,
+            "StandardDeviation":0.003350852798912639,
+            "Skewness":-0.2842268163070568,
+            "Kurtosis":2.021733338840138,
+            "ConfidenceInterval":{
+               "N":13,
+               "Mean":1.25018094594662,
+               "StandardError":0.0009293593525393495,
+               "Level":12,
+               "Margin":0.004012779710651328,
+               "Lower":1.2461681662359687,
+               "Upper":1.2541937256572713
+            },
+            "Percentiles":{
+               "P0":1.2442924082279205,
+               "P25":1.2487106025218964,
+               "P50":1.2509923428297043,
+               "P67":1.25231571495533,
+               "P80":1.2525354325771332,
+               "P85":1.2526100873947144,
+               "P90":1.2526699900627136,
+               "P95":1.2540048360824585,
+               "P100":1.2559771537780762
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":268435456,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"MACAddressValidatorBenchmarks.ValidateMacAddresses: DefaultJob [macAddress=00:1A:2B:3C:4D:5E]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"MACAddressValidatorBenchmarks",
+         "Method":"ValidateMacAddresses",
+         "MethodTitle":"ValidateMacAddresses",
+         "Parameters":"macAddress=00:1A:2B:3C:4D:5E",
+         "FullName":"ZeroRedact.Benchmark.Validators.MACAddressValidatorBenchmarks.ValidateMacAddresses(macAddress: \"00:1A:2B:3C:4D:5E\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               1.1042281985282898,1.104203425347805,1.1088661849498749,1.1114710941910744,1.1148884892463684,1.1068269610404968,1.1085119098424911,1.1072475463151932,1.1049896478652954,1.1057808995246887,1.1093489825725555,1.1065073311328888,1.1106951162219048
+            ],
+            "N":13,
+            "Min":1.104203425347805,
+            "LowerFence":1.1004287749528885,
+            "Q1":1.1057808995246887,
+            "Median":1.1072475463151932,
+            "Mean":1.1079665989829943,
+            "Q3":1.1093489825725555,
+            "UpperFence":1.1147011071443558,
+            "Max":1.1148884892463684,
+            "InterquartileRange":0.0035680830478668213,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               1.1148884892463684
+            ],
+            "AllOutliers":[
+               1.1148884892463684
+            ],
+            "StandardError":0.0008637217059954164,
+            "Variance":9.698197410299224e-06,
+            "StandardDeviation":0.0031141928986977065,
+            "Skewness":0.6398161431423047,
+            "Kurtosis":2.4617219388031275,
+            "ConfidenceInterval":{
+               "N":13,
+               "Mean":1.1079665989829943,
+               "StandardError":0.0008637217059954164,
+               "Level":12,
+               "Margin":0.003729370052603855,
+               "Lower":1.1042372289303906,
+               "Upper":1.111695969035598
+            },
+            "Percentiles":{
+               "P0":1.104203425347805,
+               "P25":1.1057808995246887,
+               "P50":1.1072475463151932,
+               "P67":1.108885496854782,
+               "P80":1.110156662762165,
+               "P85":1.1108503118157387,
+               "P90":1.1113158985972404,
+               "P95":1.112838052213192,
+               "P100":1.1148884892463684
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":536870912,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"MACAddressValidatorBenchmarks.ValidateMacAddresses: DefaultJob [macAddress=00:1A(...)6F:70 [23]]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"MACAddressValidatorBenchmarks",
+         "Method":"ValidateMacAddresses",
+         "MethodTitle":"ValidateMacAddresses",
+         "Parameters":"macAddress=00:1A(...)6F:70 [23]",
+         "FullName":"ZeroRedact.Benchmark.Validators.MACAddressValidatorBenchmarks.ValidateMacAddresses(macAddress: \"00:1A:2B:3C:4D:5E:6F:70\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               1.1442042887210846,1.1416126042604446,1.1453565210103989,1.1427495628595352,1.1448431760072708,1.1429276317358017,1.1401224881410599,1.1373821645975113,1.1443108320236206,1.142721250653267,1.1459771543741226,1.1426981538534164
+            ],
+            "N":12,
+            "Min":1.1373821645975113,
+            "LowerFence":1.139401039108634,
+            "Q1":1.1424267664551735,
+            "Median":1.1428385972976685,
+            "Mean":1.1429088190197945,
+            "Q3":1.1444439180195332,
+            "UpperFence":1.1474696453660727,
+            "Max":1.1459771543741226,
+            "InterquartileRange":0.002017151564359665,
+            "LowerOutliers":[
+               1.1373821645975113
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               1.1373821645975113
+            ],
+            "StandardError":0.000690215961839421,
+            "Variance":5.716776887735006e-06,
+            "StandardDeviation":0.002390978228201797,
+            "Skewness":-0.8347273392995407,
+            "Kurtosis":2.9100104414637373,
+            "ConfidenceInterval":{
+               "N":12,
+               "Mean":1.1429088190197945,
+               "StandardError":0.000690215961839421,
+               "Level":12,
+               "Margin":0.00306247396085044,
+               "Lower":1.139846345058944,
+               "Upper":1.145971292980645
+            },
+            "Percentiles":{
+               "P0":1.1373821645975113,
+               "P25":1.1424267664551735,
+               "P50":1.1428385972976685,
+               "P67":1.144243709743023,
+               "P80":1.1447367072105408,
+               "P85":1.1450228467583656,
+               "P90":1.145305186510086,
+               "P95":1.1456358060240746,
+               "P100":1.1459771543741226
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":268435456,
+            "BytesAllocatedPerOperation":0
+         }
+      }
+   ]
+}

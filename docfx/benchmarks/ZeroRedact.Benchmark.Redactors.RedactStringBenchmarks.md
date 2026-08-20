@@ -74,11 +74,11 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.0.0</th><th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">4.0.0</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactString_String</td><td class="number-col">17.229 ns</td><td class="number-col">17.062 ns</td><td class="number-col">16.495 ns</td><td class="number-col">16.542 ns</td><td class="number-col">17.626 ns</td><td class="number-col">16.244 ns</td><td class="number-col">10.088 ns</td><td class="number-col">9.726 ns</td></tr><tr><td class="method-col">RedactString_ReadOnlySpan</td><td class="number-col">18.751 ns</td><td class="number-col">19.659 ns</td><td class="number-col">17.267 ns</td><td class="number-col">17.198 ns</td><td class="number-col">17.840 ns</td><td class="number-col">17.348 ns</td><td class="number-col">10.537 ns</td><td class="number-col">9.420 ns</td></tr>
+            <tr><td class="method-col">RedactString_String</td><td class="number-col">12.432 ns</td><td class="number-col">12.769 ns</td><td class="number-col">11.234 ns</td><td class="number-col">12.126 ns</td><td class="number-col">11.714 ns</td><td class="number-col">4.884 ns</td><td class="number-col">4.900 ns</td></tr><tr><td class="method-col">RedactString_ReadOnlySpan</td><td class="number-col">13.455 ns</td><td class="number-col">12.408 ns</td><td class="number-col">13.094 ns</td><td class="number-col">13.123 ns</td><td class="number-col">11.984 ns</td><td class="number-col">5.368 ns</td><td class="number-col">5.765 ns</td></tr>
         </tbody>
     </table>
 </div>
@@ -95,17 +95,17 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.0.0</th><th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">4.0.0</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactString_String</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td></tr><tr><td class="method-col">RedactString_ReadOnlySpan</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td></tr>
+            <tr><td class="method-col">RedactString_String</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td></tr><tr><td class="method-col">RedactString_ReadOnlySpan</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td><td class="number-col">80 B</td></tr>
         </tbody>
     </table>
 </div>
 
 <script>
-    const versions_ZeroRedact_Benchmark_Redactors_RedactStringBenchmarks = ["2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0", "4.0.0"];
+    const versions_ZeroRedact_Benchmark_Redactors_RedactStringBenchmarks = ["2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0", "3.0.1"];
     
     // Duration Chart
     new Chart(document.getElementById('durationChart_ZeroRedact_Benchmark_Redactors_RedactStringBenchmarks'), {
@@ -115,14 +115,14 @@
             datasets: [
             {
                 label: 'RedactString_String',
-                data: [17.23, 17.06, 16.50, 16.54, 17.63, 16.24, 10.09, 9.73],
+                data: [12.43, 12.77, 11.23, 12.13, 11.71, 4.88, 4.90],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
                 tension: 0.1
             },
             {
                 label: 'RedactString_ReadOnlySpan',
-                data: [18.75, 19.66, 17.27, 17.20, 17.84, 17.35, 10.54, 9.42],
+                data: [13.45, 12.41, 13.09, 13.12, 11.98, 5.37, 5.76],
                 borderColor: '#36A2EB',
                 backgroundColor: '#36A2EB33',
                 tension: 0.1
@@ -168,14 +168,14 @@
             datasets: [
             {
                 label: 'RedactString_String',
-                data: [80, 80, 80, 80, 80, 80, 80, 80],
+                data: [80, 80, 80, 80, 80, 80, 80],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
                 tension: 0.1
             },
             {
                 label: 'RedactString_ReadOnlySpan',
-                data: [80, 80, 80, 80, 80, 80, 80, 80],
+                data: [80, 80, 80, 80, 80, 80, 80],
                 borderColor: '#36A2EB',
                 backgroundColor: '#36A2EB33',
                 tension: 0.1

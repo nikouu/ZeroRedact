@@ -10,9 +10,10 @@
                 return false;
             }
 
-            
+            // The final dot must sit in the domain. A dotless domain lets ShowFirstCharacters
+            // copy from inside the username instead of the TLD.
             var finalDotIndex = email.LastIndexOf('.');
-            if (finalDotIndex == -1)
+            if (finalDotIndex < finalAtIndex)
             {
                 return false;
             }

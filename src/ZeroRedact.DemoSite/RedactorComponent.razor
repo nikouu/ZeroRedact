@@ -1,18 +1,13 @@
-﻿@using System.Reflection
-
 <div class="box">
     <div class="content">
-        <h2 class="subtitle">@FunctionName</h2>
+        <h2 class="subtitle">@Tile.Name</h2>
         <div class="field">
             <label class="label">Redaction type</label>
             <div class="control">
-                <select class="select" style="width:100%" value="@currentRedactionType" @onchange="UpdateRedactedText">
-                    @if (redactionTypes != null)
+                <select class="select" style="width:100%" value="@currentRedactionType" @onchange="OnRedactionTypeChanged">
+                    @foreach (var redactionType in Tile.RedactionTypes)
                     {
-                        @foreach (var enumValue in redactionTypes)
-                        {
-                            <option value="@enumValue">@enumValue</option>
-                        }
+                        <option value="@redactionType">@redactionType</option>
                     }
                 </select>
             </div>
@@ -21,134 +16,102 @@
         <div class="field">
             <label class="label">Result:</label>
             <div class="control">
-                <textarea class="textarea is-static has-fixed-size" rows="3" readonly @bind="redactedText" />
+                <textarea class="textarea is-static has-fixed-size" rows="3" readonly value="@redactedText" />
             </div>
+            @if (inputHint is not null)
+            {
+                <p class="help">@inputHint</p>
+            }
         </div>
     </div>
 </div>
 
 @code {
-    [Parameter]
-    public string FunctionName { get; set; }
+    private static readonly DateTime SampleDate = new(2024, 6, 15);
+    private static readonly Redactor redactor = new();
+
+    [Parameter, EditorRequired]
+    public RedactorTileInfo Tile { get; set; } = default!;
 
     [Parameter]
-    public string InputText { get; set; }
+    public string InputText { get; set; } = string.Empty;
 
-    private string redactedText;
+    private string currentRedactionType = string.Empty;
 
-    private string currentRedactionType { get; set; }
+    private string redactedText = string.Empty;
 
-    private Redactor redactor { get; set; }
-
-    private MethodInfo redactorMethod;
-
-    private List<string> redactionTypes = new List<string>();
-
-    private Type enumType;
-
-    private Type redactorOptionsType;
-
-    private PropertyInfo enumProperty;
-    //private object redactorOptionsInstance;
-
+    private string? inputHint;
 
     protected override void OnInitialized()
     {
-        Console.WriteLine($"Initializing {FunctionName} component");
-
-        redactor = new Redactor();
-
-        var methods = redactor.GetType().GetMethods()
-        .Where(m => m.Name == FunctionName &&
-               m.ReturnType == typeof(string) &&
-               m.GetParameters()[0].ParameterType == typeof(string) &&
-               m.GetParameters().Length == 2).ToList();
-
-        redactorMethod = methods[0];
-        redactorOptionsType = redactorMethod.GetParameters()[1].ParameterType;
-
-        enumProperty = redactorOptionsType.GetProperties()
-            .FirstOrDefault(p => p.PropertyType.IsEnum);
-
-        if (enumProperty != null)
-        {
-            enumType = enumProperty.PropertyType;
-
-            redactionTypes = Enum.GetNames(enumType).ToList();
-
-            var fullEnumValue = Enum.GetNames(enumType).FirstOrDefault(name => name.Equals("full", StringComparison.OrdinalIgnoreCase));
-            currentRedactionType = fullEnumValue ?? redactionTypes.First();
-        }
-
-        UpdateRedactedText(new ChangeEventArgs
-            {
-                Value = currentRedactionType
-            });
+        currentRedactionType = Tile.DefaultRedactionType;
     }
 
     protected override void OnParametersSet()
     {
-        UpdateRedactedText(new ChangeEventArgs
-            {
-                Value = currentRedactionType
-            });
+        UpdateRedactedText();
     }
 
-
-    private void UpdateRedactedText(ChangeEventArgs e)
+    private void OnRedactionTypeChanged(ChangeEventArgs e)
     {
-        currentRedactionType = e.Value.ToString();
+        if (e.Value?.ToString() is { Length: > 0 } redactionType)
+        {
+            currentRedactionType = redactionType;
+        }
 
-        // Get the selected enum value
-        var enumValue = Enum.Parse(enumType, currentRedactionType);
-
-        //Console.WriteLine(enumValue);
-
-        // Create an instance of EmailAddressRedactorOptions
-        var redactorOptionsInstance = Activator.CreateInstance(redactorOptionsType);
-
-        // Set the enum property to the selected value of the enum
-        enumProperty.SetValue(redactorOptionsInstance, enumValue);
-
-        //Console.WriteLine($"{FunctionName}: {InputText}");
-
-        redactedText = redactorMethod.Invoke(redactor, new object[] { InputText, redactorOptionsInstance }).ToString();
-
-        StateHasChanged();
+        UpdateRedactedText();
     }
 
     public void ShuffleSelect()
     {
-        if (redactionTypes != null && redactionTypes.Count > 1)
+        var otherRedactionTypes = Tile.WeightedRedactionTypes
+            .Where(redactionType => redactionType != currentRedactionType)
+            .ToList();
+
+        if (otherRedactionTypes.Count == 0)
         {
-            string randomRedactionType;
-            do
-            {
-                var weightedList = redactionTypes.SelectMany(type =>
-                {
-                    if (type.Equals("all", StringComparison.OrdinalIgnoreCase))
-                    {
-                        return Enumerable.Repeat(type, 1);
-                    }
-                    else if (type.Equals("fixedlength", StringComparison.OrdinalIgnoreCase))
-                    {
-                        return Enumerable.Repeat(type, 1);
-                    }
-                    return Enumerable.Repeat(type, 3);
-                }).ToList();
-
-                var randomIndex = Random.Shared.Next(weightedList.Count);
-                randomRedactionType = weightedList[randomIndex];
-            } while (randomRedactionType == currentRedactionType);
-
-            currentRedactionType = randomRedactionType;
-
-            UpdateRedactedText(new ChangeEventArgs
-                {
-                    Value = randomRedactionType
-                });
-
-            StateHasChanged();
+            return;
         }
+
+        currentRedactionType = otherRedactionTypes[Random.Shared.Next(otherRedactionTypes.Count)];
+        UpdateRedactedText();
+        StateHasChanged();
+    }
+
+    private void UpdateRedactedText()
+    {
+        var options = Tile.OptionsByRedactionType[currentRedactionType];
+
+        try
+        {
+            redactedText = (string)Tile.Method.Invoke(redactor, [GetInputArgument(), options])!;
+        }
+        catch (Exception exception)
+        {
+            redactedText = $"Error: {(exception.InnerException ?? exception).Message}";
+        }
+    }
+
+    private object GetInputArgument()
+    {
+        if (Tile.InputKind == RedactorInputKind.String)
+        {
+            inputHint = null;
+            return InputText;
+        }
+
+        if (DateTime.TryParse(InputText, out var date))
+        {
+            inputHint = null;
+        }
+        else
+        {
+            inputHint = $"Showing sample date {SampleDate:yyyy-MM-dd} — type a date to use your own";
+            date = SampleDate;
+        }
+
+        return Tile.Method.GetParameters()[0].ParameterType == typeof(DateOnly)
+            ? DateOnly.FromDateTime(date)
+            : date;
     }
 }

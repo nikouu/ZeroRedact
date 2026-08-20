@@ -55,50 +55,54 @@ namespace ZeroRedact
 
         private static unsafe string CreateFirstHalfStringRedaction(ReadOnlySpan<char> value, char redactionCharacter)
         {
-            ref var valueRef = ref MemoryMarshal.GetReference(value);
-            var valuePtr = (IntPtr)Unsafe.AsPointer(ref valueRef);
-
-            var redactorState = new RedactorState
+            // The input must be pinned for the duration of string.Create: its allocation can trigger a
+            // GC that would otherwise move the underlying string, leaving the captured pointer dangling.
+            fixed (char* valuePtr = value)
             {
-                StartPointer = valuePtr,
-                RedactionCharacter = redactionCharacter
-            };
+                var redactorState = new RedactorState
+                {
+                    StartPointer = (IntPtr)valuePtr,
+                    RedactionCharacter = redactionCharacter
+                };
 
-            var result = string.Create(value.Length, redactorState, static (outputBuffer, state) =>
-            {
-                var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
-                var halfLength = (input.Length + 1) / 2;
+                var result = string.Create(value.Length, redactorState, static (outputBuffer, state) =>
+                {
+                    var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
+                    var halfLength = (input.Length + 1) / 2;
 
-                outputBuffer[..halfLength].Fill(state.RedactionCharacter);
-                input[halfLength..].CopyTo(outputBuffer[halfLength..]);
-            });
+                    outputBuffer[..halfLength].Fill(state.RedactionCharacter);
+                    input[halfLength..].CopyTo(outputBuffer[halfLength..]);
+                });
 
-            return result;
+                return result;
+            }
         }
 
         private static unsafe string CreateSecondHalfStringRedaction(ReadOnlySpan<char> value, char redactionCharacter)
         {
-            ref var valueRef = ref MemoryMarshal.GetReference(value);
-            var valuePtr = (IntPtr)Unsafe.AsPointer(ref valueRef);
-
-            var redactorState = new RedactorState
+            // The input must be pinned for the duration of string.Create: its allocation can trigger a
+            // GC that would otherwise move the underlying string, leaving the captured pointer dangling.
+            fixed (char* valuePtr = value)
             {
-                StartPointer = valuePtr,
-                RedactionCharacter = redactionCharacter
-            };
+                var redactorState = new RedactorState
+                {
+                    StartPointer = (IntPtr)valuePtr,
+                    RedactionCharacter = redactionCharacter
+                };
 
-            var result = string.Create(value.Length, redactorState, static (outputBuffer, state) =>
-            {
-                var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
-                var halfLength = (input.Length + 1) / 2;
+                var result = string.Create(value.Length, redactorState, static (outputBuffer, state) =>
+                {
+                    var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
+                    var halfLength = (input.Length + 1) / 2;
 
-                var secondHalfLength = outputBuffer.Length - halfLength;
+                    var secondHalfLength = outputBuffer.Length - halfLength;
 
-                outputBuffer[secondHalfLength..].Fill(state.RedactionCharacter);
-                input[..secondHalfLength].CopyTo(outputBuffer[..secondHalfLength]);
-            });
+                    outputBuffer[secondHalfLength..].Fill(state.RedactionCharacter);
+                    input[..secondHalfLength].CopyTo(outputBuffer[..secondHalfLength]);
+                });
 
-            return result;
+                return result;
+            }
         }
 
         // Note that:
@@ -106,32 +110,34 @@ namespace ZeroRedact
         // - Length 2: Shows both characters (no middle to redact)
         private static unsafe string CreateShowFirstAndLastRedaction(ReadOnlySpan<char> value, char redactionCharacter)
         {
-            ref var valueRef = ref MemoryMarshal.GetReference(value);
-            var valuePtr = (IntPtr)Unsafe.AsPointer(ref valueRef);
-
-            var redactorState = new RedactorState
+            // The input must be pinned for the duration of string.Create: its allocation can trigger a
+            // GC that would otherwise move the underlying string, leaving the captured pointer dangling.
+            fixed (char* valuePtr = value)
             {
-                StartPointer = valuePtr,
-                RedactionCharacter = redactionCharacter
-            };
-
-            var result = string.Create(value.Length, redactorState, static (outputBuffer, state) =>
-            {
-                var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
-
-                // Micro-optimisation for short strings
-                if (outputBuffer.Length <= 2)
+                var redactorState = new RedactorState
                 {
-                    input.CopyTo(outputBuffer);
-                    return;
-                }
+                    StartPointer = (IntPtr)valuePtr,
+                    RedactionCharacter = redactionCharacter
+                };
 
-                outputBuffer.Fill(state.RedactionCharacter);
-                outputBuffer[0] = input[0];
-                outputBuffer[^1] = input[^1];
-            });
+                var result = string.Create(value.Length, redactorState, static (outputBuffer, state) =>
+                {
+                    var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
 
-            return result;
+                    // Micro-optimisation for short strings
+                    if (outputBuffer.Length <= 2)
+                    {
+                        input.CopyTo(outputBuffer);
+                        return;
+                    }
+
+                    outputBuffer.Fill(state.RedactionCharacter);
+                    outputBuffer[0] = input[0];
+                    outputBuffer[^1] = input[^1];
+                });
+
+                return result;
+            }
         }
     }
 }
