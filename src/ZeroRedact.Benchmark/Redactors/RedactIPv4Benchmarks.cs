@@ -21,12 +21,6 @@ namespace ZeroRedact.Benchmark.Redactors
             return _redactor.RedactIPv4Address(IPv4Input.Value, new IPv4AddressRedactorOptions { RedactorType = IPv4Input.RedactorType });
         }
 
-        [Benchmark]
-        public ReadOnlySpan<char> RedactIPv4_ReadOnlySpan()
-        {
-            return _redactor.RedactIPv4Address(IPv4Input.Value.AsSpan(), new IPv4AddressRedactorOptions { RedactorType = IPv4Input.RedactorType });
-        }
-
         public static IEnumerable<RedactIPv4Input> IPv4InputData =>
         [
             new RedactIPv4Input("192.168.0.1", IPv4AddressRedaction.All),

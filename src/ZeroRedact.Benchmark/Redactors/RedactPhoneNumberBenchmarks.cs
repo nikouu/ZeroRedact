@@ -21,12 +21,6 @@ namespace ZeroRedact.Benchmark.Redactors
             return _redactor.RedactPhoneNumber(PhoneNumberInput.Value, new PhoneNumberRedactorOptions { RedactorType = PhoneNumberInput.RedactorType });
         }
 
-        [Benchmark]
-        public ReadOnlySpan<char> RedactPhoneNumber_ReadOnlySpan()
-        {
-            return _redactor.RedactPhoneNumber(PhoneNumberInput.Value.AsSpan(), new PhoneNumberRedactorOptions { RedactorType = PhoneNumberInput.RedactorType });
-        }
-
         public static IEnumerable<RedactPhoneNumberInput> PhoneNumberInputData =>
         [
             new RedactPhoneNumberInput("123-456-7890", PhoneNumberRedaction.All),

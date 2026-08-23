@@ -74,11 +74,11 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th><th class="number-col">4.0.0</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactEmailAddress_String</td><td class="number-col">30.313 ns</td><td class="number-col">32.402 ns</td><td class="number-col">30.891 ns</td><td class="number-col">32.530 ns</td><td class="number-col">26.107 ns</td><td class="number-col">38.717 ns</td><td class="number-col">36.116 ns</td></tr><tr><td class="method-col">RedactEmailAddress_ReadOnlySpan</td><td class="number-col">31.787 ns</td><td class="number-col">31.413 ns</td><td class="number-col">31.793 ns</td><td class="number-col">32.804 ns</td><td class="number-col">32.469 ns</td><td class="number-col">39.980 ns</td><td class="number-col">37.073 ns</td></tr>
+            <tr><td class="method-col">RedactEmailAddress_String</td><td class="number-col">30.313 ns</td><td class="number-col">32.402 ns</td><td class="number-col">30.891 ns</td><td class="number-col">32.530 ns</td><td class="number-col">26.107 ns</td><td class="number-col">38.717 ns</td><td class="number-col">36.116 ns</td><td class="number-col">46.895 ns</td></tr>
         </tbody>
     </table>
 </div>
@@ -95,17 +95,17 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th><th class="number-col">4.0.0</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactEmailAddress_String</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td></tr><tr><td class="method-col">RedactEmailAddress_ReadOnlySpan</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td></tr>
+            <tr><td class="method-col">RedactEmailAddress_String</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td><td class="number-col">224 B</td></tr>
         </tbody>
     </table>
 </div>
 
 <script>
-    const versions_ZeroRedact_Benchmark_Redactors_RedactEmailAddressBenchmarks = ["2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0", "3.0.1"];
+    const versions_ZeroRedact_Benchmark_Redactors_RedactEmailAddressBenchmarks = ["2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0", "3.0.1", "4.0.0"];
     
     // Duration Chart
     new Chart(document.getElementById('durationChart_ZeroRedact_Benchmark_Redactors_RedactEmailAddressBenchmarks'), {
@@ -115,16 +115,9 @@
             datasets: [
             {
                 label: 'RedactEmailAddress_String',
-                data: [30.31, 32.40, 30.89, 32.53, 26.11, 38.72, 36.12],
+                data: [30.31, 32.40, 30.89, 32.53, 26.11, 38.72, 36.12, 46.89],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
-                tension: 0.1
-            },
-            {
-                label: 'RedactEmailAddress_ReadOnlySpan',
-                data: [31.79, 31.41, 31.79, 32.80, 32.47, 39.98, 37.07],
-                borderColor: '#36A2EB',
-                backgroundColor: '#36A2EB33',
                 tension: 0.1
             }]
         },
@@ -168,16 +161,9 @@
             datasets: [
             {
                 label: 'RedactEmailAddress_String',
-                data: [224, 224, 224, 224, 224, 224, 224],
+                data: [224, 224, 224, 224, 224, 224, 224, 224],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
-                tension: 0.1
-            },
-            {
-                label: 'RedactEmailAddress_ReadOnlySpan',
-                data: [224, 224, 224, 224, 224, 224, 224],
-                borderColor: '#36A2EB',
-                backgroundColor: '#36A2EB33',
                 tension: 0.1
             }]
         },

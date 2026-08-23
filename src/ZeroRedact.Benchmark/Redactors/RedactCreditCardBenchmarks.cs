@@ -21,12 +21,6 @@ namespace ZeroRedact.Benchmark.Redactors
             return _redactor.RedactCreditCard(CreditCardInput.Value, new CreditCardRedactorOptions { RedactorType = CreditCardInput.RedactorType });
         }
 
-        [Benchmark]
-        public ReadOnlySpan<char> RedactCreditCard_ReadOnlySpan()
-        {
-            return _redactor.RedactCreditCard(CreditCardInput.Value.AsSpan(), new CreditCardRedactorOptions { RedactorType = CreditCardInput.RedactorType });
-        }
-
         public static IEnumerable<RedactCreditCardInput> CreditCardInputData =>
         [
             new RedactCreditCardInput("4111111111111111", CreditCardRedaction.All),

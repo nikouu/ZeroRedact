@@ -21,12 +21,6 @@ namespace ZeroRedact.Benchmark.Redactors
             return _redactor.RedactMACAddress(MACAddressInput.Value, new MACAddressRedactorOptions { RedactorType = MACAddressInput.RedactorType });
         }
 
-        [Benchmark]
-        public ReadOnlySpan<char> RedactMACAddress_ReadOnlySpan()
-        {
-            return _redactor.RedactMACAddress(MACAddressInput.Value.AsSpan(), new MACAddressRedactorOptions { RedactorType = MACAddressInput.RedactorType });
-        }
-
         public static IEnumerable<RedactMACAddressInput> MACAddressInputData =>
         [
             new RedactMACAddressInput("00:1A:2B:3C:4D:5E", MACAddressRedaction.All),

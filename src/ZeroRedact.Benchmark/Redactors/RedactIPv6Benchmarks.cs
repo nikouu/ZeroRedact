@@ -21,12 +21,6 @@ namespace ZeroRedact.Benchmark.Redactors
             return _redactor.RedactIPv6Address(IPv6Input.Value, new IPv6AddressRedactorOptions { RedactorType = IPv6Input.RedactorType });
         }
 
-        [Benchmark]
-        public ReadOnlySpan<char> RedactIPv6_ReadOnlySpan()
-        {
-            return _redactor.RedactIPv6Address(IPv6Input.Value.AsSpan(), new IPv6AddressRedactorOptions { RedactorType = IPv6Input.RedactorType });
-        }
-
         public static IEnumerable<RedactIPv6Input> IPv6InputData =>
         [
             new RedactIPv6Input("2001:0db8:85a3:0000:0000:8a2e:0370:7334", IPv6AddressRedaction.All),

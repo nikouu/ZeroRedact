@@ -76,8 +76,14 @@ foreach (var (benchmarkName, files) in benchmarkGroups)
         }
     }
     
-    // Group by method to create separate lines in the chart
-    var methodGroups = dataPoints.GroupBy(d => d.method).ToList();
+    // Group by method to create separate lines in the chart.
+    // The *_ReadOnlySpan benchmarks were removed in 4.0.0 when the span-returning overloads
+    // were dropped. Their historical measurements stay in benchmarks/<version>/*.json, but
+    // charting them would show a series that stops mid-graph for an API that no longer exists.
+    var methodGroups = dataPoints
+        .Where(d => !d.method.EndsWith("_ReadOnlySpan"))
+        .GroupBy(d => d.method)
+        .ToList();
     
     // Generate HTML with Chart.js
     var htmlContent = GenerateChartHtml(benchmarkName, versionFolders, methodGroups);

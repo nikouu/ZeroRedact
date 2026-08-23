@@ -9,8 +9,6 @@ items:
   - ZeroRedact.Redactor.#ctor(ZeroRedact.RedactorOptions)
   - ZeroRedact.Redactor.RedactCreditCard(System.ReadOnlySpan{System.Char})
   - ZeroRedact.Redactor.RedactCreditCard(System.ReadOnlySpan{System.Char},ZeroRedact.CreditCardRedactorOptions)
-  - ZeroRedact.Redactor.RedactCreditCard(System.String)
-  - ZeroRedact.Redactor.RedactCreditCard(System.String,ZeroRedact.CreditCardRedactorOptions)
   - ZeroRedact.Redactor.RedactDate(System.DateOnly)
   - ZeroRedact.Redactor.RedactDate(System.DateOnly,ZeroRedact.DateRedactorOptions)
   - ZeroRedact.Redactor.RedactDate(System.DateTime)
@@ -19,28 +17,16 @@ items:
   - ZeroRedact.Redactor.RedactEmailAddress(System.Net.Mail.MailAddress,ZeroRedact.EmailAddressRedactorOptions)
   - ZeroRedact.Redactor.RedactEmailAddress(System.ReadOnlySpan{System.Char})
   - ZeroRedact.Redactor.RedactEmailAddress(System.ReadOnlySpan{System.Char},ZeroRedact.EmailAddressRedactorOptions)
-  - ZeroRedact.Redactor.RedactEmailAddress(System.String)
-  - ZeroRedact.Redactor.RedactEmailAddress(System.String,ZeroRedact.EmailAddressRedactorOptions)
   - ZeroRedact.Redactor.RedactIPv4Address(System.ReadOnlySpan{System.Char})
   - ZeroRedact.Redactor.RedactIPv4Address(System.ReadOnlySpan{System.Char},ZeroRedact.IPv4AddressRedactorOptions)
-  - ZeroRedact.Redactor.RedactIPv4Address(System.String)
-  - ZeroRedact.Redactor.RedactIPv4Address(System.String,ZeroRedact.IPv4AddressRedactorOptions)
   - ZeroRedact.Redactor.RedactIPv6Address(System.ReadOnlySpan{System.Char})
   - ZeroRedact.Redactor.RedactIPv6Address(System.ReadOnlySpan{System.Char},ZeroRedact.IPv6AddressRedactorOptions)
-  - ZeroRedact.Redactor.RedactIPv6Address(System.String)
-  - ZeroRedact.Redactor.RedactIPv6Address(System.String,ZeroRedact.IPv6AddressRedactorOptions)
   - ZeroRedact.Redactor.RedactMACAddress(System.ReadOnlySpan{System.Char})
   - ZeroRedact.Redactor.RedactMACAddress(System.ReadOnlySpan{System.Char},ZeroRedact.MACAddressRedactorOptions)
-  - ZeroRedact.Redactor.RedactMACAddress(System.String)
-  - ZeroRedact.Redactor.RedactMACAddress(System.String,ZeroRedact.MACAddressRedactorOptions)
   - ZeroRedact.Redactor.RedactPhoneNumber(System.ReadOnlySpan{System.Char})
   - ZeroRedact.Redactor.RedactPhoneNumber(System.ReadOnlySpan{System.Char},ZeroRedact.PhoneNumberRedactorOptions)
-  - ZeroRedact.Redactor.RedactPhoneNumber(System.String)
-  - ZeroRedact.Redactor.RedactPhoneNumber(System.String,ZeroRedact.PhoneNumberRedactorOptions)
   - ZeroRedact.Redactor.RedactString(System.ReadOnlySpan{System.Char})
   - ZeroRedact.Redactor.RedactString(System.ReadOnlySpan{System.Char},ZeroRedact.StringRedactorOptions)
-  - ZeroRedact.Redactor.RedactString(System.String)
-  - ZeroRedact.Redactor.RedactString(System.String,ZeroRedact.StringRedactorOptions)
   langs:
   - csharp
   - vb
@@ -145,87 +131,6 @@ items:
   nameWithType.vb: Redactor.New(RedactorOptions)
   fullName.vb: ZeroRedact.Redactor.New(ZeroRedact.RedactorOptions)
   name.vb: New(RedactorOptions)
-- uid: ZeroRedact.Redactor.RedactCreditCard(System.String)
-  commentId: M:ZeroRedact.Redactor.RedactCreditCard(System.String)
-  id: RedactCreditCard(System.String)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactCreditCard(string)
-  nameWithType: Redactor.RedactCreditCard(string)
-  fullName: ZeroRedact.Redactor.RedactCreditCard(string)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.CreditCard.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactCreditCard
-    path: ../src/ZeroRedact/Redactors/Redactor.CreditCard.cs
-    startLine: 10
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided credit card number.
-  example: []
-  syntax:
-    content: public string RedactCreditCard(string creditCardNumber)
-    parameters:
-    - id: creditCardNumber
-      type: System.String
-      description: The credit card number to redact.
-    return:
-      type: System.String
-    content.vb: Public Function RedactCreditCard(creditCardNumber As String) As String
-  overload: ZeroRedact.Redactor.RedactCreditCard*
-  implements:
-  - ZeroRedact.IRedactor.RedactCreditCard(System.String)
-  nameWithType.vb: Redactor.RedactCreditCard(String)
-  fullName.vb: ZeroRedact.Redactor.RedactCreditCard(String)
-  name.vb: RedactCreditCard(String)
-- uid: ZeroRedact.Redactor.RedactCreditCard(System.String,ZeroRedact.CreditCardRedactorOptions)
-  commentId: M:ZeroRedact.Redactor.RedactCreditCard(System.String,ZeroRedact.CreditCardRedactorOptions)
-  id: RedactCreditCard(System.String,ZeroRedact.CreditCardRedactorOptions)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactCreditCard(string, CreditCardRedactorOptions)
-  nameWithType: Redactor.RedactCreditCard(string, CreditCardRedactorOptions)
-  fullName: ZeroRedact.Redactor.RedactCreditCard(string, ZeroRedact.CreditCardRedactorOptions)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.CreditCard.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactCreditCard
-    path: ../src/ZeroRedact/Redactors/Redactor.CreditCard.cs
-    startLine: 14
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided credit card number.
-  example: []
-  syntax:
-    content: public string RedactCreditCard(string creditCardNumber, CreditCardRedactorOptions redactorOptions)
-    parameters:
-    - id: creditCardNumber
-      type: System.String
-      description: The credit card number to redact.
-    - id: redactorOptions
-      type: ZeroRedact.CreditCardRedactorOptions
-      description: The options to control redaction behavior.
-    return:
-      type: System.String
-    content.vb: Public Function RedactCreditCard(creditCardNumber As String, redactorOptions As CreditCardRedactorOptions) As String
-  overload: ZeroRedact.Redactor.RedactCreditCard*
-  implements:
-  - ZeroRedact.IRedactor.RedactCreditCard(System.String,ZeroRedact.CreditCardRedactorOptions)
-  nameWithType.vb: Redactor.RedactCreditCard(String, CreditCardRedactorOptions)
-  fullName.vb: ZeroRedact.Redactor.RedactCreditCard(String, ZeroRedact.CreditCardRedactorOptions)
-  name.vb: RedactCreditCard(String, CreditCardRedactorOptions)
 - uid: ZeroRedact.Redactor.RedactCreditCard(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.Redactor.RedactCreditCard(System.ReadOnlySpan{System.Char})
   id: RedactCreditCard(System.ReadOnlySpan{System.Char})
@@ -244,21 +149,21 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactCreditCard
     path: ../src/ZeroRedact/Redactors/Redactor.CreditCard.cs
-    startLine: 18
+    startLine: 10
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided credit card number.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactCreditCard(ReadOnlySpan<char> creditCardNumber)
+    content: public string RedactCreditCard(ReadOnlySpan<char> creditCardNumber)
     parameters:
     - id: creditCardNumber
       type: System.ReadOnlySpan{System.Char}
       description: The credit card number to redact.
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactCreditCard(creditCardNumber As ReadOnlySpan(Of Char)) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactCreditCard(creditCardNumber As ReadOnlySpan(Of Char)) As String
   overload: ZeroRedact.Redactor.RedactCreditCard*
   implements:
   - ZeroRedact.IRedactor.RedactCreditCard(System.ReadOnlySpan{System.Char})
@@ -283,14 +188,14 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactCreditCard
     path: ../src/ZeroRedact/Redactors/Redactor.CreditCard.cs
-    startLine: 22
+    startLine: 14
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided credit card number.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactCreditCard(ReadOnlySpan<char> creditCardNumber, CreditCardRedactorOptions redactorOptions)
+    content: public string RedactCreditCard(ReadOnlySpan<char> creditCardNumber, CreditCardRedactorOptions redactorOptions)
     parameters:
     - id: creditCardNumber
       type: System.ReadOnlySpan{System.Char}
@@ -299,8 +204,8 @@ items:
       type: ZeroRedact.CreditCardRedactorOptions
       description: The options to control redaction behavior.
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactCreditCard(creditCardNumber As ReadOnlySpan(Of Char), redactorOptions As CreditCardRedactorOptions) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactCreditCard(creditCardNumber As ReadOnlySpan(Of Char), redactorOptions As CreditCardRedactorOptions) As String
   overload: ZeroRedact.Redactor.RedactCreditCard*
   implements:
   - ZeroRedact.IRedactor.RedactCreditCard(System.ReadOnlySpan{System.Char},ZeroRedact.CreditCardRedactorOptions)
@@ -467,87 +372,6 @@ items:
   overload: ZeroRedact.Redactor.RedactDate*
   implements:
   - ZeroRedact.IRedactor.RedactDate(System.DateOnly,ZeroRedact.DateRedactorOptions)
-- uid: ZeroRedact.Redactor.RedactEmailAddress(System.String)
-  commentId: M:ZeroRedact.Redactor.RedactEmailAddress(System.String)
-  id: RedactEmailAddress(System.String)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactEmailAddress(string)
-  nameWithType: Redactor.RedactEmailAddress(string)
-  fullName: ZeroRedact.Redactor.RedactEmailAddress(string)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.EmailAddress.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactEmailAddress
-    path: ../src/ZeroRedact/Redactors/Redactor.EmailAddress.cs
-    startLine: 11
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided email address.
-  example: []
-  syntax:
-    content: public string RedactEmailAddress(string emailAddress)
-    parameters:
-    - id: emailAddress
-      type: System.String
-      description: The email address to redact.
-    return:
-      type: System.String
-    content.vb: Public Function RedactEmailAddress(emailAddress As String) As String
-  overload: ZeroRedact.Redactor.RedactEmailAddress*
-  implements:
-  - ZeroRedact.IRedactor.RedactEmailAddress(System.String)
-  nameWithType.vb: Redactor.RedactEmailAddress(String)
-  fullName.vb: ZeroRedact.Redactor.RedactEmailAddress(String)
-  name.vb: RedactEmailAddress(String)
-- uid: ZeroRedact.Redactor.RedactEmailAddress(System.String,ZeroRedact.EmailAddressRedactorOptions)
-  commentId: M:ZeroRedact.Redactor.RedactEmailAddress(System.String,ZeroRedact.EmailAddressRedactorOptions)
-  id: RedactEmailAddress(System.String,ZeroRedact.EmailAddressRedactorOptions)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactEmailAddress(string, EmailAddressRedactorOptions)
-  nameWithType: Redactor.RedactEmailAddress(string, EmailAddressRedactorOptions)
-  fullName: ZeroRedact.Redactor.RedactEmailAddress(string, ZeroRedact.EmailAddressRedactorOptions)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.EmailAddress.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactEmailAddress
-    path: ../src/ZeroRedact/Redactors/Redactor.EmailAddress.cs
-    startLine: 15
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided email address.
-  example: []
-  syntax:
-    content: public string RedactEmailAddress(string emailAddress, EmailAddressRedactorOptions redactorOptions)
-    parameters:
-    - id: emailAddress
-      type: System.String
-      description: The email address to redact.
-    - id: redactorOptions
-      type: ZeroRedact.EmailAddressRedactorOptions
-      description: The options to control redaction behavior.
-    return:
-      type: System.String
-    content.vb: Public Function RedactEmailAddress(emailAddress As String, redactorOptions As EmailAddressRedactorOptions) As String
-  overload: ZeroRedact.Redactor.RedactEmailAddress*
-  implements:
-  - ZeroRedact.IRedactor.RedactEmailAddress(System.String,ZeroRedact.EmailAddressRedactorOptions)
-  nameWithType.vb: Redactor.RedactEmailAddress(String, EmailAddressRedactorOptions)
-  fullName.vb: ZeroRedact.Redactor.RedactEmailAddress(String, ZeroRedact.EmailAddressRedactorOptions)
-  name.vb: RedactEmailAddress(String, EmailAddressRedactorOptions)
 - uid: ZeroRedact.Redactor.RedactEmailAddress(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.Redactor.RedactEmailAddress(System.ReadOnlySpan{System.Char})
   id: RedactEmailAddress(System.ReadOnlySpan{System.Char})
@@ -566,21 +390,21 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactEmailAddress
     path: ../src/ZeroRedact/Redactors/Redactor.EmailAddress.cs
-    startLine: 19
+    startLine: 11
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided email address.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactEmailAddress(ReadOnlySpan<char> emailAddress)
+    content: public string RedactEmailAddress(ReadOnlySpan<char> emailAddress)
     parameters:
     - id: emailAddress
       type: System.ReadOnlySpan{System.Char}
       description: The email address to redact.
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactEmailAddress(emailAddress As ReadOnlySpan(Of Char)) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactEmailAddress(emailAddress As ReadOnlySpan(Of Char)) As String
   overload: ZeroRedact.Redactor.RedactEmailAddress*
   implements:
   - ZeroRedact.IRedactor.RedactEmailAddress(System.ReadOnlySpan{System.Char})
@@ -605,14 +429,14 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactEmailAddress
     path: ../src/ZeroRedact/Redactors/Redactor.EmailAddress.cs
-    startLine: 23
+    startLine: 15
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided email address.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactEmailAddress(ReadOnlySpan<char> emailAddress, EmailAddressRedactorOptions redactorOptions)
+    content: public string RedactEmailAddress(ReadOnlySpan<char> emailAddress, EmailAddressRedactorOptions redactorOptions)
     parameters:
     - id: emailAddress
       type: System.ReadOnlySpan{System.Char}
@@ -621,8 +445,8 @@ items:
       type: ZeroRedact.EmailAddressRedactorOptions
       description: The options to control redaction behavior.
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactEmailAddress(emailAddress As ReadOnlySpan(Of Char), redactorOptions As EmailAddressRedactorOptions) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactEmailAddress(emailAddress As ReadOnlySpan(Of Char), redactorOptions As EmailAddressRedactorOptions) As String
   overload: ZeroRedact.Redactor.RedactEmailAddress*
   implements:
   - ZeroRedact.IRedactor.RedactEmailAddress(System.ReadOnlySpan{System.Char},ZeroRedact.EmailAddressRedactorOptions)
@@ -647,7 +471,7 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactEmailAddress
     path: ../src/ZeroRedact/Redactors/Redactor.EmailAddress.cs
-    startLine: 27
+    startLine: 19
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
@@ -683,7 +507,7 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactEmailAddress
     path: ../src/ZeroRedact/Redactors/Redactor.EmailAddress.cs
-    startLine: 31
+    startLine: 23
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
@@ -704,87 +528,6 @@ items:
   overload: ZeroRedact.Redactor.RedactEmailAddress*
   implements:
   - ZeroRedact.IRedactor.RedactEmailAddress(System.Net.Mail.MailAddress,ZeroRedact.EmailAddressRedactorOptions)
-- uid: ZeroRedact.Redactor.RedactIPv4Address(System.String)
-  commentId: M:ZeroRedact.Redactor.RedactIPv4Address(System.String)
-  id: RedactIPv4Address(System.String)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactIPv4Address(string)
-  nameWithType: Redactor.RedactIPv4Address(string)
-  fullName: ZeroRedact.Redactor.RedactIPv4Address(string)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.IPv4.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactIPv4Address
-    path: ../src/ZeroRedact/Redactors/Redactor.IPv4.cs
-    startLine: 10
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided IPv4 address.
-  example: []
-  syntax:
-    content: public string RedactIPv4Address(string ipAddress)
-    parameters:
-    - id: ipAddress
-      type: System.String
-      description: The IPv4 address to redact.
-    return:
-      type: System.String
-    content.vb: Public Function RedactIPv4Address(ipAddress As String) As String
-  overload: ZeroRedact.Redactor.RedactIPv4Address*
-  implements:
-  - ZeroRedact.IRedactor.RedactIPv4Address(System.String)
-  nameWithType.vb: Redactor.RedactIPv4Address(String)
-  fullName.vb: ZeroRedact.Redactor.RedactIPv4Address(String)
-  name.vb: RedactIPv4Address(String)
-- uid: ZeroRedact.Redactor.RedactIPv4Address(System.String,ZeroRedact.IPv4AddressRedactorOptions)
-  commentId: M:ZeroRedact.Redactor.RedactIPv4Address(System.String,ZeroRedact.IPv4AddressRedactorOptions)
-  id: RedactIPv4Address(System.String,ZeroRedact.IPv4AddressRedactorOptions)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactIPv4Address(string, IPv4AddressRedactorOptions)
-  nameWithType: Redactor.RedactIPv4Address(string, IPv4AddressRedactorOptions)
-  fullName: ZeroRedact.Redactor.RedactIPv4Address(string, ZeroRedact.IPv4AddressRedactorOptions)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.IPv4.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactIPv4Address
-    path: ../src/ZeroRedact/Redactors/Redactor.IPv4.cs
-    startLine: 14
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided IPv4 address.
-  example: []
-  syntax:
-    content: public string RedactIPv4Address(string ipAddress, IPv4AddressRedactorOptions redactorOptions)
-    parameters:
-    - id: ipAddress
-      type: System.String
-      description: The IPv4 address to redact.
-    - id: redactorOptions
-      type: ZeroRedact.IPv4AddressRedactorOptions
-      description: The options to control redaction behavior.
-    return:
-      type: System.String
-    content.vb: Public Function RedactIPv4Address(ipAddress As String, redactorOptions As IPv4AddressRedactorOptions) As String
-  overload: ZeroRedact.Redactor.RedactIPv4Address*
-  implements:
-  - ZeroRedact.IRedactor.RedactIPv4Address(System.String,ZeroRedact.IPv4AddressRedactorOptions)
-  nameWithType.vb: Redactor.RedactIPv4Address(String, IPv4AddressRedactorOptions)
-  fullName.vb: ZeroRedact.Redactor.RedactIPv4Address(String, ZeroRedact.IPv4AddressRedactorOptions)
-  name.vb: RedactIPv4Address(String, IPv4AddressRedactorOptions)
 - uid: ZeroRedact.Redactor.RedactIPv4Address(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.Redactor.RedactIPv4Address(System.ReadOnlySpan{System.Char})
   id: RedactIPv4Address(System.ReadOnlySpan{System.Char})
@@ -803,21 +546,21 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactIPv4Address
     path: ../src/ZeroRedact/Redactors/Redactor.IPv4.cs
-    startLine: 18
+    startLine: 10
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided IPv4 address.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactIPv4Address(ReadOnlySpan<char> ipAddress)
+    content: public string RedactIPv4Address(ReadOnlySpan<char> ipAddress)
     parameters:
     - id: ipAddress
       type: System.ReadOnlySpan{System.Char}
       description: The IPv4 address to redact.
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactIPv4Address(ipAddress As ReadOnlySpan(Of Char)) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactIPv4Address(ipAddress As ReadOnlySpan(Of Char)) As String
   overload: ZeroRedact.Redactor.RedactIPv4Address*
   implements:
   - ZeroRedact.IRedactor.RedactIPv4Address(System.ReadOnlySpan{System.Char})
@@ -842,14 +585,14 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactIPv4Address
     path: ../src/ZeroRedact/Redactors/Redactor.IPv4.cs
-    startLine: 22
+    startLine: 14
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided IPv4 address.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactIPv4Address(ReadOnlySpan<char> ipAddress, IPv4AddressRedactorOptions redactorOptions)
+    content: public string RedactIPv4Address(ReadOnlySpan<char> ipAddress, IPv4AddressRedactorOptions redactorOptions)
     parameters:
     - id: ipAddress
       type: System.ReadOnlySpan{System.Char}
@@ -858,95 +601,14 @@ items:
       type: ZeroRedact.IPv4AddressRedactorOptions
       description: The options to control redaction behavior.
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactIPv4Address(ipAddress As ReadOnlySpan(Of Char), redactorOptions As IPv4AddressRedactorOptions) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactIPv4Address(ipAddress As ReadOnlySpan(Of Char), redactorOptions As IPv4AddressRedactorOptions) As String
   overload: ZeroRedact.Redactor.RedactIPv4Address*
   implements:
   - ZeroRedact.IRedactor.RedactIPv4Address(System.ReadOnlySpan{System.Char},ZeroRedact.IPv4AddressRedactorOptions)
   nameWithType.vb: Redactor.RedactIPv4Address(ReadOnlySpan(Of Char), IPv4AddressRedactorOptions)
   fullName.vb: ZeroRedact.Redactor.RedactIPv4Address(System.ReadOnlySpan(Of Char), ZeroRedact.IPv4AddressRedactorOptions)
   name.vb: RedactIPv4Address(ReadOnlySpan(Of Char), IPv4AddressRedactorOptions)
-- uid: ZeroRedact.Redactor.RedactIPv6Address(System.String)
-  commentId: M:ZeroRedact.Redactor.RedactIPv6Address(System.String)
-  id: RedactIPv6Address(System.String)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactIPv6Address(string)
-  nameWithType: Redactor.RedactIPv6Address(string)
-  fullName: ZeroRedact.Redactor.RedactIPv6Address(string)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.IPv6.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactIPv6Address
-    path: ../src/ZeroRedact/Redactors/Redactor.IPv6.cs
-    startLine: 10
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided IPv6 address.
-  example: []
-  syntax:
-    content: public string RedactIPv6Address(string ipAddress)
-    parameters:
-    - id: ipAddress
-      type: System.String
-      description: The IPv6 address to redact
-    return:
-      type: System.String
-    content.vb: Public Function RedactIPv6Address(ipAddress As String) As String
-  overload: ZeroRedact.Redactor.RedactIPv6Address*
-  implements:
-  - ZeroRedact.IRedactor.RedactIPv6Address(System.String)
-  nameWithType.vb: Redactor.RedactIPv6Address(String)
-  fullName.vb: ZeroRedact.Redactor.RedactIPv6Address(String)
-  name.vb: RedactIPv6Address(String)
-- uid: ZeroRedact.Redactor.RedactIPv6Address(System.String,ZeroRedact.IPv6AddressRedactorOptions)
-  commentId: M:ZeroRedact.Redactor.RedactIPv6Address(System.String,ZeroRedact.IPv6AddressRedactorOptions)
-  id: RedactIPv6Address(System.String,ZeroRedact.IPv6AddressRedactorOptions)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactIPv6Address(string, IPv6AddressRedactorOptions)
-  nameWithType: Redactor.RedactIPv6Address(string, IPv6AddressRedactorOptions)
-  fullName: ZeroRedact.Redactor.RedactIPv6Address(string, ZeroRedact.IPv6AddressRedactorOptions)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.IPv6.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactIPv6Address
-    path: ../src/ZeroRedact/Redactors/Redactor.IPv6.cs
-    startLine: 14
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided IPv6 address.
-  example: []
-  syntax:
-    content: public string RedactIPv6Address(string ipAddress, IPv6AddressRedactorOptions redactorOptions)
-    parameters:
-    - id: ipAddress
-      type: System.String
-      description: The IPv6 address to redact.
-    - id: redactorOptions
-      type: ZeroRedact.IPv6AddressRedactorOptions
-      description: The options to control redaction behavior.
-    return:
-      type: System.String
-    content.vb: Public Function RedactIPv6Address(ipAddress As String, redactorOptions As IPv6AddressRedactorOptions) As String
-  overload: ZeroRedact.Redactor.RedactIPv6Address*
-  implements:
-  - ZeroRedact.IRedactor.RedactIPv6Address(System.String,ZeroRedact.IPv6AddressRedactorOptions)
-  nameWithType.vb: Redactor.RedactIPv6Address(String, IPv6AddressRedactorOptions)
-  fullName.vb: ZeroRedact.Redactor.RedactIPv6Address(String, ZeroRedact.IPv6AddressRedactorOptions)
-  name.vb: RedactIPv6Address(String, IPv6AddressRedactorOptions)
 - uid: ZeroRedact.Redactor.RedactIPv6Address(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.Redactor.RedactIPv6Address(System.ReadOnlySpan{System.Char})
   id: RedactIPv6Address(System.ReadOnlySpan{System.Char})
@@ -965,21 +627,21 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactIPv6Address
     path: ../src/ZeroRedact/Redactors/Redactor.IPv6.cs
-    startLine: 18
+    startLine: 10
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided IPv6 address.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactIPv6Address(ReadOnlySpan<char> ipAddress)
+    content: public string RedactIPv6Address(ReadOnlySpan<char> ipAddress)
     parameters:
     - id: ipAddress
       type: System.ReadOnlySpan{System.Char}
       description: The IPv6 address to redact
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactIPv6Address(ipAddress As ReadOnlySpan(Of Char)) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactIPv6Address(ipAddress As ReadOnlySpan(Of Char)) As String
   overload: ZeroRedact.Redactor.RedactIPv6Address*
   implements:
   - ZeroRedact.IRedactor.RedactIPv6Address(System.ReadOnlySpan{System.Char})
@@ -1004,14 +666,14 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactIPv6Address
     path: ../src/ZeroRedact/Redactors/Redactor.IPv6.cs
-    startLine: 22
+    startLine: 14
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided IPv6 address.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactIPv6Address(ReadOnlySpan<char> ipAddress, IPv6AddressRedactorOptions redactorOptions)
+    content: public string RedactIPv6Address(ReadOnlySpan<char> ipAddress, IPv6AddressRedactorOptions redactorOptions)
     parameters:
     - id: ipAddress
       type: System.ReadOnlySpan{System.Char}
@@ -1020,95 +682,14 @@ items:
       type: ZeroRedact.IPv6AddressRedactorOptions
       description: The options to control redaction behavior.
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactIPv6Address(ipAddress As ReadOnlySpan(Of Char), redactorOptions As IPv6AddressRedactorOptions) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactIPv6Address(ipAddress As ReadOnlySpan(Of Char), redactorOptions As IPv6AddressRedactorOptions) As String
   overload: ZeroRedact.Redactor.RedactIPv6Address*
   implements:
   - ZeroRedact.IRedactor.RedactIPv6Address(System.ReadOnlySpan{System.Char},ZeroRedact.IPv6AddressRedactorOptions)
   nameWithType.vb: Redactor.RedactIPv6Address(ReadOnlySpan(Of Char), IPv6AddressRedactorOptions)
   fullName.vb: ZeroRedact.Redactor.RedactIPv6Address(System.ReadOnlySpan(Of Char), ZeroRedact.IPv6AddressRedactorOptions)
   name.vb: RedactIPv6Address(ReadOnlySpan(Of Char), IPv6AddressRedactorOptions)
-- uid: ZeroRedact.Redactor.RedactMACAddress(System.String)
-  commentId: M:ZeroRedact.Redactor.RedactMACAddress(System.String)
-  id: RedactMACAddress(System.String)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactMACAddress(string)
-  nameWithType: Redactor.RedactMACAddress(string)
-  fullName: ZeroRedact.Redactor.RedactMACAddress(string)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.MACAddress.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactMACAddress
-    path: ../src/ZeroRedact/Redactors/Redactor.MACAddress.cs
-    startLine: 10
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided MAC address.
-  example: []
-  syntax:
-    content: public string RedactMACAddress(string macAddress)
-    parameters:
-    - id: macAddress
-      type: System.String
-      description: The MAC address to redact.
-    return:
-      type: System.String
-    content.vb: Public Function RedactMACAddress(macAddress As String) As String
-  overload: ZeroRedact.Redactor.RedactMACAddress*
-  implements:
-  - ZeroRedact.IRedactor.RedactMACAddress(System.String)
-  nameWithType.vb: Redactor.RedactMACAddress(String)
-  fullName.vb: ZeroRedact.Redactor.RedactMACAddress(String)
-  name.vb: RedactMACAddress(String)
-- uid: ZeroRedact.Redactor.RedactMACAddress(System.String,ZeroRedact.MACAddressRedactorOptions)
-  commentId: M:ZeroRedact.Redactor.RedactMACAddress(System.String,ZeroRedact.MACAddressRedactorOptions)
-  id: RedactMACAddress(System.String,ZeroRedact.MACAddressRedactorOptions)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactMACAddress(string, MACAddressRedactorOptions)
-  nameWithType: Redactor.RedactMACAddress(string, MACAddressRedactorOptions)
-  fullName: ZeroRedact.Redactor.RedactMACAddress(string, ZeroRedact.MACAddressRedactorOptions)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.MACAddress.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactMACAddress
-    path: ../src/ZeroRedact/Redactors/Redactor.MACAddress.cs
-    startLine: 14
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided MAC address.
-  example: []
-  syntax:
-    content: public string RedactMACAddress(string macAddress, MACAddressRedactorOptions redactorOptions)
-    parameters:
-    - id: macAddress
-      type: System.String
-      description: The MAC address to redact.
-    - id: redactorOptions
-      type: ZeroRedact.MACAddressRedactorOptions
-      description: The options to control redaction behavior.
-    return:
-      type: System.String
-    content.vb: Public Function RedactMACAddress(macAddress As String, redactorOptions As MACAddressRedactorOptions) As String
-  overload: ZeroRedact.Redactor.RedactMACAddress*
-  implements:
-  - ZeroRedact.IRedactor.RedactMACAddress(System.String,ZeroRedact.MACAddressRedactorOptions)
-  nameWithType.vb: Redactor.RedactMACAddress(String, MACAddressRedactorOptions)
-  fullName.vb: ZeroRedact.Redactor.RedactMACAddress(String, ZeroRedact.MACAddressRedactorOptions)
-  name.vb: RedactMACAddress(String, MACAddressRedactorOptions)
 - uid: ZeroRedact.Redactor.RedactMACAddress(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.Redactor.RedactMACAddress(System.ReadOnlySpan{System.Char})
   id: RedactMACAddress(System.ReadOnlySpan{System.Char})
@@ -1127,21 +708,21 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactMACAddress
     path: ../src/ZeroRedact/Redactors/Redactor.MACAddress.cs
-    startLine: 18
+    startLine: 10
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided MAC address.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactMACAddress(ReadOnlySpan<char> macAddress)
+    content: public string RedactMACAddress(ReadOnlySpan<char> macAddress)
     parameters:
     - id: macAddress
       type: System.ReadOnlySpan{System.Char}
       description: The MAC address to redact.
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactMACAddress(macAddress As ReadOnlySpan(Of Char)) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactMACAddress(macAddress As ReadOnlySpan(Of Char)) As String
   overload: ZeroRedact.Redactor.RedactMACAddress*
   implements:
   - ZeroRedact.IRedactor.RedactMACAddress(System.ReadOnlySpan{System.Char})
@@ -1166,14 +747,14 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactMACAddress
     path: ../src/ZeroRedact/Redactors/Redactor.MACAddress.cs
-    startLine: 22
+    startLine: 14
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided MAC address.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactMACAddress(ReadOnlySpan<char> macAddress, MACAddressRedactorOptions redactorOptions)
+    content: public string RedactMACAddress(ReadOnlySpan<char> macAddress, MACAddressRedactorOptions redactorOptions)
     parameters:
     - id: macAddress
       type: System.ReadOnlySpan{System.Char}
@@ -1182,95 +763,14 @@ items:
       type: ZeroRedact.MACAddressRedactorOptions
       description: The options to control redaction behavior.
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactMACAddress(macAddress As ReadOnlySpan(Of Char), redactorOptions As MACAddressRedactorOptions) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactMACAddress(macAddress As ReadOnlySpan(Of Char), redactorOptions As MACAddressRedactorOptions) As String
   overload: ZeroRedact.Redactor.RedactMACAddress*
   implements:
   - ZeroRedact.IRedactor.RedactMACAddress(System.ReadOnlySpan{System.Char},ZeroRedact.MACAddressRedactorOptions)
   nameWithType.vb: Redactor.RedactMACAddress(ReadOnlySpan(Of Char), MACAddressRedactorOptions)
   fullName.vb: ZeroRedact.Redactor.RedactMACAddress(System.ReadOnlySpan(Of Char), ZeroRedact.MACAddressRedactorOptions)
   name.vb: RedactMACAddress(ReadOnlySpan(Of Char), MACAddressRedactorOptions)
-- uid: ZeroRedact.Redactor.RedactPhoneNumber(System.String)
-  commentId: M:ZeroRedact.Redactor.RedactPhoneNumber(System.String)
-  id: RedactPhoneNumber(System.String)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactPhoneNumber(string)
-  nameWithType: Redactor.RedactPhoneNumber(string)
-  fullName: ZeroRedact.Redactor.RedactPhoneNumber(string)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.PhoneNumber.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactPhoneNumber
-    path: ../src/ZeroRedact/Redactors/Redactor.PhoneNumber.cs
-    startLine: 8
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided phone number.
-  example: []
-  syntax:
-    content: public string RedactPhoneNumber(string phoneNumber)
-    parameters:
-    - id: phoneNumber
-      type: System.String
-      description: The phone number to redact.
-    return:
-      type: System.String
-    content.vb: Public Function RedactPhoneNumber(phoneNumber As String) As String
-  overload: ZeroRedact.Redactor.RedactPhoneNumber*
-  implements:
-  - ZeroRedact.IRedactor.RedactPhoneNumber(System.String)
-  nameWithType.vb: Redactor.RedactPhoneNumber(String)
-  fullName.vb: ZeroRedact.Redactor.RedactPhoneNumber(String)
-  name.vb: RedactPhoneNumber(String)
-- uid: ZeroRedact.Redactor.RedactPhoneNumber(System.String,ZeroRedact.PhoneNumberRedactorOptions)
-  commentId: M:ZeroRedact.Redactor.RedactPhoneNumber(System.String,ZeroRedact.PhoneNumberRedactorOptions)
-  id: RedactPhoneNumber(System.String,ZeroRedact.PhoneNumberRedactorOptions)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactPhoneNumber(string, PhoneNumberRedactorOptions)
-  nameWithType: Redactor.RedactPhoneNumber(string, PhoneNumberRedactorOptions)
-  fullName: ZeroRedact.Redactor.RedactPhoneNumber(string, ZeroRedact.PhoneNumberRedactorOptions)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.PhoneNumber.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactPhoneNumber
-    path: ../src/ZeroRedact/Redactors/Redactor.PhoneNumber.cs
-    startLine: 12
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided phone number.
-  example: []
-  syntax:
-    content: public string RedactPhoneNumber(string phoneNumber, PhoneNumberRedactorOptions redactorOptions)
-    parameters:
-    - id: phoneNumber
-      type: System.String
-      description: The phone number to redact.
-    - id: redactorOptions
-      type: ZeroRedact.PhoneNumberRedactorOptions
-      description: The options to control redaction behavior.
-    return:
-      type: System.String
-    content.vb: Public Function RedactPhoneNumber(phoneNumber As String, redactorOptions As PhoneNumberRedactorOptions) As String
-  overload: ZeroRedact.Redactor.RedactPhoneNumber*
-  implements:
-  - ZeroRedact.IRedactor.RedactPhoneNumber(System.String,ZeroRedact.PhoneNumberRedactorOptions)
-  nameWithType.vb: Redactor.RedactPhoneNumber(String, PhoneNumberRedactorOptions)
-  fullName.vb: ZeroRedact.Redactor.RedactPhoneNumber(String, ZeroRedact.PhoneNumberRedactorOptions)
-  name.vb: RedactPhoneNumber(String, PhoneNumberRedactorOptions)
 - uid: ZeroRedact.Redactor.RedactPhoneNumber(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.Redactor.RedactPhoneNumber(System.ReadOnlySpan{System.Char})
   id: RedactPhoneNumber(System.ReadOnlySpan{System.Char})
@@ -1289,21 +789,21 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactPhoneNumber
     path: ../src/ZeroRedact/Redactors/Redactor.PhoneNumber.cs
-    startLine: 16
+    startLine: 8
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided phone number.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactPhoneNumber(ReadOnlySpan<char> phoneNumber)
+    content: public string RedactPhoneNumber(ReadOnlySpan<char> phoneNumber)
     parameters:
     - id: phoneNumber
       type: System.ReadOnlySpan{System.Char}
       description: The phone number to redact.
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactPhoneNumber(phoneNumber As ReadOnlySpan(Of Char)) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactPhoneNumber(phoneNumber As ReadOnlySpan(Of Char)) As String
   overload: ZeroRedact.Redactor.RedactPhoneNumber*
   implements:
   - ZeroRedact.IRedactor.RedactPhoneNumber(System.ReadOnlySpan{System.Char})
@@ -1328,14 +828,14 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactPhoneNumber
     path: ../src/ZeroRedact/Redactors/Redactor.PhoneNumber.cs
-    startLine: 20
+    startLine: 12
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided phone number.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactPhoneNumber(ReadOnlySpan<char> phoneNumber, PhoneNumberRedactorOptions redactorOptions)
+    content: public string RedactPhoneNumber(ReadOnlySpan<char> phoneNumber, PhoneNumberRedactorOptions redactorOptions)
     parameters:
     - id: phoneNumber
       type: System.ReadOnlySpan{System.Char}
@@ -1344,95 +844,14 @@ items:
       type: ZeroRedact.PhoneNumberRedactorOptions
       description: The options to control redaction behavior.
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactPhoneNumber(phoneNumber As ReadOnlySpan(Of Char), redactorOptions As PhoneNumberRedactorOptions) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactPhoneNumber(phoneNumber As ReadOnlySpan(Of Char), redactorOptions As PhoneNumberRedactorOptions) As String
   overload: ZeroRedact.Redactor.RedactPhoneNumber*
   implements:
   - ZeroRedact.IRedactor.RedactPhoneNumber(System.ReadOnlySpan{System.Char},ZeroRedact.PhoneNumberRedactorOptions)
   nameWithType.vb: Redactor.RedactPhoneNumber(ReadOnlySpan(Of Char), PhoneNumberRedactorOptions)
   fullName.vb: ZeroRedact.Redactor.RedactPhoneNumber(System.ReadOnlySpan(Of Char), ZeroRedact.PhoneNumberRedactorOptions)
   name.vb: RedactPhoneNumber(ReadOnlySpan(Of Char), PhoneNumberRedactorOptions)
-- uid: ZeroRedact.Redactor.RedactString(System.String)
-  commentId: M:ZeroRedact.Redactor.RedactString(System.String)
-  id: RedactString(System.String)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactString(string)
-  nameWithType: Redactor.RedactString(string)
-  fullName: ZeroRedact.Redactor.RedactString(string)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.String.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactString
-    path: ../src/ZeroRedact/Redactors/Redactor.String.cs
-    startLine: 9
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided string.
-  example: []
-  syntax:
-    content: public string RedactString(string value)
-    parameters:
-    - id: value
-      type: System.String
-      description: The string to redact.
-    return:
-      type: System.String
-    content.vb: Public Function RedactString(value As String) As String
-  overload: ZeroRedact.Redactor.RedactString*
-  implements:
-  - ZeroRedact.IRedactor.RedactString(System.String)
-  nameWithType.vb: Redactor.RedactString(String)
-  fullName.vb: ZeroRedact.Redactor.RedactString(String)
-  name.vb: RedactString(String)
-- uid: ZeroRedact.Redactor.RedactString(System.String,ZeroRedact.StringRedactorOptions)
-  commentId: M:ZeroRedact.Redactor.RedactString(System.String,ZeroRedact.StringRedactorOptions)
-  id: RedactString(System.String,ZeroRedact.StringRedactorOptions)
-  parent: ZeroRedact.Redactor
-  langs:
-  - csharp
-  - vb
-  name: RedactString(string, StringRedactorOptions)
-  nameWithType: Redactor.RedactString(string, StringRedactorOptions)
-  fullName: ZeroRedact.Redactor.RedactString(string, ZeroRedact.StringRedactorOptions)
-  type: Method
-  source:
-    remote:
-      path: src/ZeroRedact/Redactors/Redactor.String.cs
-      branch: 4.0.0
-      repo: https://github.com/nikouu/ZeroRedact.git
-    id: RedactString
-    path: ../src/ZeroRedact/Redactors/Redactor.String.cs
-    startLine: 13
-  assemblies:
-  - ZeroRedact
-  namespace: ZeroRedact
-  summary: Redacts the provided string.
-  example: []
-  syntax:
-    content: public string RedactString(string value, StringRedactorOptions redactorOptions)
-    parameters:
-    - id: value
-      type: System.String
-      description: The string to redact.
-    - id: redactorOptions
-      type: ZeroRedact.StringRedactorOptions
-      description: The redactorOptions to control redaction behavior.
-    return:
-      type: System.String
-    content.vb: Public Function RedactString(value As String, redactorOptions As StringRedactorOptions) As String
-  overload: ZeroRedact.Redactor.RedactString*
-  implements:
-  - ZeroRedact.IRedactor.RedactString(System.String,ZeroRedact.StringRedactorOptions)
-  nameWithType.vb: Redactor.RedactString(String, StringRedactorOptions)
-  fullName.vb: ZeroRedact.Redactor.RedactString(String, ZeroRedact.StringRedactorOptions)
-  name.vb: RedactString(String, StringRedactorOptions)
 - uid: ZeroRedact.Redactor.RedactString(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.Redactor.RedactString(System.ReadOnlySpan{System.Char})
   id: RedactString(System.ReadOnlySpan{System.Char})
@@ -1451,21 +870,21 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactString
     path: ../src/ZeroRedact/Redactors/Redactor.String.cs
-    startLine: 17
+    startLine: 9
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided string.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactString(ReadOnlySpan<char> value)
+    content: public string RedactString(ReadOnlySpan<char> value)
     parameters:
     - id: value
       type: System.ReadOnlySpan{System.Char}
       description: The string to redact.
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactString(value As ReadOnlySpan(Of Char)) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactString(value As ReadOnlySpan(Of Char)) As String
   overload: ZeroRedact.Redactor.RedactString*
   implements:
   - ZeroRedact.IRedactor.RedactString(System.ReadOnlySpan{System.Char})
@@ -1490,14 +909,14 @@ items:
       repo: https://github.com/nikouu/ZeroRedact.git
     id: RedactString
     path: ../src/ZeroRedact/Redactors/Redactor.String.cs
-    startLine: 21
+    startLine: 13
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
   summary: Redacts the provided string.
   example: []
   syntax:
-    content: public ReadOnlySpan<char> RedactString(ReadOnlySpan<char> value, StringRedactorOptions redactorOptions)
+    content: public string RedactString(ReadOnlySpan<char> value, StringRedactorOptions redactorOptions)
     parameters:
     - id: value
       type: System.ReadOnlySpan{System.Char}
@@ -1506,8 +925,8 @@ items:
       type: ZeroRedact.StringRedactorOptions
       description: The redactorOptions to control redaction behavior.
     return:
-      type: System.ReadOnlySpan{System.Char}
-    content.vb: Public Function RedactString(value As ReadOnlySpan(Of Char), redactorOptions As StringRedactorOptions) As ReadOnlySpan(Of Char)
+      type: System.String
+    content.vb: Public Function RedactString(value As ReadOnlySpan(Of Char), redactorOptions As StringRedactorOptions) As String
   overload: ZeroRedact.Redactor.RedactString*
   implements:
   - ZeroRedact.IRedactor.RedactString(System.ReadOnlySpan{System.Char},ZeroRedact.StringRedactorOptions)
@@ -1778,100 +1197,10 @@ references:
   fullName: ZeroRedact.RedactorOptions
 - uid: ZeroRedact.Redactor.RedactCreditCard*
   commentId: Overload:ZeroRedact.Redactor.RedactCreditCard
-  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactCreditCard_System_String_
+  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactCreditCard_System_ReadOnlySpan_System_Char__
   name: RedactCreditCard
   nameWithType: Redactor.RedactCreditCard
   fullName: ZeroRedact.Redactor.RedactCreditCard
-- uid: ZeroRedact.IRedactor.RedactCreditCard(System.String)
-  commentId: M:ZeroRedact.IRedactor.RedactCreditCard(System.String)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactCreditCard_System_String_
-  name: RedactCreditCard(string)
-  nameWithType: IRedactor.RedactCreditCard(string)
-  fullName: ZeroRedact.IRedactor.RedactCreditCard(string)
-  nameWithType.vb: IRedactor.RedactCreditCard(String)
-  fullName.vb: ZeroRedact.IRedactor.RedactCreditCard(String)
-  name.vb: RedactCreditCard(String)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactCreditCard(System.String)
-    name: RedactCreditCard
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactCreditCard_System_String_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactCreditCard(System.String)
-    name: RedactCreditCard
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactCreditCard_System_String_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-- uid: System.String
-  commentId: T:System.String
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.string
-  name: string
-  nameWithType: string
-  fullName: string
-  nameWithType.vb: String
-  fullName.vb: String
-  name.vb: String
-- uid: ZeroRedact.IRedactor.RedactCreditCard(System.String,ZeroRedact.CreditCardRedactorOptions)
-  commentId: M:ZeroRedact.IRedactor.RedactCreditCard(System.String,ZeroRedact.CreditCardRedactorOptions)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactCreditCard_System_String_ZeroRedact_CreditCardRedactorOptions_
-  name: RedactCreditCard(string, CreditCardRedactorOptions)
-  nameWithType: IRedactor.RedactCreditCard(string, CreditCardRedactorOptions)
-  fullName: ZeroRedact.IRedactor.RedactCreditCard(string, ZeroRedact.CreditCardRedactorOptions)
-  nameWithType.vb: IRedactor.RedactCreditCard(String, CreditCardRedactorOptions)
-  fullName.vb: ZeroRedact.IRedactor.RedactCreditCard(String, ZeroRedact.CreditCardRedactorOptions)
-  name.vb: RedactCreditCard(String, CreditCardRedactorOptions)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactCreditCard(System.String,ZeroRedact.CreditCardRedactorOptions)
-    name: RedactCreditCard
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactCreditCard_System_String_ZeroRedact_CreditCardRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.CreditCardRedactorOptions
-    name: CreditCardRedactorOptions
-    href: ZeroRedact.CreditCardRedactorOptions.html
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactCreditCard(System.String,ZeroRedact.CreditCardRedactorOptions)
-    name: RedactCreditCard
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactCreditCard_System_String_ZeroRedact_CreditCardRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.CreditCardRedactorOptions
-    name: CreditCardRedactorOptions
-    href: ZeroRedact.CreditCardRedactorOptions.html
-  - name: )
-- uid: ZeroRedact.CreditCardRedactorOptions
-  commentId: T:ZeroRedact.CreditCardRedactorOptions
-  parent: ZeroRedact
-  href: ZeroRedact.CreditCardRedactorOptions.html
-  name: CreditCardRedactorOptions
-  nameWithType: CreditCardRedactorOptions
-  fullName: ZeroRedact.CreditCardRedactorOptions
 - uid: ZeroRedact.IRedactor.RedactCreditCard(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.IRedactor.RedactCreditCard(System.ReadOnlySpan{System.Char})
   parent: ZeroRedact.IRedactor
@@ -1952,6 +1281,17 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.char
   - name: )
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
 - uid: System.ReadOnlySpan`1
   commentId: T:System.ReadOnlySpan`1
   isExternal: true
@@ -2035,6 +1375,13 @@ references:
     name: CreditCardRedactorOptions
     href: ZeroRedact.CreditCardRedactorOptions.html
   - name: )
+- uid: ZeroRedact.CreditCardRedactorOptions
+  commentId: T:ZeroRedact.CreditCardRedactorOptions
+  parent: ZeroRedact
+  href: ZeroRedact.CreditCardRedactorOptions.html
+  name: CreditCardRedactorOptions
+  nameWithType: CreditCardRedactorOptions
+  fullName: ZeroRedact.CreditCardRedactorOptions
 - uid: System.Globalization.CultureInfo
   commentId: T:System.Globalization.CultureInfo
   isExternal: true
@@ -2214,89 +1561,10 @@ references:
   - name: )
 - uid: ZeroRedact.Redactor.RedactEmailAddress*
   commentId: Overload:ZeroRedact.Redactor.RedactEmailAddress
-  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactEmailAddress_System_String_
+  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactEmailAddress_System_ReadOnlySpan_System_Char__
   name: RedactEmailAddress
   nameWithType: Redactor.RedactEmailAddress
   fullName: ZeroRedact.Redactor.RedactEmailAddress
-- uid: ZeroRedact.IRedactor.RedactEmailAddress(System.String)
-  commentId: M:ZeroRedact.IRedactor.RedactEmailAddress(System.String)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactEmailAddress_System_String_
-  name: RedactEmailAddress(string)
-  nameWithType: IRedactor.RedactEmailAddress(string)
-  fullName: ZeroRedact.IRedactor.RedactEmailAddress(string)
-  nameWithType.vb: IRedactor.RedactEmailAddress(String)
-  fullName.vb: ZeroRedact.IRedactor.RedactEmailAddress(String)
-  name.vb: RedactEmailAddress(String)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactEmailAddress(System.String)
-    name: RedactEmailAddress
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactEmailAddress_System_String_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactEmailAddress(System.String)
-    name: RedactEmailAddress
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactEmailAddress_System_String_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-- uid: ZeroRedact.IRedactor.RedactEmailAddress(System.String,ZeroRedact.EmailAddressRedactorOptions)
-  commentId: M:ZeroRedact.IRedactor.RedactEmailAddress(System.String,ZeroRedact.EmailAddressRedactorOptions)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactEmailAddress_System_String_ZeroRedact_EmailAddressRedactorOptions_
-  name: RedactEmailAddress(string, EmailAddressRedactorOptions)
-  nameWithType: IRedactor.RedactEmailAddress(string, EmailAddressRedactorOptions)
-  fullName: ZeroRedact.IRedactor.RedactEmailAddress(string, ZeroRedact.EmailAddressRedactorOptions)
-  nameWithType.vb: IRedactor.RedactEmailAddress(String, EmailAddressRedactorOptions)
-  fullName.vb: ZeroRedact.IRedactor.RedactEmailAddress(String, ZeroRedact.EmailAddressRedactorOptions)
-  name.vb: RedactEmailAddress(String, EmailAddressRedactorOptions)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactEmailAddress(System.String,ZeroRedact.EmailAddressRedactorOptions)
-    name: RedactEmailAddress
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactEmailAddress_System_String_ZeroRedact_EmailAddressRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.EmailAddressRedactorOptions
-    name: EmailAddressRedactorOptions
-    href: ZeroRedact.EmailAddressRedactorOptions.html
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactEmailAddress(System.String,ZeroRedact.EmailAddressRedactorOptions)
-    name: RedactEmailAddress
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactEmailAddress_System_String_ZeroRedact_EmailAddressRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.EmailAddressRedactorOptions
-    name: EmailAddressRedactorOptions
-    href: ZeroRedact.EmailAddressRedactorOptions.html
-  - name: )
-- uid: ZeroRedact.EmailAddressRedactorOptions
-  commentId: T:ZeroRedact.EmailAddressRedactorOptions
-  parent: ZeroRedact
-  href: ZeroRedact.EmailAddressRedactorOptions.html
-  name: EmailAddressRedactorOptions
-  nameWithType: EmailAddressRedactorOptions
-  fullName: ZeroRedact.EmailAddressRedactorOptions
 - uid: ZeroRedact.IRedactor.RedactEmailAddress(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.IRedactor.RedactEmailAddress(System.ReadOnlySpan{System.Char})
   parent: ZeroRedact.IRedactor
@@ -2397,6 +1665,13 @@ references:
     name: EmailAddressRedactorOptions
     href: ZeroRedact.EmailAddressRedactorOptions.html
   - name: )
+- uid: ZeroRedact.EmailAddressRedactorOptions
+  commentId: T:ZeroRedact.EmailAddressRedactorOptions
+  parent: ZeroRedact
+  href: ZeroRedact.EmailAddressRedactorOptions.html
+  name: EmailAddressRedactorOptions
+  nameWithType: EmailAddressRedactorOptions
+  fullName: ZeroRedact.EmailAddressRedactorOptions
 - uid: ZeroRedact.IRedactor.RedactEmailAddress(System.Net.Mail.MailAddress)
   commentId: M:ZeroRedact.IRedactor.RedactEmailAddress(System.Net.Mail.MailAddress)
   parent: ZeroRedact.IRedactor
@@ -2510,89 +1785,10 @@ references:
   - name: )
 - uid: ZeroRedact.Redactor.RedactIPv4Address*
   commentId: Overload:ZeroRedact.Redactor.RedactIPv4Address
-  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactIPv4Address_System_String_
+  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactIPv4Address_System_ReadOnlySpan_System_Char__
   name: RedactIPv4Address
   nameWithType: Redactor.RedactIPv4Address
   fullName: ZeroRedact.Redactor.RedactIPv4Address
-- uid: ZeroRedact.IRedactor.RedactIPv4Address(System.String)
-  commentId: M:ZeroRedact.IRedactor.RedactIPv4Address(System.String)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactIPv4Address_System_String_
-  name: RedactIPv4Address(string)
-  nameWithType: IRedactor.RedactIPv4Address(string)
-  fullName: ZeroRedact.IRedactor.RedactIPv4Address(string)
-  nameWithType.vb: IRedactor.RedactIPv4Address(String)
-  fullName.vb: ZeroRedact.IRedactor.RedactIPv4Address(String)
-  name.vb: RedactIPv4Address(String)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactIPv4Address(System.String)
-    name: RedactIPv4Address
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactIPv4Address_System_String_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactIPv4Address(System.String)
-    name: RedactIPv4Address
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactIPv4Address_System_String_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-- uid: ZeroRedact.IRedactor.RedactIPv4Address(System.String,ZeroRedact.IPv4AddressRedactorOptions)
-  commentId: M:ZeroRedact.IRedactor.RedactIPv4Address(System.String,ZeroRedact.IPv4AddressRedactorOptions)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactIPv4Address_System_String_ZeroRedact_IPv4AddressRedactorOptions_
-  name: RedactIPv4Address(string, IPv4AddressRedactorOptions)
-  nameWithType: IRedactor.RedactIPv4Address(string, IPv4AddressRedactorOptions)
-  fullName: ZeroRedact.IRedactor.RedactIPv4Address(string, ZeroRedact.IPv4AddressRedactorOptions)
-  nameWithType.vb: IRedactor.RedactIPv4Address(String, IPv4AddressRedactorOptions)
-  fullName.vb: ZeroRedact.IRedactor.RedactIPv4Address(String, ZeroRedact.IPv4AddressRedactorOptions)
-  name.vb: RedactIPv4Address(String, IPv4AddressRedactorOptions)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactIPv4Address(System.String,ZeroRedact.IPv4AddressRedactorOptions)
-    name: RedactIPv4Address
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactIPv4Address_System_String_ZeroRedact_IPv4AddressRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.IPv4AddressRedactorOptions
-    name: IPv4AddressRedactorOptions
-    href: ZeroRedact.IPv4AddressRedactorOptions.html
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactIPv4Address(System.String,ZeroRedact.IPv4AddressRedactorOptions)
-    name: RedactIPv4Address
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactIPv4Address_System_String_ZeroRedact_IPv4AddressRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.IPv4AddressRedactorOptions
-    name: IPv4AddressRedactorOptions
-    href: ZeroRedact.IPv4AddressRedactorOptions.html
-  - name: )
-- uid: ZeroRedact.IPv4AddressRedactorOptions
-  commentId: T:ZeroRedact.IPv4AddressRedactorOptions
-  parent: ZeroRedact
-  href: ZeroRedact.IPv4AddressRedactorOptions.html
-  name: IPv4AddressRedactorOptions
-  nameWithType: IPv4AddressRedactorOptions
-  fullName: ZeroRedact.IPv4AddressRedactorOptions
 - uid: ZeroRedact.IRedactor.RedactIPv4Address(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.IRedactor.RedactIPv4Address(System.ReadOnlySpan{System.Char})
   parent: ZeroRedact.IRedactor
@@ -2693,91 +1889,19 @@ references:
     name: IPv4AddressRedactorOptions
     href: ZeroRedact.IPv4AddressRedactorOptions.html
   - name: )
+- uid: ZeroRedact.IPv4AddressRedactorOptions
+  commentId: T:ZeroRedact.IPv4AddressRedactorOptions
+  parent: ZeroRedact
+  href: ZeroRedact.IPv4AddressRedactorOptions.html
+  name: IPv4AddressRedactorOptions
+  nameWithType: IPv4AddressRedactorOptions
+  fullName: ZeroRedact.IPv4AddressRedactorOptions
 - uid: ZeroRedact.Redactor.RedactIPv6Address*
   commentId: Overload:ZeroRedact.Redactor.RedactIPv6Address
-  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactIPv6Address_System_String_
+  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactIPv6Address_System_ReadOnlySpan_System_Char__
   name: RedactIPv6Address
   nameWithType: Redactor.RedactIPv6Address
   fullName: ZeroRedact.Redactor.RedactIPv6Address
-- uid: ZeroRedact.IRedactor.RedactIPv6Address(System.String)
-  commentId: M:ZeroRedact.IRedactor.RedactIPv6Address(System.String)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactIPv6Address_System_String_
-  name: RedactIPv6Address(string)
-  nameWithType: IRedactor.RedactIPv6Address(string)
-  fullName: ZeroRedact.IRedactor.RedactIPv6Address(string)
-  nameWithType.vb: IRedactor.RedactIPv6Address(String)
-  fullName.vb: ZeroRedact.IRedactor.RedactIPv6Address(String)
-  name.vb: RedactIPv6Address(String)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactIPv6Address(System.String)
-    name: RedactIPv6Address
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactIPv6Address_System_String_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactIPv6Address(System.String)
-    name: RedactIPv6Address
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactIPv6Address_System_String_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-- uid: ZeroRedact.IRedactor.RedactIPv6Address(System.String,ZeroRedact.IPv6AddressRedactorOptions)
-  commentId: M:ZeroRedact.IRedactor.RedactIPv6Address(System.String,ZeroRedact.IPv6AddressRedactorOptions)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactIPv6Address_System_String_ZeroRedact_IPv6AddressRedactorOptions_
-  name: RedactIPv6Address(string, IPv6AddressRedactorOptions)
-  nameWithType: IRedactor.RedactIPv6Address(string, IPv6AddressRedactorOptions)
-  fullName: ZeroRedact.IRedactor.RedactIPv6Address(string, ZeroRedact.IPv6AddressRedactorOptions)
-  nameWithType.vb: IRedactor.RedactIPv6Address(String, IPv6AddressRedactorOptions)
-  fullName.vb: ZeroRedact.IRedactor.RedactIPv6Address(String, ZeroRedact.IPv6AddressRedactorOptions)
-  name.vb: RedactIPv6Address(String, IPv6AddressRedactorOptions)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactIPv6Address(System.String,ZeroRedact.IPv6AddressRedactorOptions)
-    name: RedactIPv6Address
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactIPv6Address_System_String_ZeroRedact_IPv6AddressRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.IPv6AddressRedactorOptions
-    name: IPv6AddressRedactorOptions
-    href: ZeroRedact.IPv6AddressRedactorOptions.html
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactIPv6Address(System.String,ZeroRedact.IPv6AddressRedactorOptions)
-    name: RedactIPv6Address
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactIPv6Address_System_String_ZeroRedact_IPv6AddressRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.IPv6AddressRedactorOptions
-    name: IPv6AddressRedactorOptions
-    href: ZeroRedact.IPv6AddressRedactorOptions.html
-  - name: )
-- uid: ZeroRedact.IPv6AddressRedactorOptions
-  commentId: T:ZeroRedact.IPv6AddressRedactorOptions
-  parent: ZeroRedact
-  href: ZeroRedact.IPv6AddressRedactorOptions.html
-  name: IPv6AddressRedactorOptions
-  nameWithType: IPv6AddressRedactorOptions
-  fullName: ZeroRedact.IPv6AddressRedactorOptions
 - uid: ZeroRedact.IRedactor.RedactIPv6Address(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.IRedactor.RedactIPv6Address(System.ReadOnlySpan{System.Char})
   parent: ZeroRedact.IRedactor
@@ -2878,91 +2002,19 @@ references:
     name: IPv6AddressRedactorOptions
     href: ZeroRedact.IPv6AddressRedactorOptions.html
   - name: )
+- uid: ZeroRedact.IPv6AddressRedactorOptions
+  commentId: T:ZeroRedact.IPv6AddressRedactorOptions
+  parent: ZeroRedact
+  href: ZeroRedact.IPv6AddressRedactorOptions.html
+  name: IPv6AddressRedactorOptions
+  nameWithType: IPv6AddressRedactorOptions
+  fullName: ZeroRedact.IPv6AddressRedactorOptions
 - uid: ZeroRedact.Redactor.RedactMACAddress*
   commentId: Overload:ZeroRedact.Redactor.RedactMACAddress
-  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactMACAddress_System_String_
+  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactMACAddress_System_ReadOnlySpan_System_Char__
   name: RedactMACAddress
   nameWithType: Redactor.RedactMACAddress
   fullName: ZeroRedact.Redactor.RedactMACAddress
-- uid: ZeroRedact.IRedactor.RedactMACAddress(System.String)
-  commentId: M:ZeroRedact.IRedactor.RedactMACAddress(System.String)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactMACAddress_System_String_
-  name: RedactMACAddress(string)
-  nameWithType: IRedactor.RedactMACAddress(string)
-  fullName: ZeroRedact.IRedactor.RedactMACAddress(string)
-  nameWithType.vb: IRedactor.RedactMACAddress(String)
-  fullName.vb: ZeroRedact.IRedactor.RedactMACAddress(String)
-  name.vb: RedactMACAddress(String)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactMACAddress(System.String)
-    name: RedactMACAddress
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactMACAddress_System_String_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactMACAddress(System.String)
-    name: RedactMACAddress
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactMACAddress_System_String_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-- uid: ZeroRedact.IRedactor.RedactMACAddress(System.String,ZeroRedact.MACAddressRedactorOptions)
-  commentId: M:ZeroRedact.IRedactor.RedactMACAddress(System.String,ZeroRedact.MACAddressRedactorOptions)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactMACAddress_System_String_ZeroRedact_MACAddressRedactorOptions_
-  name: RedactMACAddress(string, MACAddressRedactorOptions)
-  nameWithType: IRedactor.RedactMACAddress(string, MACAddressRedactorOptions)
-  fullName: ZeroRedact.IRedactor.RedactMACAddress(string, ZeroRedact.MACAddressRedactorOptions)
-  nameWithType.vb: IRedactor.RedactMACAddress(String, MACAddressRedactorOptions)
-  fullName.vb: ZeroRedact.IRedactor.RedactMACAddress(String, ZeroRedact.MACAddressRedactorOptions)
-  name.vb: RedactMACAddress(String, MACAddressRedactorOptions)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactMACAddress(System.String,ZeroRedact.MACAddressRedactorOptions)
-    name: RedactMACAddress
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactMACAddress_System_String_ZeroRedact_MACAddressRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.MACAddressRedactorOptions
-    name: MACAddressRedactorOptions
-    href: ZeroRedact.MACAddressRedactorOptions.html
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactMACAddress(System.String,ZeroRedact.MACAddressRedactorOptions)
-    name: RedactMACAddress
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactMACAddress_System_String_ZeroRedact_MACAddressRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.MACAddressRedactorOptions
-    name: MACAddressRedactorOptions
-    href: ZeroRedact.MACAddressRedactorOptions.html
-  - name: )
-- uid: ZeroRedact.MACAddressRedactorOptions
-  commentId: T:ZeroRedact.MACAddressRedactorOptions
-  parent: ZeroRedact
-  href: ZeroRedact.MACAddressRedactorOptions.html
-  name: MACAddressRedactorOptions
-  nameWithType: MACAddressRedactorOptions
-  fullName: ZeroRedact.MACAddressRedactorOptions
 - uid: ZeroRedact.IRedactor.RedactMACAddress(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.IRedactor.RedactMACAddress(System.ReadOnlySpan{System.Char})
   parent: ZeroRedact.IRedactor
@@ -3063,91 +2115,19 @@ references:
     name: MACAddressRedactorOptions
     href: ZeroRedact.MACAddressRedactorOptions.html
   - name: )
+- uid: ZeroRedact.MACAddressRedactorOptions
+  commentId: T:ZeroRedact.MACAddressRedactorOptions
+  parent: ZeroRedact
+  href: ZeroRedact.MACAddressRedactorOptions.html
+  name: MACAddressRedactorOptions
+  nameWithType: MACAddressRedactorOptions
+  fullName: ZeroRedact.MACAddressRedactorOptions
 - uid: ZeroRedact.Redactor.RedactPhoneNumber*
   commentId: Overload:ZeroRedact.Redactor.RedactPhoneNumber
-  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactPhoneNumber_System_String_
+  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactPhoneNumber_System_ReadOnlySpan_System_Char__
   name: RedactPhoneNumber
   nameWithType: Redactor.RedactPhoneNumber
   fullName: ZeroRedact.Redactor.RedactPhoneNumber
-- uid: ZeroRedact.IRedactor.RedactPhoneNumber(System.String)
-  commentId: M:ZeroRedact.IRedactor.RedactPhoneNumber(System.String)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactPhoneNumber_System_String_
-  name: RedactPhoneNumber(string)
-  nameWithType: IRedactor.RedactPhoneNumber(string)
-  fullName: ZeroRedact.IRedactor.RedactPhoneNumber(string)
-  nameWithType.vb: IRedactor.RedactPhoneNumber(String)
-  fullName.vb: ZeroRedact.IRedactor.RedactPhoneNumber(String)
-  name.vb: RedactPhoneNumber(String)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactPhoneNumber(System.String)
-    name: RedactPhoneNumber
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactPhoneNumber_System_String_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactPhoneNumber(System.String)
-    name: RedactPhoneNumber
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactPhoneNumber_System_String_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-- uid: ZeroRedact.IRedactor.RedactPhoneNumber(System.String,ZeroRedact.PhoneNumberRedactorOptions)
-  commentId: M:ZeroRedact.IRedactor.RedactPhoneNumber(System.String,ZeroRedact.PhoneNumberRedactorOptions)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactPhoneNumber_System_String_ZeroRedact_PhoneNumberRedactorOptions_
-  name: RedactPhoneNumber(string, PhoneNumberRedactorOptions)
-  nameWithType: IRedactor.RedactPhoneNumber(string, PhoneNumberRedactorOptions)
-  fullName: ZeroRedact.IRedactor.RedactPhoneNumber(string, ZeroRedact.PhoneNumberRedactorOptions)
-  nameWithType.vb: IRedactor.RedactPhoneNumber(String, PhoneNumberRedactorOptions)
-  fullName.vb: ZeroRedact.IRedactor.RedactPhoneNumber(String, ZeroRedact.PhoneNumberRedactorOptions)
-  name.vb: RedactPhoneNumber(String, PhoneNumberRedactorOptions)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactPhoneNumber(System.String,ZeroRedact.PhoneNumberRedactorOptions)
-    name: RedactPhoneNumber
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactPhoneNumber_System_String_ZeroRedact_PhoneNumberRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.PhoneNumberRedactorOptions
-    name: PhoneNumberRedactorOptions
-    href: ZeroRedact.PhoneNumberRedactorOptions.html
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactPhoneNumber(System.String,ZeroRedact.PhoneNumberRedactorOptions)
-    name: RedactPhoneNumber
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactPhoneNumber_System_String_ZeroRedact_PhoneNumberRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.PhoneNumberRedactorOptions
-    name: PhoneNumberRedactorOptions
-    href: ZeroRedact.PhoneNumberRedactorOptions.html
-  - name: )
-- uid: ZeroRedact.PhoneNumberRedactorOptions
-  commentId: T:ZeroRedact.PhoneNumberRedactorOptions
-  parent: ZeroRedact
-  href: ZeroRedact.PhoneNumberRedactorOptions.html
-  name: PhoneNumberRedactorOptions
-  nameWithType: PhoneNumberRedactorOptions
-  fullName: ZeroRedact.PhoneNumberRedactorOptions
 - uid: ZeroRedact.IRedactor.RedactPhoneNumber(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.IRedactor.RedactPhoneNumber(System.ReadOnlySpan{System.Char})
   parent: ZeroRedact.IRedactor
@@ -3248,91 +2228,19 @@ references:
     name: PhoneNumberRedactorOptions
     href: ZeroRedact.PhoneNumberRedactorOptions.html
   - name: )
+- uid: ZeroRedact.PhoneNumberRedactorOptions
+  commentId: T:ZeroRedact.PhoneNumberRedactorOptions
+  parent: ZeroRedact
+  href: ZeroRedact.PhoneNumberRedactorOptions.html
+  name: PhoneNumberRedactorOptions
+  nameWithType: PhoneNumberRedactorOptions
+  fullName: ZeroRedact.PhoneNumberRedactorOptions
 - uid: ZeroRedact.Redactor.RedactString*
   commentId: Overload:ZeroRedact.Redactor.RedactString
-  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactString_System_String_
+  href: ZeroRedact.Redactor.html#ZeroRedact_Redactor_RedactString_System_ReadOnlySpan_System_Char__
   name: RedactString
   nameWithType: Redactor.RedactString
   fullName: ZeroRedact.Redactor.RedactString
-- uid: ZeroRedact.IRedactor.RedactString(System.String)
-  commentId: M:ZeroRedact.IRedactor.RedactString(System.String)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactString_System_String_
-  name: RedactString(string)
-  nameWithType: IRedactor.RedactString(string)
-  fullName: ZeroRedact.IRedactor.RedactString(string)
-  nameWithType.vb: IRedactor.RedactString(String)
-  fullName.vb: ZeroRedact.IRedactor.RedactString(String)
-  name.vb: RedactString(String)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactString(System.String)
-    name: RedactString
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactString_System_String_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactString(System.String)
-    name: RedactString
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactString_System_String_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: )
-- uid: ZeroRedact.IRedactor.RedactString(System.String,ZeroRedact.StringRedactorOptions)
-  commentId: M:ZeroRedact.IRedactor.RedactString(System.String,ZeroRedact.StringRedactorOptions)
-  parent: ZeroRedact.IRedactor
-  isExternal: true
-  href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactString_System_String_ZeroRedact_StringRedactorOptions_
-  name: RedactString(string, StringRedactorOptions)
-  nameWithType: IRedactor.RedactString(string, StringRedactorOptions)
-  fullName: ZeroRedact.IRedactor.RedactString(string, ZeroRedact.StringRedactorOptions)
-  nameWithType.vb: IRedactor.RedactString(String, StringRedactorOptions)
-  fullName.vb: ZeroRedact.IRedactor.RedactString(String, ZeroRedact.StringRedactorOptions)
-  name.vb: RedactString(String, StringRedactorOptions)
-  spec.csharp:
-  - uid: ZeroRedact.IRedactor.RedactString(System.String,ZeroRedact.StringRedactorOptions)
-    name: RedactString
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactString_System_String_ZeroRedact_StringRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: string
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.StringRedactorOptions
-    name: StringRedactorOptions
-    href: ZeroRedact.StringRedactorOptions.html
-  - name: )
-  spec.vb:
-  - uid: ZeroRedact.IRedactor.RedactString(System.String,ZeroRedact.StringRedactorOptions)
-    name: RedactString
-    href: ZeroRedact.IRedactor.html#ZeroRedact_IRedactor_RedactString_System_String_ZeroRedact_StringRedactorOptions_
-  - name: (
-  - uid: System.String
-    name: String
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.string
-  - name: ','
-  - name: " "
-  - uid: ZeroRedact.StringRedactorOptions
-    name: StringRedactorOptions
-    href: ZeroRedact.StringRedactorOptions.html
-  - name: )
-- uid: ZeroRedact.StringRedactorOptions
-  commentId: T:ZeroRedact.StringRedactorOptions
-  parent: ZeroRedact
-  href: ZeroRedact.StringRedactorOptions.html
-  name: StringRedactorOptions
-  nameWithType: StringRedactorOptions
-  fullName: ZeroRedact.StringRedactorOptions
 - uid: ZeroRedact.IRedactor.RedactString(System.ReadOnlySpan{System.Char})
   commentId: M:ZeroRedact.IRedactor.RedactString(System.ReadOnlySpan{System.Char})
   parent: ZeroRedact.IRedactor
@@ -3433,3 +2341,10 @@ references:
     name: StringRedactorOptions
     href: ZeroRedact.StringRedactorOptions.html
   - name: )
+- uid: ZeroRedact.StringRedactorOptions
+  commentId: T:ZeroRedact.StringRedactorOptions
+  parent: ZeroRedact
+  href: ZeroRedact.StringRedactorOptions.html
+  name: StringRedactorOptions
+  nameWithType: StringRedactorOptions
+  fullName: ZeroRedact.StringRedactorOptions

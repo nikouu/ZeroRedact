@@ -24,12 +24,6 @@ namespace ZeroRedact.Benchmark.Redactors
             return _redactor.RedactString(StringInput.Value);
         }
 
-        [Benchmark]
-        public ReadOnlySpan<char> RedactString_ReadOnlySpan()
-        {
-            return _redactor.RedactString(StringInput.Value.AsSpan());
-        }
-
         public static IEnumerable<RedactStringInput> StringInputData =>
         [
             new RedactStringInput("hello", StringRedaction.All),

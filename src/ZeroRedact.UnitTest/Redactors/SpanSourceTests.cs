@@ -11,13 +11,7 @@
     {
         private delegate string RedactSpan(ReadOnlySpan<char> value);
 
-        private Redactor _redactor;
-
-        [TestInitialize]
-        public void Setup()
-        {
-            _redactor = new Redactor();
-        }
+        private readonly Redactor _redactor = new();
 
         private static void AssertSpanSourcesAgree(string input, string expected, RedactSpan redact)
         {

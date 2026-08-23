@@ -69,12 +69,6 @@ namespace ZeroRedact.Benchmark.Redactors
             return _redactor.RedactEmailAddress(EmailAddressInput.Value, new EmailAddressRedactorOptions { RedactorType = EmailAddressInput.RedactorType });
         }
 
-        [Benchmark]
-        public ReadOnlySpan<char> RedactEmailAddress_ReadOnlySpan()
-        {
-            return _redactor.RedactEmailAddress(EmailAddressInput.Value.AsSpan(), new EmailAddressRedactorOptions { RedactorType = EmailAddressInput.RedactorType });
-        }
-
         public class RedactEmailAddressInput
         {
             public string Value { get; }

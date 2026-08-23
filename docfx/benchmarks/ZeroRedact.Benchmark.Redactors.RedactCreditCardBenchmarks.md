@@ -74,11 +74,11 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th><th class="number-col">4.0.0</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactCreditCard_String</td><td class="number-col">22.818 ns</td><td class="number-col">20.856 ns</td><td class="number-col">22.835 ns</td><td class="number-col">22.711 ns</td><td class="number-col">18.239 ns</td><td class="number-col">13.510 ns</td><td class="number-col">12.836 ns</td></tr><tr><td class="method-col">RedactCreditCard_ReadOnlySpan</td><td class="number-col">22.659 ns</td><td class="number-col">22.752 ns</td><td class="number-col">23.455 ns</td><td class="number-col">22.939 ns</td><td class="number-col">23.244 ns</td><td class="number-col">13.955 ns</td><td class="number-col">13.987 ns</td></tr>
+            <tr><td class="method-col">RedactCreditCard_String</td><td class="number-col">22.818 ns</td><td class="number-col">20.856 ns</td><td class="number-col">22.835 ns</td><td class="number-col">22.711 ns</td><td class="number-col">18.239 ns</td><td class="number-col">13.510 ns</td><td class="number-col">12.836 ns</td><td class="number-col">24.725 ns</td></tr>
         </tbody>
     </table>
 </div>
@@ -95,17 +95,17 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th><th class="number-col">4.0.0</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactCreditCard_String</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td></tr><tr><td class="method-col">RedactCreditCard_ReadOnlySpan</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td></tr>
+            <tr><td class="method-col">RedactCreditCard_String</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td></tr>
         </tbody>
     </table>
 </div>
 
 <script>
-    const versions_ZeroRedact_Benchmark_Redactors_RedactCreditCardBenchmarks = ["2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0", "3.0.1"];
+    const versions_ZeroRedact_Benchmark_Redactors_RedactCreditCardBenchmarks = ["2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0", "3.0.1", "4.0.0"];
     
     // Duration Chart
     new Chart(document.getElementById('durationChart_ZeroRedact_Benchmark_Redactors_RedactCreditCardBenchmarks'), {
@@ -115,16 +115,9 @@
             datasets: [
             {
                 label: 'RedactCreditCard_String',
-                data: [22.82, 20.86, 22.83, 22.71, 18.24, 13.51, 12.84],
+                data: [22.82, 20.86, 22.83, 22.71, 18.24, 13.51, 12.84, 24.73],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
-                tension: 0.1
-            },
-            {
-                label: 'RedactCreditCard_ReadOnlySpan',
-                data: [22.66, 22.75, 23.46, 22.94, 23.24, 13.95, 13.99],
-                borderColor: '#36A2EB',
-                backgroundColor: '#36A2EB33',
                 tension: 0.1
             }]
         },
@@ -168,16 +161,9 @@
             datasets: [
             {
                 label: 'RedactCreditCard_String',
-                data: [56, 56, 56, 56, 56, 56, 56],
+                data: [56, 56, 56, 56, 56, 56, 56, 56],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
-                tension: 0.1
-            },
-            {
-                label: 'RedactCreditCard_ReadOnlySpan',
-                data: [56, 56, 56, 56, 56, 56, 56],
-                borderColor: '#36A2EB',
-                backgroundColor: '#36A2EB33',
                 tension: 0.1
             }]
         },
