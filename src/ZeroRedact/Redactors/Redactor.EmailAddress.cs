@@ -9,19 +9,11 @@ namespace ZeroRedact
     public partial class Redactor
     {
         /// <inheritdoc />
-        public string RedactEmailAddress(string emailAddress)
-            => RedactEmailAddressInternal(emailAddress);
-
-        /// <inheritdoc />
-        public string RedactEmailAddress(string emailAddress, EmailAddressRedactorOptions redactorOptions)
-            => RedactEmailAddressInternal(emailAddress, redactorOptions);
-
-        /// <inheritdoc />
-        public ReadOnlySpan<char> RedactEmailAddress(ReadOnlySpan<char> emailAddress)
+        public string RedactEmailAddress(ReadOnlySpan<char> emailAddress)
             => RedactEmailAddressInternal(emailAddress);
         /// <inheritdoc />
         /// 
-        public ReadOnlySpan<char> RedactEmailAddress(ReadOnlySpan<char> emailAddress, EmailAddressRedactorOptions redactorOptions)
+        public string RedactEmailAddress(ReadOnlySpan<char> emailAddress, EmailAddressRedactorOptions redactorOptions)
             => RedactEmailAddressInternal(emailAddress, redactorOptions);
 
         /// <inheritdoc />

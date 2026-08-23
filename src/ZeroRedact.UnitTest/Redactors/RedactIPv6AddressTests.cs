@@ -83,7 +83,7 @@
 
         [TestMethod]
         [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv6_All_ShouldReturnRedactedRedactIPv6_String(string input, string expected)
+        public void RedactIpv6_All_ShouldReturnRedactedRedactIPv6(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -96,22 +96,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv6_All_ShouldReturnRedactedRedactIPv6_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactIPv6Address(input.AsSpan(), new IPv6AddressRedactorOptions { RedactorType = IPv6AddressRedaction.All });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv6_FixedLength_ShouldReturnRedactedRedactIPv6_String(string input, string expected)
+        public void RedactIpv6_FixedLength_ShouldReturnRedactedRedactIPv6(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -124,22 +110,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv6_FixedLength_ShouldReturnRedactedRedactIPv6_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactIPv6Address(input.AsSpan(), new IPv6AddressRedactorOptions { RedactorType = IPv6AddressRedaction.FixedLength });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv6_Full_ShouldReturnRedactedRedactIPv6_String(string input, string expected)
+        public void RedactIpv6_Full_ShouldReturnRedactedRedactIPv6(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -152,22 +124,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv6_Full_ShouldReturnRedactedRedactIPv6_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactIPv6Address(input.AsSpan(), new IPv6AddressRedactorOptions { RedactorType = IPv6AddressRedaction.Full });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(ShowLastQuartet_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv6_ShowLastQuartet_ShouldReturnRedactedRedactIPv6_String(string input, string expected)
+        public void RedactIpv6_ShowLastQuartet_ShouldReturnRedactedRedactIPv6(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -179,18 +137,5 @@
             Assert.AreEqual(expected, result);
         }
 
-        [TestMethod]
-        [DynamicData(nameof(ShowLastQuartet_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv6_ShowLastQuartet_ShouldReturnRedactedRedactIPv6_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactIPv6Address(input.AsSpan(), new IPv6AddressRedactorOptions { RedactorType = IPv6AddressRedaction.ShowLastQuartet });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
     }
 }

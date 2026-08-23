@@ -4,7 +4,7 @@
     public class CreditCardRedactorOptionsTests
     {
         [TestMethod]
-        public void CreditCardRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedCreditCardNumber_String()
+        public void CreditCardRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedCreditCardNumber()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -25,28 +25,7 @@
         }
 
         [TestMethod]
-        public void CreditCardRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedCreditCardNumber_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                CreditCardRedactorOptions = new CreditCardRedactorOptions
-                {
-                    RedactionCharacter = 'X'
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "4111-1111-1111-1111";
-
-            // Act
-            var redactedCreditCard = redactor.RedactCreditCard(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("XXXX-XXXX-XXXX-XXXX", redactedCreditCard.ToString());
-        }
-
-        [TestMethod]
-        public void CreditCardRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedCreditCardNumber_String()
+        public void CreditCardRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedCreditCardNumber()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -64,27 +43,6 @@
 
             // Assert
             Assert.AreEqual("****-****-****-****", redactedCreditCard);
-        }
-
-        [TestMethod]
-        public void CreditCardRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedCreditCardNumber_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                CreditCardRedactorOptions = new CreditCardRedactorOptions
-                {
-                    FixedLengthSize = 4
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "4111-1111-1111-1111";
-
-            // Act
-            var redactedCreditCard = redactor.RedactCreditCard(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("****-****-****-****", redactedCreditCard.ToString());
         }
 
         [TestMethod]

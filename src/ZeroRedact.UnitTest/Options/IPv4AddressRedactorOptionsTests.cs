@@ -4,7 +4,7 @@
     public class IPv4AddressRedactorOptionsTests
     {
         [TestMethod]
-        public void IPv4AddressRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedIPv4_String()
+        public void IPv4AddressRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedIPv4()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -25,28 +25,7 @@
         }
 
         [TestMethod]
-        public void IPv4AddressRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedIPv4_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                IPv4AddressRedactorOptions = new IPv4AddressRedactorOptions
-                {
-                    RedactionCharacter = 'X'
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "192.168.1.1";
-
-            // Act
-            var redactedIPv4 = redactor.RedactIPv4Address(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("XXX.XXX.X.X", redactedIPv4.ToString());
-        }
-
-        [TestMethod]
-        public void IPv4AddressRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedIPv4_String()
+        public void IPv4AddressRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedIPv4()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -64,27 +43,6 @@
 
             // Assert
             Assert.AreEqual("***.***.*.*", redactedIPv4);
-        }
-
-        [TestMethod]
-        public void IPv4AddressRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedIPv4_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                IPv4AddressRedactorOptions = new IPv4AddressRedactorOptions
-                {
-                    FixedLengthSize = 4
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "192.168.1.1";
-
-            // Act
-            var redactedIPv4 = redactor.RedactIPv4Address(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("***.***.*.*", redactedIPv4.ToString());
         }
 
         [TestMethod]

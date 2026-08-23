@@ -83,40 +83,26 @@ namespace ZeroRedact
     }
     public interface IRedactor
     {
-        System.ReadOnlySpan<char> RedactCreditCard(System.ReadOnlySpan<char> creditCardNumber);
-        string RedactCreditCard(string creditCardNumber);
-        System.ReadOnlySpan<char> RedactCreditCard(System.ReadOnlySpan<char> creditCardNumber, ZeroRedact.CreditCardRedactorOptions redactorOptions);
-        string RedactCreditCard(string creditCardNumber, ZeroRedact.CreditCardRedactorOptions redactorOptions);
+        string RedactCreditCard(System.ReadOnlySpan<char> creditCardNumber);
+        string RedactCreditCard(System.ReadOnlySpan<char> creditCardNumber, ZeroRedact.CreditCardRedactorOptions redactorOptions);
         string RedactDate(System.DateOnly date);
         string RedactDate(System.DateTime date);
         string RedactDate(System.DateOnly date, ZeroRedact.DateRedactorOptions redactorOptions);
         string RedactDate(System.DateTime date, ZeroRedact.DateRedactorOptions redactorOptions);
         string RedactEmailAddress(System.Net.Mail.MailAddress emailAddress);
-        System.ReadOnlySpan<char> RedactEmailAddress(System.ReadOnlySpan<char> emailAddress);
-        string RedactEmailAddress(string emailAddress);
+        string RedactEmailAddress(System.ReadOnlySpan<char> emailAddress);
         string RedactEmailAddress(System.Net.Mail.MailAddress emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions);
-        System.ReadOnlySpan<char> RedactEmailAddress(System.ReadOnlySpan<char> emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions);
-        string RedactEmailAddress(string emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions);
-        System.ReadOnlySpan<char> RedactIPv4Address(System.ReadOnlySpan<char> ipAddress);
-        string RedactIPv4Address(string ipAddress);
-        System.ReadOnlySpan<char> RedactIPv4Address(System.ReadOnlySpan<char> ipAddress, ZeroRedact.IPv4AddressRedactorOptions redactorOptions);
-        string RedactIPv4Address(string ipAddress, ZeroRedact.IPv4AddressRedactorOptions redactorOptions);
-        System.ReadOnlySpan<char> RedactIPv6Address(System.ReadOnlySpan<char> ipAddress);
-        string RedactIPv6Address(string ipAddress);
-        System.ReadOnlySpan<char> RedactIPv6Address(System.ReadOnlySpan<char> ipAddress, ZeroRedact.IPv6AddressRedactorOptions redactorOptions);
-        string RedactIPv6Address(string ipAddress, ZeroRedact.IPv6AddressRedactorOptions redactorOptions);
-        System.ReadOnlySpan<char> RedactMACAddress(System.ReadOnlySpan<char> macAddress);
-        string RedactMACAddress(string macAddress);
-        System.ReadOnlySpan<char> RedactMACAddress(System.ReadOnlySpan<char> macAddress, ZeroRedact.MACAddressRedactorOptions redactorOptions);
-        string RedactMACAddress(string macAddress, ZeroRedact.MACAddressRedactorOptions redactorOptions);
-        System.ReadOnlySpan<char> RedactPhoneNumber(System.ReadOnlySpan<char> phoneNumber);
-        string RedactPhoneNumber(string phoneNumber);
-        System.ReadOnlySpan<char> RedactPhoneNumber(System.ReadOnlySpan<char> phoneNumber, ZeroRedact.PhoneNumberRedactorOptions redactorOptions);
-        string RedactPhoneNumber(string phoneNumber, ZeroRedact.PhoneNumberRedactorOptions redactorOptions);
-        System.ReadOnlySpan<char> RedactString(System.ReadOnlySpan<char> value);
-        string RedactString(string value);
-        System.ReadOnlySpan<char> RedactString(System.ReadOnlySpan<char> value, ZeroRedact.StringRedactorOptions redactorOptions);
-        string RedactString(string value, ZeroRedact.StringRedactorOptions redactorOptions);
+        string RedactEmailAddress(System.ReadOnlySpan<char> emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions);
+        string RedactIPv4Address(System.ReadOnlySpan<char> ipAddress);
+        string RedactIPv4Address(System.ReadOnlySpan<char> ipAddress, ZeroRedact.IPv4AddressRedactorOptions redactorOptions);
+        string RedactIPv6Address(System.ReadOnlySpan<char> ipAddress);
+        string RedactIPv6Address(System.ReadOnlySpan<char> ipAddress, ZeroRedact.IPv6AddressRedactorOptions redactorOptions);
+        string RedactMACAddress(System.ReadOnlySpan<char> macAddress);
+        string RedactMACAddress(System.ReadOnlySpan<char> macAddress, ZeroRedact.MACAddressRedactorOptions redactorOptions);
+        string RedactPhoneNumber(System.ReadOnlySpan<char> phoneNumber);
+        string RedactPhoneNumber(System.ReadOnlySpan<char> phoneNumber, ZeroRedact.PhoneNumberRedactorOptions redactorOptions);
+        string RedactString(System.ReadOnlySpan<char> value);
+        string RedactString(System.ReadOnlySpan<char> value, ZeroRedact.StringRedactorOptions redactorOptions);
     }
     public enum MACAddressRedaction
     {
@@ -151,40 +137,26 @@ namespace ZeroRedact
     {
         public Redactor() { }
         public Redactor(ZeroRedact.RedactorOptions options) { }
-        public System.ReadOnlySpan<char> RedactCreditCard(System.ReadOnlySpan<char> creditCardNumber) { }
-        public string RedactCreditCard(string creditCardNumber) { }
-        public System.ReadOnlySpan<char> RedactCreditCard(System.ReadOnlySpan<char> creditCardNumber, ZeroRedact.CreditCardRedactorOptions redactorOptions) { }
-        public string RedactCreditCard(string creditCardNumber, ZeroRedact.CreditCardRedactorOptions redactorOptions) { }
+        public string RedactCreditCard(System.ReadOnlySpan<char> creditCardNumber) { }
+        public string RedactCreditCard(System.ReadOnlySpan<char> creditCardNumber, ZeroRedact.CreditCardRedactorOptions redactorOptions) { }
         public string RedactDate(System.DateOnly date) { }
         public string RedactDate(System.DateTime date) { }
         public string RedactDate(System.DateOnly date, ZeroRedact.DateRedactorOptions redactorOptions) { }
         public string RedactDate(System.DateTime date, ZeroRedact.DateRedactorOptions redactorOptions) { }
         public string RedactEmailAddress(System.Net.Mail.MailAddress emailAddress) { }
-        public System.ReadOnlySpan<char> RedactEmailAddress(System.ReadOnlySpan<char> emailAddress) { }
-        public string RedactEmailAddress(string emailAddress) { }
+        public string RedactEmailAddress(System.ReadOnlySpan<char> emailAddress) { }
         public string RedactEmailAddress(System.Net.Mail.MailAddress emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions) { }
-        public System.ReadOnlySpan<char> RedactEmailAddress(System.ReadOnlySpan<char> emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions) { }
-        public string RedactEmailAddress(string emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions) { }
-        public System.ReadOnlySpan<char> RedactIPv4Address(System.ReadOnlySpan<char> ipAddress) { }
-        public string RedactIPv4Address(string ipAddress) { }
-        public System.ReadOnlySpan<char> RedactIPv4Address(System.ReadOnlySpan<char> ipAddress, ZeroRedact.IPv4AddressRedactorOptions redactorOptions) { }
-        public string RedactIPv4Address(string ipAddress, ZeroRedact.IPv4AddressRedactorOptions redactorOptions) { }
-        public System.ReadOnlySpan<char> RedactIPv6Address(System.ReadOnlySpan<char> ipAddress) { }
-        public string RedactIPv6Address(string ipAddress) { }
-        public System.ReadOnlySpan<char> RedactIPv6Address(System.ReadOnlySpan<char> ipAddress, ZeroRedact.IPv6AddressRedactorOptions redactorOptions) { }
-        public string RedactIPv6Address(string ipAddress, ZeroRedact.IPv6AddressRedactorOptions redactorOptions) { }
-        public System.ReadOnlySpan<char> RedactMACAddress(System.ReadOnlySpan<char> macAddress) { }
-        public string RedactMACAddress(string macAddress) { }
-        public System.ReadOnlySpan<char> RedactMACAddress(System.ReadOnlySpan<char> macAddress, ZeroRedact.MACAddressRedactorOptions redactorOptions) { }
-        public string RedactMACAddress(string macAddress, ZeroRedact.MACAddressRedactorOptions redactorOptions) { }
-        public System.ReadOnlySpan<char> RedactPhoneNumber(System.ReadOnlySpan<char> phoneNumber) { }
-        public string RedactPhoneNumber(string phoneNumber) { }
-        public System.ReadOnlySpan<char> RedactPhoneNumber(System.ReadOnlySpan<char> phoneNumber, ZeroRedact.PhoneNumberRedactorOptions redactorOptions) { }
-        public string RedactPhoneNumber(string phoneNumber, ZeroRedact.PhoneNumberRedactorOptions redactorOptions) { }
-        public System.ReadOnlySpan<char> RedactString(System.ReadOnlySpan<char> value) { }
-        public string RedactString(string value) { }
-        public System.ReadOnlySpan<char> RedactString(System.ReadOnlySpan<char> value, ZeroRedact.StringRedactorOptions redactorOptions) { }
-        public string RedactString(string value, ZeroRedact.StringRedactorOptions redactorOptions) { }
+        public string RedactEmailAddress(System.ReadOnlySpan<char> emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions) { }
+        public string RedactIPv4Address(System.ReadOnlySpan<char> ipAddress) { }
+        public string RedactIPv4Address(System.ReadOnlySpan<char> ipAddress, ZeroRedact.IPv4AddressRedactorOptions redactorOptions) { }
+        public string RedactIPv6Address(System.ReadOnlySpan<char> ipAddress) { }
+        public string RedactIPv6Address(System.ReadOnlySpan<char> ipAddress, ZeroRedact.IPv6AddressRedactorOptions redactorOptions) { }
+        public string RedactMACAddress(System.ReadOnlySpan<char> macAddress) { }
+        public string RedactMACAddress(System.ReadOnlySpan<char> macAddress, ZeroRedact.MACAddressRedactorOptions redactorOptions) { }
+        public string RedactPhoneNumber(System.ReadOnlySpan<char> phoneNumber) { }
+        public string RedactPhoneNumber(System.ReadOnlySpan<char> phoneNumber, ZeroRedact.PhoneNumberRedactorOptions redactorOptions) { }
+        public string RedactString(System.ReadOnlySpan<char> value) { }
+        public string RedactString(System.ReadOnlySpan<char> value, ZeroRedact.StringRedactorOptions redactorOptions) { }
     }
     public readonly struct RedactorOptions
     {

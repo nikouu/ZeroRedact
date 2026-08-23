@@ -8,19 +8,11 @@ namespace ZeroRedact
     public partial class Redactor
     {
         /// <inheritdoc />
-        public string RedactMACAddress(string macAddress)
+        public string RedactMACAddress(ReadOnlySpan<char> macAddress)
             => RedactMACAddressInternal(macAddress);
 
         /// <inheritdoc />
-        public string RedactMACAddress(string macAddress, MACAddressRedactorOptions redactorOptions)
-            => RedactMACAddressInternal(macAddress, redactorOptions);
-
-        /// <inheritdoc />
-        public ReadOnlySpan<char> RedactMACAddress(ReadOnlySpan<char> macAddress)
-            => RedactMACAddressInternal(macAddress);
-
-        /// <inheritdoc />
-        public ReadOnlySpan<char> RedactMACAddress(ReadOnlySpan<char> macAddress, MACAddressRedactorOptions redactorOptions)
+        public string RedactMACAddress(ReadOnlySpan<char> macAddress, MACAddressRedactorOptions redactorOptions)
             => RedactMACAddressInternal(macAddress, redactorOptions);
 
         private string RedactMACAddressInternal(ReadOnlySpan<char> macAddress)

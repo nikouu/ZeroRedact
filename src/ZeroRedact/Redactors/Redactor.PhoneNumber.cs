@@ -6,19 +6,11 @@ namespace ZeroRedact
     public partial class Redactor
     {
         /// <inheritdoc />
-        public string RedactPhoneNumber(string phoneNumber)
-           => RedactPhoneNumberInternal(phoneNumber);
-
-        /// <inheritdoc />
-        public string RedactPhoneNumber(string phoneNumber, PhoneNumberRedactorOptions redactorOptions)
-            => RedactPhoneNumberInternal(phoneNumber, redactorOptions);
-
-        /// <inheritdoc />
-        public ReadOnlySpan<char> RedactPhoneNumber(ReadOnlySpan<char> phoneNumber)
+        public string RedactPhoneNumber(ReadOnlySpan<char> phoneNumber)
             => RedactPhoneNumberInternal(phoneNumber);
 
         /// <inheritdoc />
-        public ReadOnlySpan<char> RedactPhoneNumber(ReadOnlySpan<char> phoneNumber, PhoneNumberRedactorOptions redactorOptions)
+        public string RedactPhoneNumber(ReadOnlySpan<char> phoneNumber, PhoneNumberRedactorOptions redactorOptions)
             => RedactPhoneNumberInternal(phoneNumber, redactorOptions);
 
         private string RedactPhoneNumberInternal(ReadOnlySpan<char> phoneNumber)

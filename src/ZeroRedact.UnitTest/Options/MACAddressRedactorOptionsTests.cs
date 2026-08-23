@@ -4,7 +4,7 @@
     public class MACAddressRedactorOptionsTests
     {
         [TestMethod]
-        public void MACAddressRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedMACAddress_String()
+        public void MACAddressRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedMACAddress()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -25,28 +25,7 @@
         }
 
         [TestMethod]
-        public void MACAddressRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedMACAddress_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                MACAddressRedactorOptions = new MACAddressRedactorOptions
-                {
-                    RedactionCharacter = 'X'
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "00:1A:2B:3C:4D:5E";
-
-            // Act
-            var redactedMACAddress = redactor.RedactMACAddress(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("XX:XX:XX:XX:XX:XX", redactedMACAddress.ToString());
-        }
-
-        [TestMethod]
-        public void MACAddressRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedMACAddress_String()
+        public void MACAddressRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedMACAddress()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -64,27 +43,6 @@
 
             // Assert
             Assert.AreEqual("**:**:**:**:**:**", redactedMACAddress);
-        }
-
-        [TestMethod]
-        public void MACAddressRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedMACAddress_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                MACAddressRedactorOptions = new MACAddressRedactorOptions
-                {
-                    FixedLengthSize = 6
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "00:1A:2B:3C:4D:5E";
-
-            // Act
-            var redactedMACAddress = redactor.RedactMACAddress(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("**:**:**:**:**:**", redactedMACAddress.ToString());
         }
 
         [TestMethod]

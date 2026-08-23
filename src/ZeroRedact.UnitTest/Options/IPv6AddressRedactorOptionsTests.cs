@@ -4,7 +4,7 @@
     public class IPv6AddressRedactorOptionsTests
     {
         [TestMethod]
-        public void IPv6AddressRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedIPv6_String()
+        public void IPv6AddressRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedIPv6()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -25,28 +25,7 @@
         }
 
         [TestMethod]
-        public void IPv6AddressRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedIPv6_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                IPv6AddressRedactorOptions = new IPv6AddressRedactorOptions
-                {
-                    RedactionCharacter = 'X'
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "2001:0db8:85a3:0000:0000:8a2e:0370:7334";
-
-            // Act
-            var redactedIPv6 = redactor.RedactIPv6Address(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX", redactedIPv6.ToString());
-        }
-
-        [TestMethod]
-        public void IPv6AddressRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedIPv6_String()
+        public void IPv6AddressRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedIPv6()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -64,27 +43,6 @@
 
             // Assert
             Assert.AreEqual("****:****:****:****:****:****:****:****", redactedIPv6);
-        }
-
-        [TestMethod]
-        public void IPv6AddressRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedIPv6_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                IPv6AddressRedactorOptions = new IPv6AddressRedactorOptions
-                {
-                    FixedLengthSize = 1
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "2001:0db8:85a3:0000:0000:8a2e:0370:7334";
-
-            // Act
-            var redactedIPv6 = redactor.RedactIPv6Address(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("****:****:****:****:****:****:****:****", redactedIPv6.ToString());
         }
 
         [TestMethod]

@@ -130,7 +130,7 @@ namespace ZeroRedact.UnitTest.Redactors
 
         [TestMethod]
         [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactString_AllRedaction_ShouldReturnRedactedString_String(string input, string expected)
+        public void RedactString_AllRedaction_ShouldReturnRedactedString(string input, string expected)
         {
             // Act
             string result = _redactor.RedactString(input, new StringRedactorOptions { RedactorType = StringRedaction.All });
@@ -140,19 +140,8 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactString_AllRedaction_ShouldReturnRedactedString_ReadOnlySpan(string input, string expected)
-        {
-            // Act
-            ReadOnlySpan<char> result = _redactor.RedactString(input.AsSpan(), new StringRedactorOptions { RedactorType = StringRedaction.All });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactString_FixedLength_ShouldReturnRedactedString_String(string input, string expected)
+        public void RedactString_FixedLength_ShouldReturnRedactedString(string input, string expected)
         {
             // Act
             string result = _redactor.RedactString(input, new StringRedactorOptions { RedactorType = StringRedaction.FixedLength });
@@ -162,19 +151,8 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactString_FixedLength_ShouldReturnRedactedString_ReadOnlySpan(string input, string expected)
-        {
-            // Act
-            ReadOnlySpan<char> result = _redactor.RedactString(input.AsSpan(), new StringRedactorOptions { RedactorType = StringRedaction.FixedLength });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(FirstHalf_TestData), DynamicDataSourceType.Method)]
-        public void RedactString_FirstHalf_ShouldReturnRedactedString_String(string input, string expected)
+        public void RedactString_FirstHalf_ShouldReturnRedactedString(string input, string expected)
         {
             // Act
             string result = _redactor.RedactString(input, new StringRedactorOptions { RedactorType = StringRedaction.FirstHalf });
@@ -184,19 +162,8 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(FirstHalf_TestData), DynamicDataSourceType.Method)]
-        public void RedactString_FirstHalf_ShouldReturnRedactedString_ReadOnlySpan(string input, string expected)
-        {
-            // Act
-            ReadOnlySpan<char> result = _redactor.RedactString(input.AsSpan(), new StringRedactorOptions { RedactorType = StringRedaction.FirstHalf });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(SecondHalf_TestData), DynamicDataSourceType.Method)]
-        public void RedactString_SecondHalf_ShouldReturnRedactedString_String(string input, string expected)
+        public void RedactString_SecondHalf_ShouldReturnRedactedString(string input, string expected)
         {
             // Act
             string result = _redactor.RedactString(input, new StringRedactorOptions { RedactorType = StringRedaction.SecondHalf });
@@ -206,19 +173,8 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(SecondHalf_TestData), DynamicDataSourceType.Method)]
-        public void RedactString_SecondHalf_ShouldReturnRedactedString_ReadOnlySpan(string input, string expected)
-        {
-            // Act
-            ReadOnlySpan<char> result = _redactor.RedactString(input.AsSpan(), new StringRedactorOptions { RedactorType = StringRedaction.SecondHalf });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(IgnoreSymbols_TestData), DynamicDataSourceType.Method)]
-        public void RedactString_IgnoreSymbols_ShouldReturnCorrectString_String(string input, string expected)
+        public void RedactString_IgnoreSymbols_ShouldReturnCorrectString(string input, string expected)
         {
             // Act
             string result = _redactor.RedactString(input, new StringRedactorOptions { RedactorType = StringRedaction.IgnoreSymbols });
@@ -228,19 +184,8 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(IgnoreSymbols_TestData), DynamicDataSourceType.Method)]
-        public void RedactString_IgnoreSymbols_ShouldReturnCorrectString_ReadOnlySpan(string input, string expected)
-        {
-            // Act
-            ReadOnlySpan<char> result = _redactor.RedactString(input.AsSpan(), new StringRedactorOptions { RedactorType = StringRedaction.IgnoreSymbols });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(ShowFirstAndLast_TestData), DynamicDataSourceType.Method)]
-        public void RedactString_ShowFirstAndLast_ShouldReturnCorrectString_String(string input, string expected)
+        public void RedactString_ShowFirstAndLast_ShouldReturnCorrectString(string input, string expected)
         {
             // Act
             string result = _redactor.RedactString(input, new StringRedactorOptions { RedactorType = StringRedaction.ShowFirstAndLast });
@@ -249,15 +194,5 @@ namespace ZeroRedact.UnitTest.Redactors
             Assert.AreEqual(expected, result);
         }
 
-        [TestMethod]
-        [DynamicData(nameof(ShowFirstAndLast_TestData), DynamicDataSourceType.Method)]
-        public void RedactString_ShowFirstAndLast_ShouldReturnCorrectString_ReadOnlySpan(string input, string expected)
-        {
-            // Act
-            ReadOnlySpan<char> result = _redactor.RedactString(input.AsSpan(), new StringRedactorOptions { RedactorType = StringRedaction.ShowFirstAndLast });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
     }
 }

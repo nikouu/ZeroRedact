@@ -101,7 +101,7 @@
 
         [TestMethod]
         [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactMac_All_ShouldReturnRedactedMacAddress_String(string input, string expected)
+        public void RedactMac_All_ShouldReturnRedactedMacAddress(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -114,22 +114,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactMac_All_ShouldReturnRedactedMacAddress_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactMACAddress(input.AsSpan(), new MACAddressRedactorOptions { RedactorType = MACAddressRedaction.All });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactMac_FixedLength_ShouldReturnRedactedMacAddress_String(string input, string expected)
+        public void RedactMac_FixedLength_ShouldReturnRedactedMacAddress(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -142,22 +128,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactMac_FixedLength_ShouldReturnRedactedMacAddress_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactMACAddress(input.AsSpan(), new MACAddressRedactorOptions { RedactorType = MACAddressRedaction.FixedLength });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
-        public void RedactMac_Full_ShouldReturnRedactedMacAddress_String(string input, string expected)
+        public void RedactMac_Full_ShouldReturnRedactedMacAddress(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -170,22 +142,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
-        public void RedactMac_Full_ShouldReturnRedactedMacAddress_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactMACAddress(input.AsSpan(), new MACAddressRedactorOptions { RedactorType = MACAddressRedaction.Full });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(ShowLastByte_TestData), DynamicDataSourceType.Method)]
-        public void RedactMac_ShowLastByte_ShouldReturnRedactedMacAddress_String(string input, string expected)
+        public void RedactMac_ShowLastByte_ShouldReturnRedactedMacAddress(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -197,18 +155,5 @@
             Assert.AreEqual(expected, result);
         }
 
-        [TestMethod]
-        [DynamicData(nameof(ShowLastByte_TestData), DynamicDataSourceType.Method)]
-        public void RedactMac_ShowLastByte_ShouldReturnRedactedMacAddress_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactMACAddress(input.AsSpan(), new MACAddressRedactorOptions { RedactorType = MACAddressRedaction.ShowLastByte });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
     }
 }

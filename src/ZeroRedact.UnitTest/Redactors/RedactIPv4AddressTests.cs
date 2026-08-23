@@ -410,7 +410,7 @@
 
         [TestMethod]
         [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv4_All_ShouldReturnRedactedRedactIPv4_String(string input, string expected)
+        public void RedactIpv4_All_ShouldReturnRedactedRedactIPv4(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -423,36 +423,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv4_All_ShouldReturnRedactedRedactIPv4_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactIPv4Address(input.AsSpan(), new IPv4AddressRedactorOptions { RedactorType = IPv4AddressRedaction.All });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv4_FixedLength_ShouldReturnRedactedRedactIPv4_String(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactIPv4Address(input, new IPv4AddressRedactorOptions { RedactorType = IPv4AddressRedaction.FixedLength });
-
-            // Assert
-            Assert.AreEqual(expected, result);
-        }
-
-        [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv4_FixedLength_ShouldReturnRedactedRedactIPv4_ReadOnlySpan(string input, string expected)
+        public void RedactIpv4_FixedLength_ShouldReturnRedactedRedactIPv4(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -466,7 +438,7 @@
 
         [TestMethod]
         [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv4_Full_ShouldReturnRedactedRedactIPv4_String(string input, string expected)
+        public void RedactIpv4_Full_ShouldReturnRedactedRedactIPv4(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -479,22 +451,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv4_Full_ShouldReturnRedactedRedactIPv4_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactIPv4Address(input.AsSpan(), new IPv4AddressRedactorOptions { RedactorType = IPv4AddressRedaction.Full });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(ShowLastOctet_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv4_ShowLastOctet_ShouldReturnRedactedRedactIPv4_String(string input, string expected)
+        public void RedactIpv4_ShowLastOctet_ShouldReturnRedactedRedactIPv4(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -506,18 +464,5 @@
             Assert.AreEqual(expected, result);
         }
 
-        [TestMethod]
-        [DynamicData(nameof(ShowLastOctet_TestData), DynamicDataSourceType.Method)]
-        public void RedactIpv4_ShowLastOctet_ShouldReturnRedactedRedactIPv4_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactIPv4Address(input.AsSpan(), new IPv4AddressRedactorOptions { RedactorType = IPv4AddressRedaction.ShowLastOctet });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
     }
 }

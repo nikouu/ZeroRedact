@@ -406,7 +406,7 @@
 
         [TestMethod]
         [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_All_ShouldReturnRedactedEmailAddress_String(string input, string expected)
+        public void RedactEmailAddressAddress_All_ShouldReturnRedactedEmailAddress(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -419,22 +419,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_All_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactEmailAddress(input.AsSpan(), new EmailAddressRedactorOptions { RedactorType = EmailAddressRedaction.All });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_Full_ShouldReturnRedactedEmailAddress_String(string input, string expected)
+        public void RedactEmailAddressAddress_Full_ShouldReturnRedactedEmailAddress(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -447,22 +433,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_Full_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactEmailAddress(input.AsSpan(), new EmailAddressRedactorOptions { RedactorType = EmailAddressRedaction.Full });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_FixedLength_ShouldReturnRedactedEmailAddress_String(string input, string expected)
+        public void RedactEmailAddressAddress_FixedLength_ShouldReturnRedactedEmailAddress(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -475,22 +447,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_FixedLength_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactEmailAddress(input.AsSpan(), new EmailAddressRedactorOptions { RedactorType = EmailAddressRedaction.FixedLength });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(Username_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_Username_ShouldReturnRedactedEmailAddress_String(string input, string expected)
+        public void RedactEmailAddressAddress_Username_ShouldReturnRedactedEmailAddress(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -503,22 +461,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Username_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_Username_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactEmailAddress(input.AsSpan(), new EmailAddressRedactorOptions { RedactorType = EmailAddressRedaction.Username });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(HalfUsername_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_HalfUsername_ShouldReturnRedactedEmailAddress_String(string input, string expected)
+        public void RedactEmailAddressAddress_HalfUsername_ShouldReturnRedactedEmailAddress(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -531,22 +475,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(HalfUsername_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_HalfUsername_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactEmailAddress(input.AsSpan(), new EmailAddressRedactorOptions { RedactorType = EmailAddressRedaction.FirstHalfUsername });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(Middle_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_Middle_ShouldReturnRedactedEmailAddress_String(string input, string expected)
+        public void RedactEmailAddressAddress_Middle_ShouldReturnRedactedEmailAddress(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -559,22 +489,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Middle_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_Middle_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactEmailAddress(input.AsSpan(), new EmailAddressRedactorOptions { RedactorType = EmailAddressRedaction.Middle });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(MostUsername_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_MostUsername_ShouldReturnRedactedEmailAddress_String(string input, string expected)
+        public void RedactEmailAddressAddress_MostUsername_ShouldReturnRedactedEmailAddress(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -587,22 +503,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(MostUsername_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_MostUsername_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactEmailAddress(input.AsSpan(), new EmailAddressRedactorOptions { RedactorType = EmailAddressRedaction.MostUsername });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(ShowFirstCharacters_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_ShowFirstCharacters_ShouldReturnRedactedEmailAddress_String(string input, string expected)
+        public void RedactEmailAddressAddress_ShowFirstCharacters_ShouldReturnRedactedEmailAddress(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -614,18 +516,5 @@
             Assert.AreEqual(expected, result);
         }
 
-        [TestMethod]
-        [DynamicData(nameof(ShowFirstCharacters_TestData), DynamicDataSourceType.Method)]
-        public void RedactEmailAddressAddress_ShowFirstCharacters_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactEmailAddress(input.AsSpan(), new EmailAddressRedactorOptions { RedactorType = EmailAddressRedaction.ShowFirstCharacters });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
     }
 }

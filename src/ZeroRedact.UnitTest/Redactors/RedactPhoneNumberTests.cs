@@ -211,7 +211,7 @@
 
         [TestMethod]
         [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactPhoneNumber_All_ShouldReturnRedactedPhoneNumber_String(string input, string expected)
+        public void RedactPhoneNumber_All_ShouldReturnRedactedPhoneNumber(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -224,22 +224,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactPhoneNumber_All_ShouldReturnRedactedPhoneNumber_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactPhoneNumber(input.AsSpan(), new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.All });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactPhoneNumber_FixedLength_ShouldReturnRedactedPhoneNumber_String(string input, string expected)
+        public void RedactPhoneNumber_FixedLength_ShouldReturnRedactedPhoneNumber(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -252,22 +238,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactPhoneNumber_FixedLength_ShouldReturnRedactedPhoneNumber_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactPhoneNumber(input.AsSpan(), new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.FixedLength });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
-        public void RedactPhoneNumber_Full_ShouldReturnRedactedPhoneNumber_String(string input, string expected)
+        public void RedactPhoneNumber_Full_ShouldReturnRedactedPhoneNumber(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -280,22 +252,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
-        public void RedactPhoneNumber_Full_ShouldReturnRedactedPhoneNumber_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactPhoneNumber(input.AsSpan(), new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.Full });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
         [DynamicData(nameof(ShowLastFour_TestData), DynamicDataSourceType.Method)]
-        public void RedactPhoneNumber_ShowLastFour_ShouldReturnRedactedPhoneNumber_String(string input, string expected)
+        public void RedactPhoneNumber_ShowLastFour_ShouldReturnRedactedPhoneNumber(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -307,18 +265,5 @@
             Assert.AreEqual(expected, result);
         }
 
-        [TestMethod]
-        [DynamicData(nameof(ShowLastFour_TestData), DynamicDataSourceType.Method)]
-        public void RedactPhoneNumber_ShowLastFour_ShouldReturnRedactedPhoneNumber_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactPhoneNumber(input.AsSpan(), new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.ShowLastFour });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
     }
 }

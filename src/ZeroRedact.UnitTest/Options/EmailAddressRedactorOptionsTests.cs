@@ -4,7 +4,7 @@
     public class EmailAddressRedactorOptionsTests
     {
         [TestMethod]
-        public void EmailAddressRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedEmailAddress_String()
+        public void EmailAddressRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedEmailAddress()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -25,28 +25,7 @@
         }
 
         [TestMethod]
-        public void EmailAddressRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedEmailAddress_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                EmailAddressRedactorOptions = new EmailAddressRedactorOptions
-                {
-                    RedactionCharacter = 'X'
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "user@example.com";
-
-            // Act
-            var redactedEmail = redactor.RedactEmailAddress(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("XXXX@XXXXXXX.XXX", redactedEmail.ToString());
-        }
-
-        [TestMethod]
-        public void EmailAddressRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedEmailAddress_String()
+        public void EmailAddressRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedEmailAddress()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -64,27 +43,6 @@
 
             // Assert
             Assert.AreEqual("****@*******.***", redactedEmail);
-        }
-
-        [TestMethod]
-        public void EmailAddressRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedEmailAddress_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                EmailAddressRedactorOptions = new EmailAddressRedactorOptions
-                {
-                    FixedLengthSize = 4
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "user@example.com";
-
-            // Act
-            var redactedEmail = redactor.RedactEmailAddress(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("****@*******.***", redactedEmail.ToString());
         }
 
         [TestMethod]

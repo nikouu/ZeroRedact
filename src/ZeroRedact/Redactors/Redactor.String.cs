@@ -7,19 +7,11 @@ namespace ZeroRedact
     public partial class Redactor
     {
         /// <inheritdoc />
-        public string RedactString(string value)
+        public string RedactString(ReadOnlySpan<char> value)
             => RedactStringInternal(value);
 
         /// <inheritdoc />
-        public string RedactString(string value, StringRedactorOptions redactorOptions)
-            => RedactStringInternal(value, redactorOptions);
-
-        /// <inheritdoc />
-        public ReadOnlySpan<char> RedactString(ReadOnlySpan<char> value)
-            => RedactStringInternal(value);
-
-        /// <inheritdoc />
-        public ReadOnlySpan<char> RedactString(ReadOnlySpan<char> value, StringRedactorOptions redactorOptions)
+        public string RedactString(ReadOnlySpan<char> value, StringRedactorOptions redactorOptions)
             => RedactStringInternal(value, redactorOptions);
 
         private string RedactStringInternal(ReadOnlySpan<char> value)

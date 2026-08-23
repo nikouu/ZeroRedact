@@ -11,54 +11,27 @@ namespace ZeroRedact
         /// Redacts the provided string.
         /// </summary>
         /// <param name="value">The string to redact.</param>
-        string RedactString(string value);
+        string RedactString(ReadOnlySpan<char> value);
 
         /// <summary>
         /// Redacts the provided string.
         /// </summary>
         /// <param name="value">The string to redact.</param>
         /// <param name="redactorOptions">The redactorOptions to control redaction behavior.</param>
-        string RedactString(string value, StringRedactorOptions redactorOptions);
-
-        /// <summary>
-        /// Redacts the provided string.
-        /// </summary>
-        /// <param name="value">The string to redact.</param>
-        ReadOnlySpan<char> RedactString(ReadOnlySpan<char> value);
-
-        /// <summary>
-        /// Redacts the provided string.
-        /// </summary>
-        /// <param name="value">The string to redact.</param>
-        /// <param name="redactorOptions">The redactorOptions to control redaction behavior.</param>
-        ReadOnlySpan<char> RedactString(ReadOnlySpan<char> value, StringRedactorOptions redactorOptions);
+        string RedactString(ReadOnlySpan<char> value, StringRedactorOptions redactorOptions);
 
         /// <summary>
         /// Redacts the provided email address.
         /// </summary>
         /// <param name="emailAddress">The email address to redact.</param>
-        string RedactEmailAddress(string emailAddress);
+        string RedactEmailAddress(ReadOnlySpan<char> emailAddress);
 
         /// <summary>
         /// Redacts the provided email address.
         /// </summary>
         /// <param name="emailAddress">The email address to redact.</param>
         /// <param name="redactorOptions">The options to control redaction behavior.</param>
-        string RedactEmailAddress(string emailAddress, EmailAddressRedactorOptions redactorOptions);
-
-        /// <summary>
-        /// Redacts the provided email address.
-        /// </summary>
-        /// <param name="emailAddress">The email address to redact.</param>
-        ReadOnlySpan<char> RedactEmailAddress(ReadOnlySpan<char> emailAddress);
-
-
-        /// <summary>
-        /// Redacts the provided email address.
-        /// </summary>
-        /// <param name="emailAddress">The email address to redact.</param>
-        /// <param name="redactorOptions">The options to control redaction behavior.</param>
-        ReadOnlySpan<char> RedactEmailAddress(ReadOnlySpan<char> emailAddress, EmailAddressRedactorOptions redactorOptions);
+        string RedactEmailAddress(ReadOnlySpan<char> emailAddress, EmailAddressRedactorOptions redactorOptions);
 
         /// <summary>
         /// Redacts the provided email address.
@@ -107,130 +80,65 @@ namespace ZeroRedact
         /// Redacts the provided credit card number.
         /// </summary>
         /// <param name="creditCardNumber">The credit card number to redact.</param>
-        string RedactCreditCard(string creditCardNumber);
+        string RedactCreditCard(ReadOnlySpan<char> creditCardNumber);
 
         /// <summary>
         /// Redacts the provided credit card number.
         /// </summary>
         /// <param name="creditCardNumber">The credit card number to redact.</param>
         /// <param name="redactorOptions">The options to control redaction behavior.</param>
-        string RedactCreditCard(string creditCardNumber, CreditCardRedactorOptions redactorOptions);
-
-        /// <summary>
-        /// Redacts the provided credit card number.
-        /// </summary>
-        /// <param name="creditCardNumber">The credit card number to redact.</param>
-        ReadOnlySpan<char> RedactCreditCard(ReadOnlySpan<char> creditCardNumber);
-
-        /// <summary>
-        /// Redacts the provided credit card number.
-        /// </summary>
-        /// <param name="creditCardNumber">The credit card number to redact.</param>
-        /// <param name="redactorOptions">The options to control redaction behavior.</param>
-        ReadOnlySpan<char> RedactCreditCard(ReadOnlySpan<char> creditCardNumber, CreditCardRedactorOptions redactorOptions);
+        string RedactCreditCard(ReadOnlySpan<char> creditCardNumber, CreditCardRedactorOptions redactorOptions);
 
         /// <summary>
         /// Redacts the provided phone number.
         /// </summary>
         /// <param name="phoneNumber">The phone number to redact.</param>
-        string RedactPhoneNumber(string phoneNumber);
+        string RedactPhoneNumber(ReadOnlySpan<char> phoneNumber);
 
         /// <summary>
         /// Redacts the provided phone number.
         /// </summary>
         /// <param name="phoneNumber">The phone number to redact.</param>
         /// <param name="redactorOptions">The options to control redaction behavior.</param>
-        string RedactPhoneNumber(string phoneNumber, PhoneNumberRedactorOptions redactorOptions);
-
-        /// <summary>
-        /// Redacts the provided phone number.
-        /// </summary>
-        /// <param name="phoneNumber">The phone number to redact.</param>
-        ReadOnlySpan<char> RedactPhoneNumber(ReadOnlySpan<char> phoneNumber);
-
-        /// <summary>
-        /// Redacts the provided phone number.
-        /// </summary>
-        /// <param name="phoneNumber">The phone number to redact.</param>
-        /// <param name="redactorOptions">The options to control redaction behavior.</param>
-        ReadOnlySpan<char> RedactPhoneNumber(ReadOnlySpan<char> phoneNumber, PhoneNumberRedactorOptions redactorOptions);
+        string RedactPhoneNumber(ReadOnlySpan<char> phoneNumber, PhoneNumberRedactorOptions redactorOptions);
 
         /// <summary>
         /// Redacts the provided IPv4 address.
         /// </summary>
         /// <param name="ipAddress">The IPv4 address to redact.</param>
-        string RedactIPv4Address(string ipAddress);
+        string RedactIPv4Address(ReadOnlySpan<char> ipAddress);
 
         /// <summary>
         /// Redacts the provided IPv4 address.
         /// </summary>
         /// <param name="ipAddress">The IPv4 address to redact.</param>
         /// <param name="redactorOptions">The options to control redaction behavior.</param>
-        string RedactIPv4Address(string ipAddress, IPv4AddressRedactorOptions redactorOptions);
-
-        /// <summary>
-        /// Redacts the provided IPv4 address.
-        /// </summary>
-        /// <param name="ipAddress">The IPv4 address to redact.</param>
-        ReadOnlySpan<char> RedactIPv4Address(ReadOnlySpan<char> ipAddress);
-
-        /// <summary>
-        /// Redacts the provided IPv4 address.
-        /// </summary>
-        /// <param name="ipAddress">The IPv4 address to redact.</param>
-        /// <param name="redactorOptions">The options to control redaction behavior.</param>
-        ReadOnlySpan<char> RedactIPv4Address(ReadOnlySpan<char> ipAddress, IPv4AddressRedactorOptions redactorOptions);
+        string RedactIPv4Address(ReadOnlySpan<char> ipAddress, IPv4AddressRedactorOptions redactorOptions);
 
         /// <summary>
         /// Redacts the provided IPv6 address.
         /// </summary>
         /// <param name="ipAddress">The IPv6 address to redact</param>
-        string RedactIPv6Address(string ipAddress);
+        string RedactIPv6Address(ReadOnlySpan<char> ipAddress);
 
         /// <summary>
         /// Redacts the provided IPv6 address.
         /// </summary>
         /// <param name="ipAddress">The IPv6 address to redact.</param>
         /// <param name="redactorOptions">The options to control redaction behavior.</param>
-        string RedactIPv6Address(string ipAddress, IPv6AddressRedactorOptions redactorOptions);
-
-        /// <summary>
-        /// Redacts the provided IPv6 address.
-        /// </summary>
-        /// <param name="ipAddress">The IPv6 address to redact</param>
-        ReadOnlySpan<char> RedactIPv6Address(ReadOnlySpan<char> ipAddress);
-
-        /// <summary>
-        /// Redacts the provided IPv6 address.
-        /// </summary>
-        /// <param name="ipAddress">The IPv6 address to redact.</param>
-        /// <param name="redactorOptions">The options to control redaction behavior.</param>
-        ReadOnlySpan<char> RedactIPv6Address(ReadOnlySpan<char> ipAddress, IPv6AddressRedactorOptions redactorOptions);
+        string RedactIPv6Address(ReadOnlySpan<char> ipAddress, IPv6AddressRedactorOptions redactorOptions);
 
         /// <summary>
         /// Redacts the provided MAC address.
         /// </summary>
         /// <param name="macAddress">The MAC address to redact.</param>
-        string RedactMACAddress(string macAddress);
+        string RedactMACAddress(ReadOnlySpan<char> macAddress);
 
         /// <summary>
         /// Redacts the provided MAC address.
         /// </summary>
         /// <param name="macAddress">The MAC address to redact.</param>
         /// <param name="redactorOptions">The options to control redaction behavior.</param>
-        string RedactMACAddress(string macAddress, MACAddressRedactorOptions redactorOptions);
-
-        /// <summary>
-        /// Redacts the provided MAC address.
-        /// </summary>
-        /// <param name="macAddress">The MAC address to redact.</param>
-        ReadOnlySpan<char> RedactMACAddress(ReadOnlySpan<char> macAddress);
-
-        /// <summary>
-        /// Redacts the provided MAC address.
-        /// </summary>
-        /// <param name="macAddress">The MAC address to redact.</param>
-        /// <param name="redactorOptions">The options to control redaction behavior.</param>
-        ReadOnlySpan<char> RedactMACAddress(ReadOnlySpan<char> macAddress, MACAddressRedactorOptions redactorOptions);
+        string RedactMACAddress(ReadOnlySpan<char> macAddress, MACAddressRedactorOptions redactorOptions);
     }
 }

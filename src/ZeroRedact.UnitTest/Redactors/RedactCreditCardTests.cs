@@ -150,7 +150,7 @@
 
         [TestMethod]
         [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactCreditCard_All_ShouldReturnRedactedCreditCard_String(string input, string expected)
+        public void RedactCreditCard_All_ShouldReturnRedactedCreditCard(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -163,22 +163,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
-        public void RedactCreditCard_All_ShouldReturnRedactedCreditCard_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactCreditCard(input.AsSpan(), new CreditCardRedactorOptions { RedactorType = CreditCardRedaction.All }).ToString();
-
-            // Assert
-            Assert.AreEqual(expected, result);
-        }
-
-        [TestMethod]
         [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactCreditCard_FixedLength_ShouldReturnRedactedCreditCard_String(string input, string expected)
+        public void RedactCreditCard_FixedLength_ShouldReturnRedactedCreditCard(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -191,22 +177,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
-        public void RedactCreditCard_FixedLength_ShouldReturnRedactedCreditCard_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactCreditCard(input.AsSpan(), new CreditCardRedactorOptions { RedactorType = CreditCardRedaction.FixedLength }).ToString();
-
-            // Assert
-            Assert.AreEqual(expected, result);
-        }
-
-        [TestMethod]
         [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
-        public void RedactCreditCard_Full_ShouldReturnRedactedCreditCard_String(string input, string expected)
+        public void RedactCreditCard_Full_ShouldReturnRedactedCreditCard(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -218,24 +190,10 @@
             Assert.AreEqual(expected, result);
         }
 
-        [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
-        public void RedactCreditCard_Full_ShouldReturnRedactedCreditCard_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactCreditCard(input.AsSpan(), new CreditCardRedactorOptions { RedactorType = CreditCardRedaction.Full }).ToString();
-
-            // Assert
-            Assert.AreEqual(expected, result);
-        }
-
 
         [TestMethod]
         [DynamicData(nameof(ShowLastFour_TestData), DynamicDataSourceType.Method)]
-        public void RedactCreditCard_ShowLastFour_ShouldReturnRedactedCreditCard_String(string input, string expected)
+        public void RedactCreditCard_ShowLastFour_ShouldReturnRedactedCreditCard(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -248,22 +206,8 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowLastFour_TestData), DynamicDataSourceType.Method)]
-        public void RedactCreditCard_ShowLastFour_ShouldReturnRedactedCreditCard_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactCreditCard(input.AsSpan(), new CreditCardRedactorOptions { RedactorType = CreditCardRedaction.ShowLastFour }).ToString();
-
-            // Assert
-            Assert.AreEqual(expected, result);
-        }
-
-        [TestMethod]
         [DynamicData(nameof(ShowFirstSixLastFour_TestData), DynamicDataSourceType.Method)]
-        public void RedactCreditCard_ShowFirstSixLastFour_ShouldReturnRedactedCreditCard_String(string input, string expected)
+        public void RedactCreditCard_ShowFirstSixLastFour_ShouldReturnRedactedCreditCard(string input, string expected)
         {
             // Arrange
             var redactor = new Redactor();
@@ -275,18 +219,5 @@
             Assert.AreEqual(expected, result);
         }
 
-        [TestMethod]
-        [DynamicData(nameof(ShowFirstSixLastFour_TestData), DynamicDataSourceType.Method)]
-        public void RedactCreditCard_ShowFirstSixLastFour_ShouldReturnRedactedCreditCard_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactCreditCard(input.AsSpan(), new CreditCardRedactorOptions { RedactorType = CreditCardRedaction.ShowFirstSixLastFour }).ToString();
-
-            // Assert
-            Assert.AreEqual(expected, result);
-        }
     }
 }

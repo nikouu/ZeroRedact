@@ -8,19 +8,11 @@ namespace ZeroRedact
     public partial class Redactor
     {
         /// <inheritdoc />
-        public string RedactIPv4Address(string ipAddress)
+        public string RedactIPv4Address(ReadOnlySpan<char> ipAddress)
             => RedactIPv4Internal(ipAddress);
 
         /// <inheritdoc />
-        public string RedactIPv4Address(string ipAddress, IPv4AddressRedactorOptions redactorOptions)
-            => RedactIPv4Internal(ipAddress, redactorOptions);
-
-        /// <inheritdoc />
-        public ReadOnlySpan<char> RedactIPv4Address(ReadOnlySpan<char> ipAddress)
-            => RedactIPv4Internal(ipAddress);
-
-        /// <inheritdoc />
-        public ReadOnlySpan<char> RedactIPv4Address(ReadOnlySpan<char> ipAddress, IPv4AddressRedactorOptions redactorOptions)
+        public string RedactIPv4Address(ReadOnlySpan<char> ipAddress, IPv4AddressRedactorOptions redactorOptions)
             => RedactIPv4Internal(ipAddress, redactorOptions);
 
         private string RedactIPv4Internal(ReadOnlySpan<char> ipAddress)

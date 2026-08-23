@@ -4,7 +4,7 @@
     public class StringRedactorOptionsTests
     {
         [TestMethod]
-        public void StringRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedString_String()
+        public void StringRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedString()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -25,28 +25,7 @@
         }
 
         [TestMethod]
-        public void StringRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedString_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                StringRedactorOptions = new StringRedactorOptions
-                {
-                    RedactionCharacter = 'A'
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "test";
-
-            // Act
-            var redactedString = redactor.RedactString(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("AAAA", redactedString.ToString());
-        }
-
-        [TestMethod]
-        public void StringRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedString_String()
+        public void StringRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedString()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -64,27 +43,6 @@
 
             // Assert
             Assert.AreEqual("****", redactedString);
-        }
-
-        [TestMethod]
-        public void StringRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedString_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                StringRedactorOptions = new StringRedactorOptions
-                {
-                    FixedLengthSize = 1
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "test";
-
-            // Act
-            var redactedString = redactor.RedactString(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("****", redactedString.ToString());
         }
 
         [TestMethod]

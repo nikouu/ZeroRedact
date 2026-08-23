@@ -4,7 +4,7 @@
     public class PhoneNumberRedactorOptionsTests
     {
         [TestMethod]
-        public void PhoneNumberRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedPhoneNumber_String()
+        public void PhoneNumberRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedPhoneNumber()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -25,28 +25,7 @@
         }
 
         [TestMethod]
-        public void PhoneNumberRedactorOptions_WithConstructorCharacterOptions_ShouldReturnRedactedPhoneNumber_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                PhoneNumberRedactorOptions = new PhoneNumberRedactorOptions
-                {
-                    RedactionCharacter = 'A'
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "123-456-7890";
-
-            // Act
-            var redactedPhoneNumber = redactor.RedactPhoneNumber(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("AAA-AAA-AAAA", redactedPhoneNumber.ToString());
-        }
-
-        [TestMethod]
-        public void PhoneNumberRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedPhoneNumber_String()
+        public void PhoneNumberRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedPhoneNumber()
         {
             // Arrange
             var redactorOptions = new RedactorOptions
@@ -64,27 +43,6 @@
 
             // Assert
             Assert.AreEqual("***-***-****", redactedPhoneNumber);
-        }
-
-        [TestMethod]
-        public void PhoneNumberRedactorOptions_WithConstructorLengthOptions_ShouldReturnRedactedPhoneNumber_ReadOnlySpan()
-        {
-            // Arrange
-            var redactorOptions = new RedactorOptions
-            {
-                PhoneNumberRedactorOptions = new PhoneNumberRedactorOptions
-                {
-                    FixedLengthSize = 1
-                }
-            };
-            var redactor = new Redactor(redactorOptions);
-            var input = "123-456-7890";
-
-            // Act
-            var redactedPhoneNumber = redactor.RedactPhoneNumber(input.AsSpan());
-
-            // Assert
-            Assert.AreEqual("***-***-****", redactedPhoneNumber.ToString());
         }
 
         [TestMethod]
