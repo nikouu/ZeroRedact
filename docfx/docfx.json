@@ -31,6 +31,11 @@
       }
     ],
     "output": "_site",
+    "sitemap": {
+      "baseUrl": "https://nikouu.github.io/ZeroRedact/",
+      "priority": 0.5,
+      "changefreq": "monthly"
+    },
     "template": [
       "default",
       "modern",
