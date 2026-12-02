@@ -12,7 +12,7 @@ namespace ZeroRedact.UnitTest.Options
         public void Initialize()
         {
             _existingCulture = CultureInfo.CurrentCulture;
-            CultureInfo.CurrentCulture = new CultureInfo("en-NZ");
+            CultureInfo.CurrentCulture = TestCulture.Create("en-NZ");
         }
 
         [TestCleanup]

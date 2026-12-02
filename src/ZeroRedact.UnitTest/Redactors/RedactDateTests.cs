@@ -230,7 +230,7 @@ namespace ZeroRedact.UnitTest.Redactors
         {
             // Arrange
             var originalCulture = CultureInfo.CurrentCulture;
-            CultureInfo.CurrentCulture = cultureName is null ? CultureInfo.InvariantCulture : new CultureInfo(cultureName);
+            CultureInfo.CurrentCulture = TestCulture.Create(cultureName);
 
             // Act
             string result = _redactor.RedactDate(new DateOnly(year, month, day), new DateRedactorOptions { RedactorType = DateRedaction.All });
@@ -247,7 +247,7 @@ namespace ZeroRedact.UnitTest.Redactors
         {
             // Arrange
             var originalCulture = CultureInfo.CurrentCulture;
-            CultureInfo.CurrentCulture = cultureName is null ? CultureInfo.InvariantCulture : new CultureInfo(cultureName);
+            CultureInfo.CurrentCulture = TestCulture.Create(cultureName);
 
             // Act
             string result = _redactor.RedactDate(new DateOnly(year, month, day), new DateRedactorOptions { RedactorType = DateRedaction.FixedLength });
@@ -264,7 +264,7 @@ namespace ZeroRedact.UnitTest.Redactors
         {
             // Arrange
             var originalCulture = CultureInfo.CurrentCulture;
-            CultureInfo.CurrentCulture = cultureName is null ? CultureInfo.InvariantCulture : new CultureInfo(cultureName);
+            CultureInfo.CurrentCulture = TestCulture.Create(cultureName);
 
             // Act
             string result = _redactor.RedactDate(new DateOnly(year, month, day), new DateRedactorOptions { RedactorType = DateRedaction.Full });
@@ -281,7 +281,7 @@ namespace ZeroRedact.UnitTest.Redactors
         {
             // Arrange
             var originalCulture = CultureInfo.CurrentCulture;
-            CultureInfo.CurrentCulture = cultureName is null ? CultureInfo.InvariantCulture : new CultureInfo(cultureName);
+            CultureInfo.CurrentCulture = TestCulture.Create(cultureName);
 
             // Act
             string result = _redactor.RedactDate(new DateOnly(year, month, day), new DateRedactorOptions { RedactorType = DateRedaction.Day });
@@ -298,7 +298,7 @@ namespace ZeroRedact.UnitTest.Redactors
         {
             // Arrange
             var originalCulture = CultureInfo.CurrentCulture;
-            CultureInfo.CurrentCulture = cultureName is null ? CultureInfo.InvariantCulture : new CultureInfo(cultureName);
+            CultureInfo.CurrentCulture = TestCulture.Create(cultureName);
 
             // Act
             string result = _redactor.RedactDate(new DateOnly(year, month, day), new DateRedactorOptions { RedactorType = DateRedaction.Month });
@@ -316,7 +316,7 @@ namespace ZeroRedact.UnitTest.Redactors
         {
             // Arrange
             var originalCulture = CultureInfo.CurrentCulture;
-            CultureInfo.CurrentCulture = cultureName is null ? CultureInfo.InvariantCulture : new CultureInfo(cultureName);
+            CultureInfo.CurrentCulture = TestCulture.Create(cultureName);
 
             // Act
             string result = _redactor.RedactDate(new DateOnly(year, month, day), new DateRedactorOptions { RedactorType = DateRedaction.Year });
@@ -333,7 +333,7 @@ namespace ZeroRedact.UnitTest.Redactors
         {
             // Arrange
             var originalCulture = CultureInfo.CurrentCulture;
-            CultureInfo.CurrentCulture = cultureName is null ? CultureInfo.InvariantCulture : new CultureInfo(cultureName);
+            CultureInfo.CurrentCulture = TestCulture.Create(cultureName);
 
             // Act
             string result = _redactor.RedactDate(new DateOnly(year, month, day), new DateRedactorOptions { RedactorType = DateRedaction.DayAndMonth });
@@ -350,7 +350,7 @@ namespace ZeroRedact.UnitTest.Redactors
         {
             // Arrange
             var originalCulture = CultureInfo.CurrentCulture;
-            CultureInfo.CurrentCulture = cultureName is null ? CultureInfo.InvariantCulture : new CultureInfo(cultureName);
+            CultureInfo.CurrentCulture = TestCulture.Create(cultureName);
 
             // Act
             string result = _redactor.RedactDate(new DateOnly(year, month, day), new DateRedactorOptions { RedactorType = DateRedaction.MonthAndYear });
@@ -367,7 +367,7 @@ namespace ZeroRedact.UnitTest.Redactors
         {
             // Arrange
             var originalCulture = CultureInfo.CurrentCulture;
-            CultureInfo.CurrentCulture = cultureName is null ? CultureInfo.InvariantCulture : new CultureInfo(cultureName);
+            CultureInfo.CurrentCulture = TestCulture.Create(cultureName);
 
             // Act
             string result = _redactor.RedactDate(new DateOnly(year, month, day), new DateRedactorOptions { RedactorType = DateRedaction.DayAndYear });
