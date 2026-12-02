@@ -64,7 +64,6 @@ namespace ZeroRedact
             }
         }
 
-        // Technically the same as the MAC address redaction
         private static unsafe string CreateShowLastQuartetRedaction(ReadOnlySpan<char> ipv6Address, char redactionCharacter)
         {
             // The input must be pinned for the duration of string.Create: its allocation can trigger a

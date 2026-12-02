@@ -64,7 +64,6 @@ namespace ZeroRedact
             }
         }
 
-        // Technically the same as the IPv6 redaction
         private static unsafe string CreateShowLastByteRedaction(ReadOnlySpan<char> macAddress, char redactionCharacter)
         {
             // The input must be pinned for the duration of string.Create: its allocation can trigger a
@@ -81,9 +80,9 @@ namespace ZeroRedact
                 {
                     var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
 
-                    var lastColon = input.LastIndexOf(':');
+                    var lastSeparator = input.LastIndexOfAny(':', '-');
 
-                    for (int i = 0; i < lastColon; i++)
+                    for (int i = 0; i < lastSeparator; i++)
                     {
                         if (char.IsLetterOrDigit(input[i]))
                         {
@@ -95,7 +94,7 @@ namespace ZeroRedact
                         }
                     }
 
-                    input[lastColon..].CopyTo(outputBuffer[lastColon..]);
+                    input[lastSeparator..].CopyTo(outputBuffer[lastSeparator..]);
                 });
 
                 return result;

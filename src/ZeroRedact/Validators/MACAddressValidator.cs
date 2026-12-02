@@ -2,22 +2,53 @@
 {
     internal class MACAddressValidator
     {
+        private const int MaxDigitsPerByte = 2;
+
+        // EUI-48 has 6 bytes and EUI-64 has 8, all split by the same separator.
         public static bool IsValidForRedaction(ReadOnlySpan<char> macAddress)
         {
-            var octetCountColon = macAddress.Count(':');
-            var octetCountDash = macAddress.Count('-');
+            var separator = '\0';
+            var separatorCount = 0;
+            var digitCount = 0;
 
-            return IsEui48(octetCountColon, octetCountDash) || IsEui64(octetCountColon, octetCountDash);
-        }
+            foreach (var c in macAddress)
+            {
+                if (char.IsAsciiHexDigit(c))
+                {
+                    digitCount++;
 
-        private static bool IsEui48(int octetCountColon, int octetCountDash)
-        {
-            return octetCountColon == 5 || octetCountDash == 5;
-        }
+                    // ShowLastByte copies the last byte as is, so its length must be limited.
+                    if (digitCount > MaxDigitsPerByte)
+                    {
+                        return false;
+                    }
+                }
+                else if (c is ':' or '-')
+                {
+                    if (digitCount == 0)
+                    {
+                        return false;
+                    }
 
-        private static bool IsEui64(int octetCountColon, int octetCountDash)
-        {
-            return octetCountColon == 7 || octetCountDash == 7;
+                    if (separatorCount == 0)
+                    {
+                        separator = c;
+                    }
+                    else if (c != separator)
+                    {
+                        return false;
+                    }
+
+                    separatorCount++;
+                    digitCount = 0;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            return digitCount > 0 && separatorCount is 5 or 7;
         }
     }
 }
