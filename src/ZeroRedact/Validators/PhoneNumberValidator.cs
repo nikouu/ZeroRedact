@@ -4,9 +4,10 @@
     {
         public static bool IsValidForRedaction(ReadOnlySpan<char> phoneNumber)
         {
-            for (int i = 0; i < phoneNumber.Length; i++)
+            foreach (var c in phoneNumber)
             {
-                if (char.IsLetter(phoneNumber[i]))
+                // Reject every letter and every digit that is not 0-9. A surrogate can be half of one, so it is rejected too.
+                if (!char.IsAsciiDigit(c) && (char.IsLetter(c) || char.IsNumber(c) || char.IsSurrogate(c)))
                 {
                     return false;
                 }

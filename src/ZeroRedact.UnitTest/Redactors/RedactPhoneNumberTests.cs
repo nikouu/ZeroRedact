@@ -140,6 +140,9 @@
             yield return new object[] { "+34 612 34 56 78", "+** *** ** ** **" };
             yield return new object[] { "+39 06 1234 5678", "+** ** **** ****" };
             yield return new object[] { "+7 495 123-45-67", "+* *** ***-**-**" };
+            yield return new object[] { "\u0660\u0662\u0661 \u0665\u0665\u0665 \u0661\u0662\u0663\u0664", "********" };
+            yield return new object[] { "\U0001D7CE\U0001D7D0\U0001D7CF \U0001D7D3\U0001D7D3\U0001D7D3 \U0001D7CF\U0001D7D0\U0001D7D1\U0001D7D2", "********" };
+            yield return new object[] { "\u24EA\u2461\u2460 \u2464\u2464\u2464 \u2460\u2461\u2462\u2463", "********" };
 
             yield return new object[] { "4111 1111 1111 1111", "**** **** **** ****" };
             yield return new object[] { "2023/06/15", "****/**/**" };
@@ -199,6 +202,9 @@
             yield return new object[] { "+34 612 34 56 78", "+** *** ** 56 78" };
             yield return new object[] { "+39 06 1234 5678", "+** ** **** 5678" };
             yield return new object[] { "+7 495 123-45-67", "+* *** ***-45-67" };
+            yield return new object[] { "\u0660\u0662\u0661 \u0665\u0665\u0665 \u0661\u0662\u0663\u0664", "********" };
+            yield return new object[] { "\U0001D7CE\U0001D7D0\U0001D7CF \U0001D7D3\U0001D7D3\U0001D7D3 \U0001D7CF\U0001D7D0\U0001D7D1\U0001D7D2", "********" };
+            yield return new object[] { "\u24EA\u2461\u2460 \u2464\u2464\u2464 \u2460\u2461\u2462\u2463", "********" };
 
             yield return new object[] { "4111 1111 1111 1111", "**** **** **** 1111" };
             yield return new object[] { "2023/06/15", "****/06/15" };
