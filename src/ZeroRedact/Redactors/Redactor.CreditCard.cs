@@ -9,17 +9,11 @@ namespace ZeroRedact
     {
         /// <inheritdoc />
         public string RedactCreditCard(ReadOnlySpan<char> creditCardNumber)
-            => RedactCreditCardInternal(creditCardNumber);
+            => RedactCreditCardInternal(creditCardNumber, _defaultCreditCardOptions);
 
         /// <inheritdoc />
         public string RedactCreditCard(ReadOnlySpan<char> creditCardNumber, CreditCardRedactorOptions redactorOptions)
         => RedactCreditCardInternal(creditCardNumber, redactorOptions);
-
-        private string RedactCreditCardInternal(ReadOnlySpan<char> creditCardNumber)
-        {
-            var internalOptions = new InternalCreditCardRedactorOptions(_baseRedactorOptions);
-            return RedactCreditCardInternal(creditCardNumber, internalOptions);
-        }
 
         private string RedactCreditCardInternal(ReadOnlySpan<char> creditCardNumber, in CreditCardRedactorOptions options)
         {
@@ -36,13 +30,13 @@ namespace ZeroRedact
 
             if (!CreditCardValidator.IsValidForRedaction(creditCardNumber))
             {
-                return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                return CreateFixedLengthRedaction(options);
             }
 
             return options.RedactorType switch
             {
                 CreditCardRedaction.All => CreateAllRedaction(options.RedactionCharacter, creditCardNumber.Length),
-                CreditCardRedaction.FixedLength => CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize),
+                CreditCardRedaction.FixedLength => CreateFixedLengthRedaction(options),
                 CreditCardRedaction.Full => CreateFullRedactionWithSymbols(creditCardNumber, options.RedactionCharacter),
                 CreditCardRedaction.ShowLastFour => CreateShowLastFourDigitRedaction(creditCardNumber, options.RedactionCharacter),
                 CreditCardRedaction.ShowFirstSixLastFour => CreateShowLastSixLastFourRedaction(creditCardNumber, options.RedactionCharacter),

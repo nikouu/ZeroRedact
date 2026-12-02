@@ -1,10 +1,11 @@
 ﻿namespace ZeroRedact.Options.Internal
 {
-    internal readonly ref struct InternalDateRedactorOptions
+    internal readonly struct InternalDateRedactorOptions
     {
         public char RedactionCharacter { get; init; }
         public int FixedLengthSize { get; init; }
         public DateRedaction RedactorType { get; init; }
+        public string? CachedFixedLengthRedaction { get; }
 
         public InternalDateRedactorOptions(RedactorOptions defaultOptions, DateRedactorOptions userOptions)
         {
@@ -70,6 +71,8 @@
             }
 
             RedactorType = defaultOptions.DateRedactorOptions.RedactorType;
+
+            CachedFixedLengthRedaction = Constants.GetFixedLengthRedaction(RedactionCharacter, FixedLengthSize);
         }
     }
 }

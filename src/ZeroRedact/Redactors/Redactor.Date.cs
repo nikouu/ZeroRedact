@@ -7,7 +7,7 @@ namespace ZeroRedact
     {
         /// <inheritdoc />
         public string RedactDate(DateTime date)
-           => RedactDateInternal(DateOnly.FromDateTime(date));
+           => RedactDateInternal(DateOnly.FromDateTime(date), _defaultDateOptions);
 
         /// <inheritdoc />
         public string RedactDate(DateTime date, DateRedactorOptions redactorOptions)
@@ -15,17 +15,11 @@ namespace ZeroRedact
 
         /// <inheritdoc />
         public string RedactDate(DateOnly date)
-            => RedactDateInternal(date);
+            => RedactDateInternal(date, _defaultDateOptions);
 
         /// <inheritdoc />
         public string RedactDate(DateOnly date, DateRedactorOptions redactorOptions)
             => RedactDateInternal(date, redactorOptions);
-
-        private string RedactDateInternal(DateOnly date)
-        {
-            var internalOptions = new InternalDateRedactorOptions(_baseRedactorOptions);
-            return RedactDateInternal(date, internalOptions);
-        }
 
         private string RedactDateInternal(DateOnly date, in DateRedactorOptions options)
         {
@@ -38,7 +32,7 @@ namespace ZeroRedact
             return options.RedactorType switch
             {
                 DateRedaction.All => CreateAllDateRedaction(date, options.RedactionCharacter),
-                DateRedaction.FixedLength => CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize),
+                DateRedaction.FixedLength => CreateFixedLengthRedaction(options),
                 DateRedaction.Full => CreateFullDateRedaction(date, options.RedactionCharacter),
                 DateRedaction.Day => CreateDateRedaction(date, "d", options.RedactionCharacter),
                 DateRedaction.Month => CreateDateRedaction(date, "m", options.RedactionCharacter),

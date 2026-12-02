@@ -8,6 +8,16 @@
 
         internal static readonly string DefaultRedactionString = new(DefaultRedactionCharacter, DefaultFixedLengthSize);
 
+        internal static string GetFixedLengthRedaction(char character, int length)
+        {
+            if (character == DefaultRedactionCharacter && length == DefaultFixedLengthSize)
+            {
+                return DefaultRedactionString;
+            }
+
+            return new string(character, length);
+        }
+
         internal static readonly StringRedactorOptions DefaultStringRedactorOptions = new()
         {
             RedactorType = StringRedaction.All

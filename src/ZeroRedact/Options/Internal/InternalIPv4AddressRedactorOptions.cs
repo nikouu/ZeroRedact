@@ -1,10 +1,11 @@
 ﻿namespace ZeroRedact.Options.Internal
 {
-    internal readonly ref struct InternalIPv4AddressRedactorOptions
+    internal readonly struct InternalIPv4AddressRedactorOptions
     {
         public char RedactionCharacter { get; init; }
         public int FixedLengthSize { get; init; }
         public IPv4AddressRedaction RedactorType { get; init; }
+        public string? CachedFixedLengthRedaction { get; }
 
         public InternalIPv4AddressRedactorOptions(RedactorOptions defaultOptions, IPv4AddressRedactorOptions userOptions)
         {
@@ -70,6 +71,8 @@
             }
 
             RedactorType = defaultOptions.IPv4AddressRedactorOptions.RedactorType;
+
+            CachedFixedLengthRedaction = Constants.GetFixedLengthRedaction(RedactionCharacter, FixedLengthSize);
         }
     }
 }

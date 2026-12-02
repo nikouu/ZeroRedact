@@ -1,10 +1,11 @@
 ﻿namespace ZeroRedact.Options.Internal
 {
-    internal readonly ref struct InternalEmailAddressRedactorOptions
+    internal readonly struct InternalEmailAddressRedactorOptions
     {
         public char RedactionCharacter { get; init; }
         public int FixedLengthSize { get; init; }
         public EmailAddressRedaction RedactorType { get; init; }
+        public string? CachedFixedLengthRedaction { get; }
 
         public InternalEmailAddressRedactorOptions(RedactorOptions defaultOptions, EmailAddressRedactorOptions userOptions)
         {
@@ -70,6 +71,8 @@
             }
 
             RedactorType = defaultOptions.EmailAddressRedactorOptions.RedactorType;
+
+            CachedFixedLengthRedaction = Constants.GetFixedLengthRedaction(RedactionCharacter, FixedLengthSize);
         }
     }
 }

@@ -1,10 +1,11 @@
 ﻿namespace ZeroRedact.Options.Internal
 {
-    internal readonly ref struct InternalCreditCardRedactorOptions
+    internal readonly struct InternalCreditCardRedactorOptions
     {
         public char RedactionCharacter { get; init; }
         public int FixedLengthSize { get; init; }
         public CreditCardRedaction RedactorType { get; init; }
+        public string? CachedFixedLengthRedaction { get; }
 
         public InternalCreditCardRedactorOptions(RedactorOptions defaultOptions, CreditCardRedactorOptions userOptions)
         {
@@ -70,6 +71,8 @@
             }
 
             RedactorType = defaultOptions.CreditCardRedactorOptions.RedactorType;
+
+            CachedFixedLengthRedaction = Constants.GetFixedLengthRedaction(RedactionCharacter, FixedLengthSize);
         }
     }
 }

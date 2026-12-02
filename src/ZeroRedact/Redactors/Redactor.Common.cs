@@ -1,5 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using ZeroRedact.Options.Internal;
 
 namespace ZeroRedact
 {
@@ -9,15 +10,25 @@ namespace ZeroRedact
     [SkipLocalsInit]
     public sealed partial class Redactor : IRedactor
     {
-        // Both constructors assign this. If it was defaulted here, it would be assigned twice
         private readonly RedactorOptions _baseRedactorOptions;
+
+        // Merging the per-type options with their parent produces the same result for the
+        // lifetime of the instance, because RedactorOptions is immutable. Merge once here
+        // rather than on every call that does not pass its own options.
+        private readonly InternalCreditCardRedactorOptions _defaultCreditCardOptions;
+        private readonly InternalDateRedactorOptions _defaultDateOptions;
+        private readonly InternalEmailAddressRedactorOptions _defaultEmailAddressOptions;
+        private readonly InternalIPv4AddressRedactorOptions _defaultIPv4AddressOptions;
+        private readonly InternalIPv6AddressRedactorOptions _defaultIPv6AddressOptions;
+        private readonly InternalMACAddressRedactorOptions _defaultMACAddressOptions;
+        private readonly InternalPhoneNumberRedactorOptions _defaultPhoneNumberOptions;
+        private readonly InternalStringRedactorOptions _defaultStringOptions;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Redactor"/> class.
         /// </summary>
-        public Redactor()
+        public Redactor() : this(Constants.DefaultRedactorOptions)
         {
-            _baseRedactorOptions = Constants.DefaultRedactorOptions;
         }
 
         /// <summary>
@@ -38,6 +49,15 @@ namespace ZeroRedact
             ArgumentOutOfRangeException.ThrowIfLessThan(options.StringRedactorOptions.FixedLengthSize, 1);
 
             _baseRedactorOptions = options;
+
+            _defaultCreditCardOptions = new InternalCreditCardRedactorOptions(options);
+            _defaultDateOptions = new InternalDateRedactorOptions(options);
+            _defaultEmailAddressOptions = new InternalEmailAddressRedactorOptions(options);
+            _defaultIPv4AddressOptions = new InternalIPv4AddressRedactorOptions(options);
+            _defaultIPv6AddressOptions = new InternalIPv6AddressRedactorOptions(options);
+            _defaultMACAddressOptions = new InternalMACAddressRedactorOptions(options);
+            _defaultPhoneNumberOptions = new InternalPhoneNumberRedactorOptions(options);
+            _defaultStringOptions = new InternalStringRedactorOptions(options);
         }
 
         private static string CreateAllRedaction(char character, int length)
@@ -45,15 +65,32 @@ namespace ZeroRedact
             return new string(character, length);
         }
 
-        private static string CreateFixedLengthRedaction(char character, int length)
-        {
-            if (character == Constants.DefaultRedactionCharacter && length == Constants.DefaultFixedLengthSize)
-            {
-                return Constants.DefaultRedactionString;
-            }
+        // CachedFixedLengthRedaction is only populated for a Redactor's own default options.
+        // Per-call user options fall through to building the string, because most callers
+        // never reach a fixed-length redaction.
+        private static string CreateFixedLengthRedaction(in InternalCreditCardRedactorOptions options)
+            => options.CachedFixedLengthRedaction ?? Constants.GetFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
 
-            return CreateAllRedaction(character, length);
-        }
+        private static string CreateFixedLengthRedaction(in InternalDateRedactorOptions options)
+            => options.CachedFixedLengthRedaction ?? Constants.GetFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+
+        private static string CreateFixedLengthRedaction(in InternalEmailAddressRedactorOptions options)
+            => options.CachedFixedLengthRedaction ?? Constants.GetFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+
+        private static string CreateFixedLengthRedaction(in InternalIPv4AddressRedactorOptions options)
+            => options.CachedFixedLengthRedaction ?? Constants.GetFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+
+        private static string CreateFixedLengthRedaction(in InternalIPv6AddressRedactorOptions options)
+            => options.CachedFixedLengthRedaction ?? Constants.GetFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+
+        private static string CreateFixedLengthRedaction(in InternalMACAddressRedactorOptions options)
+            => options.CachedFixedLengthRedaction ?? Constants.GetFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+
+        private static string CreateFixedLengthRedaction(in InternalPhoneNumberRedactorOptions options)
+            => options.CachedFixedLengthRedaction ?? Constants.GetFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+
+        private static string CreateFixedLengthRedaction(in InternalStringRedactorOptions options)
+            => options.CachedFixedLengthRedaction ?? Constants.GetFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
 
         private static unsafe string CreateFullRedactionWithSymbols(ReadOnlySpan<char> input, char redactionCharacter)
         {

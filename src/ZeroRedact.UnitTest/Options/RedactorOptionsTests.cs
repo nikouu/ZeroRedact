@@ -108,5 +108,63 @@
 
             // Assert is handled by ExpectedException
         }
+
+        [TestMethod]
+        public void RedactorOptions_WithTwoRedactors_ShouldNotShareMergedOptions()
+        {
+            // Arrange
+            var first = new Redactor(new RedactorOptions { RedactionCharacter = 'X' });
+            var second = new Redactor(new RedactorOptions { RedactionCharacter = '#' });
+            var input = "hello";
+
+            // Act
+            var firstResult = first.RedactString(input);
+            var secondResult = second.RedactString(input);
+            var firstAgain = first.RedactString(input);
+            var secondAgain = second.RedactString(input);
+
+            // Assert
+            Assert.AreEqual("XXXXX", firstResult);
+            Assert.AreEqual("#####", secondResult);
+            Assert.AreEqual("XXXXX", firstAgain);
+            Assert.AreEqual("#####", secondAgain);
+        }
+
+        [TestMethod]
+        public void RedactorOptions_WithTwoRedactors_ShouldNotShareFixedLengthRedaction()
+        {
+            // Arrange
+            var first = new Redactor(new RedactorOptions
+            {
+                StringRedactorOptions = new StringRedactorOptions
+                {
+                    RedactorType = StringRedaction.FixedLength,
+                    RedactionCharacter = 'X',
+                    FixedLengthSize = 4
+                }
+            });
+
+            var second = new Redactor(new RedactorOptions
+            {
+                StringRedactorOptions = new StringRedactorOptions
+                {
+                    RedactorType = StringRedaction.FixedLength,
+                    RedactionCharacter = '#',
+                    FixedLengthSize = 6
+                }
+            });
+
+            var input = "hello";
+
+            // Act
+            var firstResult = first.RedactString(input);
+            var secondResult = second.RedactString(input);
+            var firstAgain = first.RedactString(input);
+
+            // Assert
+            Assert.AreEqual("XXXX", firstResult);
+            Assert.AreEqual("######", secondResult);
+            Assert.AreEqual("XXXX", firstAgain);
+        }
     }
 }

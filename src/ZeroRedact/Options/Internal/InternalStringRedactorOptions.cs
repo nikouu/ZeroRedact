@@ -1,11 +1,12 @@
 ﻿namespace ZeroRedact.Options.Internal
 {
     // rudimentary options merger/flattener
-    internal readonly ref struct InternalStringRedactorOptions
+    internal readonly struct InternalStringRedactorOptions
     {
         public char RedactionCharacter { get; init; }
         public int FixedLengthSize { get; init; }
         public StringRedaction RedactorType { get; init; }
+        public string? CachedFixedLengthRedaction { get; }
 
         // todo see if the defaults can go here? or if it's better to have them in the RedactorOptions
         public InternalStringRedactorOptions(RedactorOptions defaultOptions, StringRedactorOptions userOptions)
@@ -72,6 +73,8 @@
             }
 
             RedactorType = defaultOptions.StringRedactorOptions.RedactorType;
+
+            CachedFixedLengthRedaction = Constants.GetFixedLengthRedaction(RedactionCharacter, FixedLengthSize);
         }
     }
 }

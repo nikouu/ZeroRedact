@@ -9,17 +9,11 @@ namespace ZeroRedact
     {
         /// <inheritdoc />
         public string RedactMACAddress(ReadOnlySpan<char> macAddress)
-            => RedactMACAddressInternal(macAddress);
+            => RedactMACAddressInternal(macAddress, _defaultMACAddressOptions);
 
         /// <inheritdoc />
         public string RedactMACAddress(ReadOnlySpan<char> macAddress, MACAddressRedactorOptions redactorOptions)
             => RedactMACAddressInternal(macAddress, redactorOptions);
-
-        private string RedactMACAddressInternal(ReadOnlySpan<char> macAddress)
-        {
-            var internalOptions = new InternalMACAddressRedactorOptions(_baseRedactorOptions);
-            return RedactMACAddressInternal(macAddress, internalOptions);
-        }
 
         private string RedactMACAddressInternal(ReadOnlySpan<char> macAddress, in MACAddressRedactorOptions options)
         {
@@ -36,13 +30,13 @@ namespace ZeroRedact
 
             if (!MACAddressValidator.IsValidForRedaction(macAddress))
             {
-                return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                return CreateFixedLengthRedaction(options);
             }
 
             return options.RedactorType switch
             {
-                MACAddressRedaction.All => CreateFixedLengthRedaction(options.RedactionCharacter, macAddress.Length),
-                MACAddressRedaction.FixedLength => CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize),
+                MACAddressRedaction.All => CreateAllRedaction(options.RedactionCharacter, macAddress.Length),
+                MACAddressRedaction.FixedLength => CreateFixedLengthRedaction(options),
                 MACAddressRedaction.Full => CreateFullRedactionWithSymbols(macAddress, options.RedactionCharacter),
                 MACAddressRedaction.ShowLastByte => CreateShowLastByteRedaction(macAddress, options.RedactionCharacter),
                 _ => throw new NotImplementedException()

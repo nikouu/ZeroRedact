@@ -9,17 +9,11 @@ namespace ZeroRedact
     {
         /// <inheritdoc />
         public string RedactIPv6Address(ReadOnlySpan<char> ipAddress)
-            => RedactIPv6Internal(ipAddress);
+            => RedactIPv6Internal(ipAddress, _defaultIPv6AddressOptions);
 
         /// <inheritdoc />
         public string RedactIPv6Address(ReadOnlySpan<char> ipAddress, IPv6AddressRedactorOptions redactorOptions)
             => RedactIPv6Internal(ipAddress, redactorOptions);
-
-        private string RedactIPv6Internal(ReadOnlySpan<char> ipAddress)
-        {
-            var internalOptions = new InternalIPv6AddressRedactorOptions(_baseRedactorOptions);
-            return RedactIPv6Internal(ipAddress, internalOptions);
-        }
 
         private string RedactIPv6Internal(ReadOnlySpan<char> ipAddress, in IPv6AddressRedactorOptions options)
         {
@@ -36,13 +30,13 @@ namespace ZeroRedact
 
             if (!IPv6Validator.IsValidForRedaction(ipAddress))
             {
-                return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                return CreateFixedLengthRedaction(options);
             }
 
             return options.RedactorType switch
             {
-                IPv6AddressRedaction.All => CreateFixedLengthRedaction(options.RedactionCharacter, ipAddress.Length),
-                IPv6AddressRedaction.FixedLength => CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize),
+                IPv6AddressRedaction.All => CreateAllRedaction(options.RedactionCharacter, ipAddress.Length),
+                IPv6AddressRedaction.FixedLength => CreateFixedLengthRedaction(options),
                 IPv6AddressRedaction.Full => CreateFullRedactionWithSymbols(ipAddress, options.RedactionCharacter),
                 IPv6AddressRedaction.ShowLastQuartet => CreateShowLastQuartetRedaction(ipAddress, options.RedactionCharacter),
                 _ => throw new NotImplementedException()

@@ -9,17 +9,11 @@ namespace ZeroRedact
     {
         /// <inheritdoc />
         public string RedactIPv4Address(ReadOnlySpan<char> ipAddress)
-            => RedactIPv4Internal(ipAddress);
+            => RedactIPv4Internal(ipAddress, _defaultIPv4AddressOptions);
 
         /// <inheritdoc />
         public string RedactIPv4Address(ReadOnlySpan<char> ipAddress, IPv4AddressRedactorOptions redactorOptions)
             => RedactIPv4Internal(ipAddress, redactorOptions);
-
-        private string RedactIPv4Internal(ReadOnlySpan<char> ipAddress)
-        {
-            var internalOptions = new InternalIPv4AddressRedactorOptions(_baseRedactorOptions);
-            return RedactIPv4Internal(ipAddress, internalOptions);
-        }
 
         private string RedactIPv4Internal(ReadOnlySpan<char> ipAddress, in IPv4AddressRedactorOptions redactorOptions)
         {
@@ -36,13 +30,13 @@ namespace ZeroRedact
 
             if (!IPv4Validator.IsValidForRedaction(ipAddress))
             {
-                return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                return CreateFixedLengthRedaction(options);
             }
 
             return options.RedactorType switch
             {
-                IPv4AddressRedaction.All => CreateFixedLengthRedaction(options.RedactionCharacter, ipAddress.Length),
-                IPv4AddressRedaction.FixedLength => CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize),
+                IPv4AddressRedaction.All => CreateAllRedaction(options.RedactionCharacter, ipAddress.Length),
+                IPv4AddressRedaction.FixedLength => CreateFixedLengthRedaction(options),
                 IPv4AddressRedaction.Full => CreateFullRedactionWithSymbols(ipAddress, options.RedactionCharacter),
                 IPv4AddressRedaction.ShowLastOctet => CreateShowLastOctetRedaction(ipAddress, options.RedactionCharacter),
                 _ => throw new NotImplementedException()

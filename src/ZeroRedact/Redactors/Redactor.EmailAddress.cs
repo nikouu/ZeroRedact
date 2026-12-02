@@ -10,25 +10,19 @@ namespace ZeroRedact
     {
         /// <inheritdoc />
         public string RedactEmailAddress(ReadOnlySpan<char> emailAddress)
-            => RedactEmailAddressInternal(emailAddress);
+            => RedactEmailInternal(emailAddress, _defaultEmailAddressOptions);
+
         /// <inheritdoc />
-        /// 
         public string RedactEmailAddress(ReadOnlySpan<char> emailAddress, EmailAddressRedactorOptions redactorOptions)
             => RedactEmailAddressInternal(emailAddress, redactorOptions);
 
         /// <inheritdoc />
         public string RedactEmailAddress(MailAddress emailAddress)
-            => RedactEmailAddressInternal(emailAddress.Address);
+            => RedactEmailInternal(emailAddress.Address, _defaultEmailAddressOptions);
 
         /// <inheritdoc />
         public string RedactEmailAddress(MailAddress emailAddress, EmailAddressRedactorOptions redactorOptions)
             => RedactEmailAddressInternal(emailAddress.Address, redactorOptions);
-
-        private string RedactEmailAddressInternal(ReadOnlySpan<char> emailAddress)
-        {
-            var internalOptions = new InternalEmailAddressRedactorOptions(_baseRedactorOptions);
-            return RedactEmailInternal(emailAddress, internalOptions);
-        }
 
         private string RedactEmailAddressInternal(ReadOnlySpan<char> emailAddress, in EmailAddressRedactorOptions options)
         {
@@ -48,13 +42,13 @@ namespace ZeroRedact
 
             if (!EmailAddressValidator.IsValidForRedaction(emailAddress))
             {
-                return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                return CreateFixedLengthRedaction(options);
             }
 
             return options.RedactorType switch
             {
                 EmailAddressRedaction.All => CreateAllRedaction(options.RedactionCharacter, emailAddress.Length),
-                EmailAddressRedaction.FixedLength => CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize),
+                EmailAddressRedaction.FixedLength => CreateFixedLengthRedaction(options),
                 EmailAddressRedaction.Full => CreateFullEmailRedaction(emailAddress, options.RedactionCharacter),
                 EmailAddressRedaction.Username => CreateUsernameRedaction(emailAddress, options.RedactionCharacter),
                 EmailAddressRedaction.FirstHalfUsername => CreateHalfUsernameRedaction(emailAddress, options.RedactionCharacter),
