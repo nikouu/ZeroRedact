@@ -11,6 +11,8 @@
             yield return new object[] { "2001:db8::2:1", "*************" };
             yield return new object[] { "::1", "***" };
             yield return new object[] { "2001:0db8:85a3:0000:0000:8a2e:0370:7334", "***************************************" };
+            yield return new object[] { "::ffff:192.168.1.1", "******************" };
+            yield return new object[] { "64:ff9b::203.0.113.9", "********************" };
 
             yield return new object[] { "4111 1111 1111 1111", "********" };
             yield return new object[] { "2023/06/15", "********" };
@@ -30,6 +32,8 @@
             yield return new object[] { "2001:db8::2:1", "********" };
             yield return new object[] { "::1", "********" };
             yield return new object[] { "2001:0db8:85a3:0000:0000:8a2e:0370:7334", "********" };
+            yield return new object[] { "::ffff:192.168.1.1", "********" };
+            yield return new object[] { "64:ff9b::203.0.113.9", "********" };
 
             yield return new object[] { "4111 1111 1111 1111", "********" };
             yield return new object[] { "2023/06/15", "********" };
@@ -50,6 +54,8 @@
             yield return new object[] { "::1", "::*" };
             yield return new object[] { "2001:0db8:85a3:0000:0000:8a2e:0370:7334", "****:****:****:****:****:****:****:****" };
             yield return new object[] { "2001:0db8:85a3:0000:0000:8a2e:0370:7335", "****:****:****:****:****:****:****:****" };
+            yield return new object[] { "::ffff:192.168.1.1", "::****:***.***.*.*" };
+            yield return new object[] { "64:ff9b::203.0.113.9", "**:****::***.*.***.*" };
 
             yield return new object[] { "4111 1111 1111 1111", "********" };
             yield return new object[] { "2023/06/15", "********" };
@@ -70,6 +76,8 @@
             yield return new object[] { "::1", "::1" };
             yield return new object[] { "2001:0db8:85a3:0000:0000:8a2e:0370:7334", "****:****:****:****:****:****:****:7334" };
             yield return new object[] { "2001:0db8:85a3:0000:0000:8a2e:0370:7335", "****:****:****:****:****:****:****:7335" };
+            yield return new object[] { "::ffff:192.168.1.1", "::****:***.***.*.1" };
+            yield return new object[] { "64:ff9b::203.0.113.9", "**:****::***.*.***.9" };
 
             yield return new object[] { "4111 1111 1111 1111", "********" };
             yield return new object[] { "2023/06/15", "********" };

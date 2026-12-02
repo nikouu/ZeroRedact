@@ -80,9 +80,10 @@ namespace ZeroRedact
                 {
                     var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
 
-                    var lastColon = input.LastIndexOf(':');
+                    // An IPv6 address can end with an IPv4 address: "::ffff:192.168.1.1". Only its last octet is shown.
+                    var lastSeparator = input.LastIndexOfAny(':', '.');
 
-                    for (int i = 0; i < lastColon; i++)
+                    for (int i = 0; i < lastSeparator; i++)
                     {
                         if (char.IsLetterOrDigit(input[i]))
                         {
@@ -94,7 +95,7 @@ namespace ZeroRedact
                         }
                     }
 
-                    input[lastColon..].CopyTo(outputBuffer[lastColon..]);
+                    input[lastSeparator..].CopyTo(outputBuffer[lastSeparator..]);
                 });
 
                 return result;
