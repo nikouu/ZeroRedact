@@ -216,6 +216,8 @@
             yield return new object[] { "0.0.0.0/24", "********" };
 
             yield return new object[] { "1.1.1.1", "*.*.*.*" };
+            yield return new object[] { "192.168.1.1:8080", "***.***.*.*:****" };
+            yield return new object[] { "isla.smith.example.com", "********" };
             yield return new object[] { "1.1.1.10", "*.*.*.**" };
             yield return new object[] { "1.1.1.100", "*.*.*.***" };
             yield return new object[] { "1.1.10.1", "*.*.**.*" };
@@ -317,6 +319,9 @@
             yield return new object[] { "0.0.0.0/24", "********" };
 
             yield return new object[] { "1.1.1.1", "*.*.*.1" };
+            yield return new object[] { "192.168.1.1:8080", "***.***.*.1:8080" };
+            yield return new object[] { "192.168.1.1 John Smith", "********" };
+            yield return new object[] { "isla.smith.example.com", "********" };
             yield return new object[] { "1.1.1.10", "*.*.*.10" };
             yield return new object[] { "1.1.1.100", "*.*.*.100" };
             yield return new object[] { "1.1.10.1", "*.*.**.1" };

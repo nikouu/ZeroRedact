@@ -80,12 +80,18 @@ namespace ZeroRedact
                 {
                     var input = new ReadOnlySpan<char>(state.StartPointer.ToPointer(), outputBuffer.Length);
 
-                    // An IPv6 address can end with an IPv4 address: "::ffff:192.168.1.1". Only its last octet is shown.
-                    var lastSeparator = input.LastIndexOfAny(':', '.');
+                    // A zone names the local network interface, such as "%eth0". It is not part of the address, so it is redacted.
+                    var zoneSeparator = input.IndexOf('%');
+                    var addressLength = zoneSeparator == -1 ? input.Length : zoneSeparator;
 
-                    for (int i = 0; i < lastSeparator; i++)
+                    // An IPv6 address can end with an IPv4 address: "::ffff:192.168.1.1". Only its last octet is shown.
+                    var lastSeparator = input[..addressLength].LastIndexOfAny(':', '.');
+
+                    for (int i = 0; i < input.Length; i++)
                     {
-                        if (char.IsLetterOrDigit(input[i]))
+                        var isShown = i > lastSeparator && i < addressLength;
+
+                        if (!isShown && char.IsLetterOrDigit(input[i]))
                         {
                             outputBuffer[i] = state.RedactionCharacter;
                         }
@@ -94,8 +100,6 @@ namespace ZeroRedact
                             outputBuffer[i] = input[i];
                         }
                     }
-
-                    input[lastSeparator..].CopyTo(outputBuffer[lastSeparator..]);
                 });
 
                 return result;
