@@ -1,30 +1,30 @@
 ```
 
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.8655/25H2/2025Update/HudsonValley2)
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2)
 Intel Core Ultra 7 265KF 3.90GHz, 1 CPU, 20 logical and 20 physical cores
-.NET SDK 10.0.300-preview.0.26177.108
-  [Host]     : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v3
-  DefaultJob : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v3
+.NET SDK 10.0.400
+  [Host]     : .NET 10.0.11 (10.0.11, 10.0.1126.37416), X64 RyuJIT x86-64-v3
+  DefaultJob : .NET 10.0.11 (10.0.11, 10.0.1126.37416), X64 RyuJIT x86-64-v3
 
 
 ```
 | Method              | DateInput    | Mean      | Error     | StdDev    | Median    | Gen0   | Allocated |
 |-------------------- |------------- |----------:|----------:|----------:|----------:|-------:|----------:|
-| RedactDate_DateTime | All          | 30.855 ns | 0.1322 ns | 0.1172 ns | 30.898 ns | 0.0025 |      40 B |
-| RedactDate_DateOnly | All          | 31.608 ns | 0.1708 ns | 0.1426 ns | 31.578 ns | 0.0025 |      40 B |
-| RedactDate_DateTime | Day          | 64.941 ns | 0.1538 ns | 0.1284 ns | 64.950 ns | 0.0025 |      40 B |
-| RedactDate_DateOnly | Day          | 69.334 ns | 0.2867 ns | 0.2682 ns | 69.384 ns | 0.0025 |      40 B |
-| RedactDate_DateTime | DayAndMonth  | 74.030 ns | 1.4881 ns | 2.2274 ns | 72.434 ns | 0.0025 |      40 B |
-| RedactDate_DateOnly | DayAndMonth  | 76.773 ns | 0.8780 ns | 0.6855 ns | 77.034 ns | 0.0025 |      40 B |
-| RedactDate_DateTime | DayAndYear   | 78.018 ns | 1.5694 ns | 2.3004 ns | 76.414 ns | 0.0025 |      40 B |
-| RedactDate_DateOnly | DayAndYear   | 75.694 ns | 0.2688 ns | 0.2245 ns | 75.761 ns | 0.0025 |      40 B |
-| RedactDate_DateTime | FixedLength  |  8.050 ns | 0.1079 ns | 0.0842 ns |  8.031 ns |      - |         - |
-| RedactDate_DateOnly | FixedLength  |  8.031 ns | 0.0336 ns | 0.0281 ns |  8.028 ns |      - |         - |
-| RedactDate_DateTime | Full         | 35.403 ns | 0.7360 ns | 1.0317 ns | 35.959 ns | 0.0025 |      40 B |
-| RedactDate_DateOnly | Full         | 33.145 ns | 0.2976 ns | 0.2638 ns | 33.107 ns | 0.0025 |      40 B |
-| RedactDate_DateTime | Month        | 68.717 ns | 0.1337 ns | 0.1116 ns | 68.706 ns | 0.0025 |      40 B |
-| RedactDate_DateOnly | Month        | 69.145 ns | 1.3882 ns | 2.0348 ns | 67.904 ns | 0.0025 |      40 B |
-| RedactDate_DateTime | MonthAndYear | 82.229 ns | 1.2519 ns | 1.1711 ns | 82.555 ns | 0.0025 |      40 B |
-| RedactDate_DateOnly | MonthAndYear | 79.244 ns | 1.5927 ns | 2.1802 ns | 78.079 ns | 0.0025 |      40 B |
-| RedactDate_DateTime | Year         | 76.936 ns | 0.2387 ns | 0.2233 ns | 76.952 ns | 0.0025 |      40 B |
-| RedactDate_DateOnly | Year         | 70.821 ns | 0.2077 ns | 0.1735 ns | 70.860 ns | 0.0025 |      40 B |
+| RedactDate_DateTime | All          | 30.734 ns | 0.6491 ns | 1.4248 ns | 30.369 ns | 0.0025 |      40 B |
+| RedactDate_DateOnly | All          | 29.844 ns | 0.6200 ns | 0.7841 ns | 30.174 ns | 0.0025 |      40 B |
+| RedactDate_DateTime | Day          | 67.838 ns | 1.2353 ns | 1.8490 ns | 67.630 ns | 0.0025 |      40 B |
+| RedactDate_DateOnly | Day          | 64.866 ns | 0.5749 ns | 0.4488 ns | 64.697 ns | 0.0025 |      40 B |
+| RedactDate_DateTime | DayAndMonth  | 73.047 ns | 1.4742 ns | 2.3806 ns | 71.347 ns | 0.0025 |      40 B |
+| RedactDate_DateOnly | DayAndMonth  | 72.505 ns | 1.4432 ns | 2.1601 ns | 71.022 ns | 0.0025 |      40 B |
+| RedactDate_DateTime | DayAndYear   | 77.008 ns | 1.5686 ns | 2.5329 ns | 75.160 ns | 0.0025 |      40 B |
+| RedactDate_DateOnly | DayAndYear   | 75.192 ns | 1.5330 ns | 2.2946 ns | 73.775 ns | 0.0025 |      40 B |
+| RedactDate_DateTime | FixedLength  |  7.735 ns | 0.0141 ns | 0.0110 ns |  7.734 ns |      - |         - |
+| RedactDate_DateOnly | FixedLength  |  7.739 ns | 0.0244 ns | 0.0204 ns |  7.735 ns |      - |         - |
+| RedactDate_DateTime | Full         | 33.573 ns | 0.6932 ns | 1.0585 ns | 32.859 ns | 0.0025 |      40 B |
+| RedactDate_DateOnly | Full         | 33.594 ns | 0.7012 ns | 1.1322 ns | 32.798 ns | 0.0025 |      40 B |
+| RedactDate_DateTime | Month        | 70.450 ns | 1.4123 ns | 2.2806 ns | 68.782 ns | 0.0025 |      40 B |
+| RedactDate_DateOnly | Month        | 68.292 ns | 1.3767 ns | 2.1433 ns | 67.040 ns | 0.0025 |      40 B |
+| RedactDate_DateTime | MonthAndYear | 77.619 ns | 0.1585 ns | 0.1556 ns | 77.623 ns | 0.0025 |      40 B |
+| RedactDate_DateOnly | MonthAndYear | 79.845 ns | 1.6035 ns | 2.5894 ns | 77.924 ns | 0.0025 |      40 B |
+| RedactDate_DateTime | Year         | 73.573 ns | 1.4881 ns | 2.4451 ns | 71.670 ns | 0.0025 |      40 B |
+| RedactDate_DateOnly | Year         | 73.703 ns | 1.5081 ns | 2.4353 ns | 71.838 ns | 0.0025 |      40 B |

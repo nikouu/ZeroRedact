@@ -1,0 +1,545 @@
+{
+   "Title":"ZeroRedact.Benchmark.Redactors.RedactIPv4Benchmarks-20261203-220400",
+   "HostEnvironmentInfo":{
+      "BenchmarkDotNetCaption":"BenchmarkDotNet",
+      "BenchmarkDotNetVersion":"0.15.8",
+      "OsVersion":"Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2)",
+      "ProcessorName":"Intel Core Ultra 7 265KF",
+      "PhysicalProcessorCount":1,
+      "PhysicalCoreCount":20,
+      "LogicalCoreCount":20,
+      "RuntimeVersion":".NET 10.0.11 (10.0.11, 10.0.1126.37416)",
+      "Architecture":"X64",
+      "HasAttachedDebugger":false,
+      "HasRyuJit":true,
+      "Configuration":"RELEASE",
+      "DotNetCliVersion":"10.0.400",
+      "ChronometerFrequency":{
+         "Hertz":10000000
+      },
+      "HardwareTimerKind":"Unknown"
+   },
+   "Benchmarks":[
+      {
+         "DisplayInfo":"RedactIPv4Benchmarks.RedactIPv4_String: DefaultJob [IPv4Input=192.168.0.1:All]",
+         "Namespace":"ZeroRedact.Benchmark.Redactors",
+         "Type":"RedactIPv4Benchmarks",
+         "Method":"RedactIPv4_String",
+         "MethodTitle":"RedactIPv4_String",
+         "Parameters":"IPv4Input=192.168.0.1:All",
+         "FullName":"ZeroRedact.Benchmark.Redactors.RedactIPv4Benchmarks.RedactIPv4_String(IPv4Input: 192.168.0.1:All)",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               13.861137628555298,13.816899061203003,13.755810260772705,13.829365372657776,13.776031136512756,13.759258389472961,13.83100152015686,13.756030797958374,13.833525776863098,13.765105605125427,13.733318448066711,13.799795508384705,13.832461833953857
+            ],
+            "N":13,
+            "Min":13.733318448066711,
+            "LowerFence":13.651643693447113,
+            "Q1":13.759258389472961,
+            "Median":13.799795508384705,
+            "Mean":13.796133949206425,
+            "Q3":13.83100152015686,
+            "UpperFence":13.938616216182709,
+            "Max":13.861137628555298,
+            "InterquartileRange":0.07174313068389893,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.011213188236794912,
+            "Variance":0.0016345626756393457,
+            "StandardDeviation":0.0404297251491937,
+            "Skewness":-0.003579292255550852,
+            "Kurtosis":1.3869596183190003,
+            "ConfidenceInterval":{
+               "N":13,
+               "Mean":13.796133949206425,
+               "StandardError":0.011213188236794912,
+               "Level":12,
+               "Margin":0.04841620641722612,
+               "Lower":13.747717742789199,
+               "Upper":13.84455015562365
+            },
+            "Percentiles":{
+               "P0":13.733318448066711,
+               "P25":13.759258389472961,
+               "P50":13.799795508384705,
+               "P67":13.82943081855774,
+               "P80":13.831877708435059,
+               "P85":13.832674622535706,
+               "P90":13.83331298828125,
+               "P95":13.844570517539978,
+               "P100":13.861137628555298
+            }
+         },
+         "Memory":{
+            "Gen0Collections":102,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":33554432,
+            "BytesAllocatedPerOperation":48
+         }
+      },{
+         "DisplayInfo":"RedactIPv4Benchmarks.RedactIPv4_ReadOnlySpan: DefaultJob [IPv4Input=192.168.0.1:All]",
+         "Namespace":"ZeroRedact.Benchmark.Redactors",
+         "Type":"RedactIPv4Benchmarks",
+         "Method":"RedactIPv4_ReadOnlySpan",
+         "MethodTitle":"RedactIPv4_ReadOnlySpan",
+         "Parameters":"IPv4Input=192.168.0.1:All",
+         "FullName":"ZeroRedact.Benchmark.Redactors.RedactIPv4Benchmarks.RedactIPv4_ReadOnlySpan(IPv4Input: 192.168.0.1:All)",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               13.866031169891357,14.805862307548523,14.787378907203674,13.825350999832153,13.8220876455307,14.801937341690063,14.788538217544556,13.821125030517578,13.822272419929504,14.771977066993713,13.820761442184448,13.767722249031067,13.825985789299011,13.826924562454224,14.841672778129578,14.820846915245056,13.833791017532349,13.768419623374939,13.82763683795929,13.832271099090576,13.965460658073425,13.803303241729736,14.660564064979553,13.912445306777954,13.8419508934021,13.833937048912048,14.817625284194946,13.840189576148987,13.869670033454895,13.772797584533691,14.940625429153442,14.75200355052948,13.793832063674927
+            ],
+            "N":33,
+            "Min":13.767722249031067,
+            "LowerFence":12.397715449333191,
+            "Q1":13.822272419929504,
+            "Median":13.840189576148987,
+            "Mean":14.154030247168107,
+            "Q3":14.771977066993713,
+            "UpperFence":16.196534037590027,
+            "Max":14.940625429153442,
+            "InterquartileRange":0.949704647064209,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.08112891759304038,
+            "Variance":0.2172027419040051,
+            "StandardDeviation":0.46605014955904167,
+            "Skewness":0.677431013177468,
+            "Kurtosis":1.4636592526058811,
+            "ConfidenceInterval":{
+               "N":33,
+               "Mean":14.154030247168107,
+               "StandardError":0.08112891759304038,
+               "Level":12,
+               "Margin":0.2938328968620709,
+               "Lower":13.860197350306036,
+               "Upper":14.447863144030178
+            },
+            "Percentiles":{
+               "P0":13.767722249031067,
+               "P25":13.822272419929504,
+               "P50":13.840189576148987,
+               "P67":14.271306157112122,
+               "P80":14.788074493408203,
+               "P85":14.802722334861755,
+               "P90":14.815272688865662,
+               "P95":14.829177260398865,
+               "P100":14.940625429153442
+            }
+         },
+         "Memory":{
+            "Gen0Collections":102,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":33554432,
+            "BytesAllocatedPerOperation":48
+         }
+      },{
+         "DisplayInfo":"RedactIPv4Benchmarks.RedactIPv4_String: DefaultJob [IPv4Input=192.1(...)ength [23]]",
+         "Namespace":"ZeroRedact.Benchmark.Redactors",
+         "Type":"RedactIPv4Benchmarks",
+         "Method":"RedactIPv4_String",
+         "MethodTitle":"RedactIPv4_String",
+         "Parameters":"IPv4Input=192.1(...)ength [23]",
+         "FullName":"ZeroRedact.Benchmark.Redactors.RedactIPv4Benchmarks.RedactIPv4_String(IPv4Input: 192.168.0.1:FixedLength)",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               10.780978202819824,10.778500139713287,10.799899697303772,10.77364981174469,10.771091282367706,10.802923142910004,10.833707451820374,10.785132646560669,10.798358917236328,10.735155642032623,10.744817554950714,10.773152112960815
+            ],
+            "N":12,
+            "Min":10.735155642032623,
+            "LowerFence":10.733476094901562,
+            "Q1":10.772636905312538,
+            "Median":10.779739171266556,
+            "Mean":10.7814472168684,
+            "Q3":10.798744112253189,
+            "UpperFence":10.837904922664165,
+            "Max":10.833707451820374,
+            "InterquartileRange":0.02610720694065094,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.007569291287202554,
+            "Variance":0.0006875300470862458,
+            "StandardDeviation":0.0262207941734465,
+            "Skewness":0.061375601021388164,
+            "Kurtosis":2.517825289272784,
+            "ConfidenceInterval":{
+               "N":12,
+               "Mean":10.7814472168684,
+               "StandardError":0.007569291287202554,
+               "Level":12,
+               "Margin":0.03358478903816331,
+               "Lower":10.747862427830237,
+               "Upper":10.815032005906565
+            },
+            "Percentiles":{
+               "P0":10.735155642032623,
+               "P25":10.772636905312538,
+               "P50":10.779739171266556,
+               "P67":10.790026366710663,
+               "P80":10.799591541290283,
+               "P85":10.800957903265953,
+               "P90":10.80262079834938,
+               "P95":10.81677608191967,
+               "P100":10.833707451820374
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":67108864,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"RedactIPv4Benchmarks.RedactIPv4_ReadOnlySpan: DefaultJob [IPv4Input=192.1(...)ength [23]]",
+         "Namespace":"ZeroRedact.Benchmark.Redactors",
+         "Type":"RedactIPv4Benchmarks",
+         "Method":"RedactIPv4_ReadOnlySpan",
+         "MethodTitle":"RedactIPv4_ReadOnlySpan",
+         "Parameters":"IPv4Input=192.1(...)ength [23]",
+         "FullName":"ZeroRedact.Benchmark.Redactors.RedactIPv4Benchmarks.RedactIPv4_ReadOnlySpan(IPv4Input: 192.168.0.1:FixedLength)",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               11.913833022117615,11.876021325588226,11.93663626909256,11.88022792339325,11.89342588186264,11.881595849990845,11.893773078918457,11.885367333889008,11.946547031402588,11.931513249874115,11.895687878131866,11.940480768680573,11.91057413816452
+            ],
+            "N":13,
+            "Min":11.876021325588226,
+            "LowerFence":11.816148459911346,
+            "Q1":11.885367333889008,
+            "Median":11.895687878131866,
+            "Mean":11.906591057777405,
+            "Q3":11.931513249874115,
+            "UpperFence":12.000732123851776,
+            "Max":11.946547031402588,
+            "InterquartileRange":0.04614591598510742,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.006932996959046329,
+            "Variance":0.0006248638088438933,
+            "StandardDeviation":0.02499727602847745,
+            "Skewness":0.33490771421407894,
+            "Kurtosis":1.3972378367014713,
+            "ConfidenceInterval":{
+               "N":13,
+               "Mean":11.906591057777405,
+               "StandardError":0.006932996959046329,
+               "Level":12,
+               "Margin":0.02993523383097447,
+               "Lower":11.87665582394643,
+               "Upper":11.936526291608379
+            },
+            "Percentiles":{
+               "P0":11.876021325588226,
+               "P25":11.885367333889008,
+               "P50":11.895687878131866,
+               "P67":11.914540231227875,
+               "P80":11.934587061405182,
+               "P85":11.937405169010162,
+               "P90":11.93971186876297,
+               "P95":11.942907273769379,
+               "P100":11.946547031402588
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":67108864,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"RedactIPv4Benchmarks.RedactIPv4_String: DefaultJob [IPv4Input=192.168.0.1:Full]",
+         "Namespace":"ZeroRedact.Benchmark.Redactors",
+         "Type":"RedactIPv4Benchmarks",
+         "Method":"RedactIPv4_String",
+         "MethodTitle":"RedactIPv4_String",
+         "Parameters":"IPv4Input=192.168.0.1:Full",
+         "FullName":"ZeroRedact.Benchmark.Redactors.RedactIPv4Benchmarks.RedactIPv4_String(IPv4Input: 192.168.0.1:Full)",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               15.331986546516418,15.262511372566223,15.261366963386536,15.259817242622375,15.303218364715576,15.291321277618408,15.18835723400116,15.249985456466675,15.523803234100342,15.15619158744812,15.22504985332489,15.180855989456177
+            ],
+            "N":12,
+            "Min":15.15619158744812,
+            "LowerFence":15.098248422145844,
+            "Q1":15.215876698493958,
+            "Median":15.260592103004456,
+            "Mean":15.269538760185242,
+            "Q3":15.2942955493927,
+            "UpperFence":15.411923825740814,
+            "Max":15.523803234100342,
+            "InterquartileRange":0.07841885089874268,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               15.523803234100342
+            ],
+            "AllOutliers":[
+               15.523803234100342
+            ],
+            "StandardError":0.02752875397413342,
+            "Variance":0.009093987544420397,
+            "StandardDeviation":0.09536240110452546,
+            "Skewness":1.339937030338773,
+            "Kurtosis":4.5050282949363725,
+            "ConfidenceInterval":{
+               "N":12,
+               "Mean":15.269538760185242,
+               "StandardError":0.02752875397413342,
+               "Level":12,
+               "Margin":0.12214451256062882,
+               "Lower":15.147394247624613,
+               "Upper":15.39168327274587
+            },
+            "Percentiles":{
+               "P0":15.15619158744812,
+               "P25":15.215876698493958,
+               "P50":15.260592103004456,
+               "P67":15.273171037435532,
+               "P80":15.300838947296143,
+               "P85":15.313287228345871,
+               "P90":15.329109728336334,
+               "P95":15.418304055929184,
+               "P100":15.523803234100342
+            }
+         },
+         "Memory":{
+            "Gen0Collections":102,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":33554432,
+            "BytesAllocatedPerOperation":48
+         }
+      },{
+         "DisplayInfo":"RedactIPv4Benchmarks.RedactIPv4_ReadOnlySpan: DefaultJob [IPv4Input=192.168.0.1:Full]",
+         "Namespace":"ZeroRedact.Benchmark.Redactors",
+         "Type":"RedactIPv4Benchmarks",
+         "Method":"RedactIPv4_ReadOnlySpan",
+         "MethodTitle":"RedactIPv4_ReadOnlySpan",
+         "Parameters":"IPv4Input=192.168.0.1:Full",
+         "FullName":"ZeroRedact.Benchmark.Redactors.RedactIPv4Benchmarks.RedactIPv4_ReadOnlySpan(IPv4Input: 192.168.0.1:Full)",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               15.675738453865051,16.872981190681458,15.642744302749634,15.725424885749817,16.883212327957153,15.638941526412964,15.625670552253723,16.87115728855133,16.75996482372284,15.777400135993958,15.638664364814758,15.722358226776123,17.46613085269928,15.845543146133423,15.644106268882751,16.967645287513733,16.866260766983032,15.719985961914062,15.840819478034973,15.616732835769653,15.682080388069153,16.903939843177795,15.631702542304993,15.678706765174866,15.6492680311203,15.685707330703735,15.686899423599243,16.913682222366333,15.66515862941742,16.899022459983826,16.802921891212463,15.674000978469849,15.712529420852661,15.746980905532837,15.645197033882141,15.72069227695465,15.676498413085938,15.672263503074646
+            ],
+            "N":38,
+            "Min":15.616732835769653,
+            "LowerFence":13.97906318306923,
+            "Q1":15.666934847831726,
+            "Median":15.716257691383362,
+            "Mean":16.04865091411691,
+            "Q3":16.792182624340057,
+            "UpperFence":18.480054289102554,
+            "Max":17.46613085269928,
+            "InterquartileRange":1.1252477765083313,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.09394017133985991,
+            "Variance":0.3353407200717649,
+            "StandardDeviation":0.5790861076487372,
+            "Skewness":0.9775861229415548,
+            "Kurtosis":2.1776081945673087,
+            "ConfidenceInterval":{
+               "N":38,
+               "Mean":16.04865091411691,
+               "StandardError":0.09394017133985991,
+               "Level":12,
+               "Margin":0.3357116268090559,
+               "Lower":15.712939287307853,
+               "Upper":16.384362540925963
+            },
+            "Percentiles":{
+               "P0":15.616732835769653,
+               "P25":15.666934847831726,
+               "P50":15.716257691383362,
+               "P67":15.82750141620636,
+               "P80":16.86919867992401,
+               "P85":16.87758520245552,
+               "P90":16.900497674942017,
+               "P95":16.921776682138443,
+               "P100":17.46613085269928
+            }
+         },
+         "Memory":{
+            "Gen0Collections":102,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":33554432,
+            "BytesAllocatedPerOperation":48
+         }
+      },{
+         "DisplayInfo":"RedactIPv4Benchmarks.RedactIPv4_String: DefaultJob [IPv4Input=192.1(...)Octet [25]]",
+         "Namespace":"ZeroRedact.Benchmark.Redactors",
+         "Type":"RedactIPv4Benchmarks",
+         "Method":"RedactIPv4_String",
+         "MethodTitle":"RedactIPv4_String",
+         "Parameters":"IPv4Input=192.1(...)Octet [25]",
+         "FullName":"ZeroRedact.Benchmark.Redactors.RedactIPv4Benchmarks.RedactIPv4_String(IPv4Input: 192.168.0.1:ShowLastOctet)",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               18.283507227897644,18.13490390777588,16.883376240730286,16.8043315410614,16.828033328056335,18.13131868839264,16.869986057281494,16.825729608535767,18.22783350944519,16.880294680595398,18.126976490020752,16.929301619529724,18.112048506736755,16.850364208221436,16.898113489151,16.79348051548004,18.24093759059906,16.911879181861877,16.842874884605408,18.117713928222656,16.87607169151306,16.88121259212494,18.421319127082825,16.93505346775055,16.933760046958923,16.89440608024597,18.161100149154663,16.939979791641235,16.95985198020935,18.402782082557678,18.318161368370056,16.923877596855164,16.824764013290405,18.469256162643433,18.2591050863266,16.880029439926147,16.95133149623871,17.012953758239746,18.12281608581543,18.14785897731781
+            ],
+            "N":40,
+            "Min":16.79348051548004,
+            "LowerFence":14.99335691332817,
+            "Q1":16.880228370428085,
+            "Median":16.937516629695892,
+            "Mean":17.425217404961586,
+            "Q3":18.13814267516136,
+            "UpperFence":20.025014132261276,
+            "Max":18.469256162643433,
+            "InterquartileRange":1.2579143047332764,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.10605456649200393,
+            "Variance":0.4499028429522754,
+            "StandardDeviation":0.670747972753012,
+            "Skewness":0.41912875358888474,
+            "Kurtosis":1.199002789951671,
+            "ConfidenceInterval":{
+               "N":40,
+               "Mean":17.425217404961586,
+               "StandardError":0.10605456649200393,
+               "Level":12,
+               "Margin":0.3773548822366855,
+               "Lower":17.047862522724902,
+               "Upper":17.80257228719827
+            },
+            "Percentiles":{
+               "P0":16.79348051548004,
+               "P25":16.880228370428085,
+               "P50":16.937516629695892,
+               "P67":18.12335693836212,
+               "P80":18.17444682121277,
+               "P85":18.24366271495819,
+               "P90":18.286972641944885,
+               "P95":18.403708934783936,
+               "P100":18.469256162643433
+            }
+         },
+         "Memory":{
+            "Gen0Collections":102,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":33554432,
+            "BytesAllocatedPerOperation":48
+         }
+      },{
+         "DisplayInfo":"RedactIPv4Benchmarks.RedactIPv4_ReadOnlySpan: DefaultJob [IPv4Input=192.1(...)Octet [25]]",
+         "Namespace":"ZeroRedact.Benchmark.Redactors",
+         "Type":"RedactIPv4Benchmarks",
+         "Method":"RedactIPv4_ReadOnlySpan",
+         "MethodTitle":"RedactIPv4_ReadOnlySpan",
+         "Parameters":"IPv4Input=192.1(...)Octet [25]",
+         "FullName":"ZeroRedact.Benchmark.Redactors.RedactIPv4Benchmarks.RedactIPv4_ReadOnlySpan(IPv4Input: 192.168.0.1:ShowLastOctet)",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               18.308061361312866,17.08764135837555,17.080414295196533,18.233779072761536,16.989004611968994,18.28000545501709,17.03580915927887,17.02951192855835,17.030993103981018,17.073363065719604,17.158114910125732,17.004424333572388,17.110899090766907,18.389564752578735,18.042859435081482,17.08628237247467,17.08213984966278,16.99892282485962,16.995185613632202,18.510791659355164,18.30998957157135,17.026245594024658,18.35988461971283,18.28966736793518,17.08303987979889,16.992679238319397,17.06245243549347,18.228238821029663,18.19377839565277,17.02829599380493,17.083555459976196,18.379876017570496,16.970235109329224,16.999411582946777,17.032364010810852,18.305999040603638,18.332794308662415
+            ],
+            "N":37,
+            "Min":16.970235109329224,
+            "LowerFence":15.15377163887024,
+            "Q1":17.02951192855835,
+            "Median":17.083555459976196,
+            "Mean":17.51908853247359,
+            "Q3":18.28000545501709,
+            "UpperFence":20.1557457447052,
+            "Max":18.510791659355164,
+            "InterquartileRange":1.2504935264587402,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.10195790701488691,
+            "Variance":0.38463034770568405,
+            "StandardDeviation":0.6201857364577841,
+            "Skewness":0.5024820652868357,
+            "Kurtosis":1.2601717767668277,
+            "ConfidenceInterval":{
+               "N":37,
+               "Mean":17.51908853247359,
+               "StandardError":0.10195790701488691,
+               "Level":12,
+               "Margin":0.36522848578351225,
+               "Lower":17.153860046690077,
+               "Upper":17.8843170182571
+            },
+            "Percentiles":{
+               "P0":16.970235109329224,
+               "P25":17.02951192855835,
+               "P50":17.083555459976196,
+               "P67":18.197913646697998,
+               "P80":18.302732706069946,
+               "P85":18.309218287467957,
+               "P90":18.34363043308258,
+               "P95":18.381813764572144,
+               "P100":18.510791659355164
+            }
+         },
+         "Memory":{
+            "Gen0Collections":102,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":33554432,
+            "BytesAllocatedPerOperation":48
+         }
+      }
+   ]
+}

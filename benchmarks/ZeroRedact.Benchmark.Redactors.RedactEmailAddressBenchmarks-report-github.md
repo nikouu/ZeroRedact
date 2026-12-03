@@ -1,92 +1,92 @@
 ```
 
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.8655/25H2/2025Update/HudsonValley2)
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2)
 Intel Core Ultra 7 265KF 3.90GHz, 1 CPU, 20 logical and 20 physical cores
-.NET SDK 10.0.300-preview.0.26177.108
-  [Host]     : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v3
-  DefaultJob : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v3
+.NET SDK 10.0.400
+  [Host]     : .NET 10.0.11 (10.0.11, 10.0.1126.37416), X64 RyuJIT x86-64-v3
+  DefaultJob : .NET 10.0.11 (10.0.11, 10.0.1126.37416), X64 RyuJIT x86-64-v3
 
 
 ```
-| Method                          | EmailAddressInput    | Mean       | Error     | StdDev    | Median    | Gen0   | Allocated |
-|-------------------------------- |--------------------- |-----------:|----------:|----------:|----------:|-------:|----------:|
-| RedactEmailAddress_String       | 101:All              |  36.116 ns | 0.1292 ns | 0.1009 ns |  36.13 ns | 0.0142 |     224 B |
-| RedactEmailAddress_ReadOnlySpan | 101:All              |  37.073 ns | 0.1639 ns | 0.1368 ns |  37.06 ns | 0.0142 |     224 B |
-| RedactEmailAddress_String       | 101:F(...)rname [21] |  45.178 ns | 0.1969 ns | 0.1842 ns |  45.11 ns | 0.0142 |     224 B |
-| RedactEmailAddress_ReadOnlySpan | 101:F(...)rname [21] |  46.080 ns | 0.1843 ns | 0.1634 ns |  46.06 ns | 0.0142 |     224 B |
-| RedactEmailAddress_String       | 101:FixedLength      |  25.371 ns | 0.2099 ns | 0.1861 ns |  25.39 ns |      - |         - |
-| RedactEmailAddress_ReadOnlySpan | 101:FixedLength      |  26.106 ns | 0.0899 ns | 0.0841 ns |  26.12 ns |      - |         - |
-| RedactEmailAddress_String       | 101:Full             |  36.857 ns | 0.7572 ns | 1.0109 ns |  36.33 ns | 0.0142 |     224 B |
-| RedactEmailAddress_ReadOnlySpan | 101:Full             |  41.300 ns | 0.2027 ns | 0.1991 ns |  41.32 ns | 0.0142 |     224 B |
-| RedactEmailAddress_String       | 101:Middle           |  48.727 ns | 0.9786 ns | 1.4035 ns |  49.44 ns | 0.0142 |     224 B |
-| RedactEmailAddress_ReadOnlySpan | 101:Middle           |  47.359 ns | 0.2268 ns | 0.1894 ns |  47.31 ns | 0.0142 |     224 B |
-| RedactEmailAddress_String       | 101:MostUsername     |  46.321 ns | 0.7795 ns | 0.7291 ns |  46.52 ns | 0.0142 |     224 B |
-| RedactEmailAddress_ReadOnlySpan | 101:MostUsername     |  46.922 ns | 0.2101 ns | 0.1862 ns |  46.90 ns | 0.0142 |     224 B |
-| RedactEmailAddress_String       | 101:S(...)cters [23] |  39.455 ns | 0.6685 ns | 1.0006 ns |  38.99 ns | 0.0142 |     224 B |
-| RedactEmailAddress_ReadOnlySpan | 101:S(...)cters [23] |  39.072 ns | 0.3678 ns | 0.3261 ns |  39.05 ns | 0.0142 |     224 B |
-| RedactEmailAddress_String       | 101:Username         |  39.459 ns | 0.1689 ns | 0.1497 ns |  39.45 ns | 0.0142 |     224 B |
-| RedactEmailAddress_ReadOnlySpan | 101:Username         |  44.141 ns | 0.2834 ns | 0.2367 ns |  44.06 ns | 0.0142 |     224 B |
-| RedactEmailAddress_String       | 17:All               |  13.946 ns | 0.3008 ns | 0.3343 ns |  14.06 ns | 0.0036 |      56 B |
-| RedactEmailAddress_String       | 17:All               |  13.978 ns | 0.0925 ns | 0.0865 ns |  14.00 ns | 0.0035 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:All               |  13.579 ns | 0.2847 ns | 0.4678 ns |  13.30 ns | 0.0036 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:All               |  13.633 ns | 0.0877 ns | 0.0778 ns |  13.65 ns | 0.0036 |      56 B |
-| RedactEmailAddress_String       | 17:FirstHalfUsername |  16.124 ns | 0.0514 ns | 0.0429 ns |  16.11 ns | 0.0035 |      56 B |
-| RedactEmailAddress_String       | 17:FirstHalfUsername |  16.078 ns | 0.0631 ns | 0.0527 ns |  16.07 ns | 0.0035 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:FirstHalfUsername |  16.987 ns | 0.3454 ns | 0.5274 ns |  16.68 ns | 0.0035 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:FirstHalfUsername |  16.670 ns | 0.0264 ns | 0.0234 ns |  16.68 ns | 0.0035 |      56 B |
-| RedactEmailAddress_String       | 17:FixedLength       |   9.934 ns | 0.2109 ns | 0.1973 ns |  10.01 ns |      - |         - |
-| RedactEmailAddress_String       | 17:FixedLength       |  10.069 ns | 0.1316 ns | 0.1231 ns |  10.03 ns |      - |         - |
-| RedactEmailAddress_ReadOnlySpan | 17:FixedLength       |  11.207 ns | 0.2375 ns | 0.3329 ns |  11.42 ns |      - |         - |
-| RedactEmailAddress_ReadOnlySpan | 17:FixedLength       |  11.246 ns | 0.0635 ns | 0.0594 ns |  11.25 ns |      - |         - |
-| RedactEmailAddress_String       | 17:Full              |  13.886 ns | 0.0673 ns | 0.0597 ns |  13.89 ns | 0.0035 |      56 B |
-| RedactEmailAddress_String       | 17:Full              |  14.183 ns | 0.2733 ns | 0.2423 ns |  14.24 ns | 0.0035 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:Full              |  14.919 ns | 0.2965 ns | 0.3173 ns |  15.02 ns | 0.0035 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:Full              |  14.319 ns | 0.0515 ns | 0.0402 ns |  14.32 ns | 0.0035 |      56 B |
-| RedactEmailAddress_String       | 17:Middle            |  17.829 ns | 0.0332 ns | 0.0277 ns |  17.82 ns | 0.0035 |      56 B |
-| RedactEmailAddress_String       | 17:Middle            |  17.848 ns | 0.0489 ns | 0.0433 ns |  17.84 ns | 0.0035 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:Middle            |  19.212 ns | 0.0670 ns | 0.0523 ns |  19.22 ns | 0.0035 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:Middle            |  18.662 ns | 0.2545 ns | 0.2381 ns |  18.56 ns | 0.0035 |      56 B |
-| RedactEmailAddress_String       | 17:MostUsername      |  14.143 ns | 0.2972 ns | 0.2780 ns |  14.21 ns | 0.0035 |      56 B |
-| RedactEmailAddress_String       | 17:MostUsername      |  14.462 ns | 0.0650 ns | 0.0577 ns |  14.47 ns | 0.0035 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:MostUsername      |  14.110 ns | 0.0457 ns | 0.0405 ns |  14.10 ns | 0.0035 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:MostUsername      |  14.157 ns | 0.0564 ns | 0.0500 ns |  14.17 ns | 0.0035 |      56 B |
-| RedactEmailAddress_String       | 17:Sh(...)cters [22] |  14.776 ns | 0.3200 ns | 0.3930 ns |  14.95 ns | 0.0035 |      56 B |
-| RedactEmailAddress_String       | 17:Sh(...)cters [22] |  14.270 ns | 0.3076 ns | 0.4312 ns |  14.03 ns | 0.0035 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:Sh(...)cters [22] |  15.202 ns | 0.3120 ns | 0.4374 ns |  15.43 ns | 0.0035 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:Sh(...)cters [22] |  14.473 ns | 0.0435 ns | 0.0363 ns |  14.48 ns | 0.0035 |      56 B |
-| RedactEmailAddress_String       | 17:Username          |  13.825 ns | 0.0870 ns | 0.0726 ns |  13.80 ns | 0.0035 |      56 B |
-| RedactEmailAddress_String       | 17:Username          |  13.619 ns | 0.0682 ns | 0.0605 ns |  13.61 ns | 0.0035 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:Username          |  14.932 ns | 0.0722 ns | 0.0676 ns |  14.94 ns | 0.0035 |      56 B |
-| RedactEmailAddress_ReadOnlySpan | 17:Username          |  14.903 ns | 0.0622 ns | 0.0581 ns |  14.90 ns | 0.0036 |      56 B |
-| RedactEmailAddress_String       | 318:All              | 118.536 ns | 0.9296 ns | 0.7763 ns | 118.68 ns | 0.0422 |     664 B |
-| RedactEmailAddress_ReadOnlySpan | 318:All              | 124.193 ns | 0.7709 ns | 0.6834 ns | 124.25 ns | 0.0422 |     664 B |
-| RedactEmailAddress_String       | 318:F(...)rname [21] | 133.847 ns | 2.3710 ns | 2.2178 ns | 134.17 ns | 0.0422 |     664 B |
-| RedactEmailAddress_ReadOnlySpan | 318:F(...)rname [21] | 132.866 ns | 2.5899 ns | 3.7962 ns | 134.78 ns | 0.0422 |     664 B |
-| RedactEmailAddress_String       | 318:FixedLength      | 120.633 ns | 1.5813 ns | 1.4791 ns | 121.03 ns |      - |         - |
-| RedactEmailAddress_ReadOnlySpan | 318:FixedLength      | 120.973 ns | 0.3991 ns | 0.3116 ns | 121.07 ns |      - |         - |
-| RedactEmailAddress_String       | 318:Full             | 102.960 ns | 2.0642 ns | 3.4487 ns | 101.27 ns | 0.0423 |     664 B |
-| RedactEmailAddress_ReadOnlySpan | 318:Full             | 105.674 ns | 2.1354 ns | 2.1929 ns | 106.46 ns | 0.0423 |     664 B |
-| RedactEmailAddress_String       | 318:Middle           | 111.019 ns | 0.5982 ns | 0.5596 ns | 110.78 ns | 0.0423 |     664 B |
-| RedactEmailAddress_ReadOnlySpan | 318:Middle           | 127.257 ns | 0.8296 ns | 0.7354 ns | 127.48 ns | 0.0422 |     664 B |
-| RedactEmailAddress_String       | 318:MostUsername     | 131.555 ns | 1.0589 ns | 0.9905 ns | 131.59 ns | 0.0422 |     664 B |
-| RedactEmailAddress_ReadOnlySpan | 318:MostUsername     | 132.194 ns | 1.7580 ns | 1.6444 ns | 132.50 ns | 0.0422 |     664 B |
-| RedactEmailAddress_String       | 318:S(...)cters [23] | 126.025 ns | 0.7657 ns | 0.7162 ns | 126.11 ns | 0.0422 |     664 B |
-| RedactEmailAddress_ReadOnlySpan | 318:S(...)cters [23] | 134.011 ns | 1.0035 ns | 0.8896 ns | 134.08 ns | 0.0422 |     664 B |
-| RedactEmailAddress_String       | 318:Username         | 128.326 ns | 2.5767 ns | 4.3050 ns | 125.92 ns | 0.0422 |     664 B |
-| RedactEmailAddress_ReadOnlySpan | 318:Username         | 125.506 ns | 1.3327 ns | 1.1814 ns | 125.15 ns | 0.0422 |     664 B |
-| RedactEmailAddress_String       | 32:All               |  16.013 ns | 0.0831 ns | 0.0777 ns |  16.03 ns | 0.0056 |      88 B |
-| RedactEmailAddress_ReadOnlySpan | 32:All               |  16.218 ns | 0.1179 ns | 0.1045 ns |  16.18 ns | 0.0056 |      88 B |
-| RedactEmailAddress_String       | 32:FirstHalfUsername |  24.002 ns | 0.4833 ns | 0.3773 ns |  24.08 ns | 0.0056 |      88 B |
-| RedactEmailAddress_ReadOnlySpan | 32:FirstHalfUsername |  23.590 ns | 0.4853 ns | 0.5589 ns |  23.81 ns | 0.0056 |      88 B |
-| RedactEmailAddress_String       | 32:FixedLength       |  13.807 ns | 0.2701 ns | 0.2527 ns |  13.86 ns |      - |         - |
-| RedactEmailAddress_ReadOnlySpan | 32:FixedLength       |  12.943 ns | 0.2731 ns | 0.3917 ns |  12.99 ns |      - |         - |
-| RedactEmailAddress_String       | 32:Full              |  17.480 ns | 0.0491 ns | 0.0436 ns |  17.47 ns | 0.0056 |      88 B |
-| RedactEmailAddress_ReadOnlySpan | 32:Full              |  18.458 ns | 0.0826 ns | 0.0773 ns |  18.45 ns | 0.0056 |      88 B |
-| RedactEmailAddress_String       | 32:Middle            |  24.254 ns | 0.1980 ns | 0.1755 ns |  24.17 ns | 0.0056 |      88 B |
-| RedactEmailAddress_ReadOnlySpan | 32:Middle            |  25.943 ns | 0.0872 ns | 0.0728 ns |  25.94 ns | 0.0056 |      88 B |
-| RedactEmailAddress_String       | 32:MostUsername      |  19.011 ns | 0.0682 ns | 0.0638 ns |  19.02 ns | 0.0056 |      88 B |
-| RedactEmailAddress_ReadOnlySpan | 32:MostUsername      |  18.702 ns | 0.3893 ns | 0.5458 ns |  18.35 ns | 0.0056 |      88 B |
-| RedactEmailAddress_String       | 32:Sh(...)cters [22] |  19.040 ns | 0.1046 ns | 0.0873 ns |  19.05 ns | 0.0056 |      88 B |
-| RedactEmailAddress_ReadOnlySpan | 32:Sh(...)cters [22] |  19.923 ns | 0.3435 ns | 0.3213 ns |  19.98 ns | 0.0056 |      88 B |
-| RedactEmailAddress_String       | 32:Username          |  17.722 ns | 0.0874 ns | 0.0682 ns |  17.70 ns | 0.0056 |      88 B |
-| RedactEmailAddress_ReadOnlySpan | 32:Username          |  18.208 ns | 0.0469 ns | 0.0416 ns |  18.21 ns | 0.0056 |      88 B |
+| Method                          | EmailAddressInput    | Mean       | Error     | StdDev    | Median     | Gen0   | Allocated |
+|-------------------------------- |--------------------- |-----------:|----------:|----------:|-----------:|-------:|----------:|
+| RedactEmailAddress_String       | 101:All              |  36.524 ns | 0.7467 ns | 1.1626 ns |  35.720 ns | 0.0142 |     224 B |
+| RedactEmailAddress_ReadOnlySpan | 101:All              |  37.769 ns | 0.7593 ns | 1.2262 ns |  36.990 ns | 0.0142 |     224 B |
+| RedactEmailAddress_String       | 101:F(...)rname [21] |  48.362 ns | 0.2117 ns | 0.1653 ns |  48.387 ns | 0.0142 |     224 B |
+| RedactEmailAddress_ReadOnlySpan | 101:F(...)rname [21] |  49.294 ns | 0.1488 ns | 0.1243 ns |  49.264 ns | 0.0142 |     224 B |
+| RedactEmailAddress_String       | 101:FixedLength      |  26.778 ns | 0.1764 ns | 0.1377 ns |  26.781 ns |      - |         - |
+| RedactEmailAddress_ReadOnlySpan | 101:FixedLength      |  26.519 ns | 0.5384 ns | 0.7001 ns |  26.121 ns |      - |         - |
+| RedactEmailAddress_String       | 101:Full             |  37.044 ns | 0.7623 ns | 1.1868 ns |  36.330 ns | 0.0142 |     224 B |
+| RedactEmailAddress_ReadOnlySpan | 101:Full             |  44.295 ns | 0.9657 ns | 2.8473 ns |  42.733 ns | 0.0142 |     224 B |
+| RedactEmailAddress_String       | 101:Middle           |  45.539 ns | 0.4895 ns | 0.3822 ns |  45.442 ns | 0.0142 |     224 B |
+| RedactEmailAddress_ReadOnlySpan | 101:Middle           |  47.075 ns | 0.9613 ns | 1.5795 ns |  45.948 ns | 0.0142 |     224 B |
+| RedactEmailAddress_String       | 101:MostUsername     |  43.385 ns | 0.8943 ns | 1.4185 ns |  42.528 ns | 0.0142 |     224 B |
+| RedactEmailAddress_ReadOnlySpan | 101:MostUsername     |  44.001 ns | 0.8993 ns | 1.4775 ns |  43.058 ns | 0.0142 |     224 B |
+| RedactEmailAddress_String       | 101:S(...)cters [23] |  43.222 ns | 0.8868 ns | 1.3543 ns |  42.316 ns | 0.0142 |     224 B |
+| RedactEmailAddress_ReadOnlySpan | 101:S(...)cters [23] |  43.634 ns | 0.8881 ns | 1.4592 ns |  42.559 ns | 0.0142 |     224 B |
+| RedactEmailAddress_String       | 101:Username         |  38.691 ns | 0.8009 ns | 1.2230 ns |  38.017 ns | 0.0142 |     224 B |
+| RedactEmailAddress_ReadOnlySpan | 101:Username         |  44.519 ns | 0.8968 ns | 1.5228 ns |  43.351 ns | 0.0142 |     224 B |
+| RedactEmailAddress_String       | 17:All               |  13.479 ns | 0.2973 ns | 0.5128 ns |  13.081 ns | 0.0036 |      56 B |
+| RedactEmailAddress_String       | 17:All               |  13.264 ns | 0.2936 ns | 0.4825 ns |  13.018 ns | 0.0035 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:All               |  13.489 ns | 0.2803 ns | 0.4760 ns |  13.211 ns | 0.0036 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:All               |  13.867 ns | 0.2865 ns | 0.4626 ns |  13.597 ns | 0.0036 |      56 B |
+| RedactEmailAddress_String       | 17:FirstHalfUsername |  17.236 ns | 0.3673 ns | 0.5498 ns |  16.927 ns | 0.0035 |      56 B |
+| RedactEmailAddress_String       | 17:FirstHalfUsername |  17.302 ns | 0.3700 ns | 0.6079 ns |  16.883 ns | 0.0035 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:FirstHalfUsername |  17.496 ns | 0.3614 ns | 0.6137 ns |  17.103 ns | 0.0035 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:FirstHalfUsername |  17.471 ns | 0.3610 ns | 0.5830 ns |  17.072 ns | 0.0035 |      56 B |
+| RedactEmailAddress_String       | 17:FixedLength       |   9.753 ns | 0.2238 ns | 0.3614 ns |   9.589 ns |      - |         - |
+| RedactEmailAddress_String       | 17:FixedLength       |  10.103 ns | 0.2312 ns | 0.3667 ns |   9.936 ns |      - |         - |
+| RedactEmailAddress_ReadOnlySpan | 17:FixedLength       |  10.758 ns | 0.0475 ns | 0.0371 ns |  10.759 ns |      - |         - |
+| RedactEmailAddress_ReadOnlySpan | 17:FixedLength       |  10.986 ns | 0.2275 ns | 0.3334 ns |  10.786 ns |      - |         - |
+| RedactEmailAddress_String       | 17:Full              |  13.815 ns | 0.2997 ns | 0.4754 ns |  13.534 ns | 0.0035 |      56 B |
+| RedactEmailAddress_String       | 17:Full              |  13.497 ns | 0.1758 ns | 0.1468 ns |  13.438 ns | 0.0035 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:Full              |  14.506 ns | 0.3015 ns | 0.5120 ns |  14.160 ns | 0.0036 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:Full              |  14.452 ns | 0.3036 ns | 0.4902 ns |  14.122 ns | 0.0036 |      56 B |
+| RedactEmailAddress_String       | 17:Middle            |  19.195 ns | 0.4114 ns | 0.6405 ns |  18.769 ns | 0.0035 |      56 B |
+| RedactEmailAddress_String       | 17:Middle            |  18.617 ns | 0.0810 ns | 0.0677 ns |  18.620 ns | 0.0035 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:Middle            |  19.276 ns | 0.4014 ns | 0.7829 ns |  19.205 ns | 0.0035 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:Middle            |  19.220 ns | 0.3562 ns | 0.6777 ns |  18.971 ns | 0.0035 |      56 B |
+| RedactEmailAddress_String       | 17:MostUsername      |  14.050 ns | 0.3100 ns | 0.5429 ns |  13.709 ns | 0.0035 |      56 B |
+| RedactEmailAddress_String       | 17:MostUsername      |  14.043 ns | 0.3098 ns | 0.5090 ns |  13.749 ns | 0.0035 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:MostUsername      |  14.461 ns | 0.2999 ns | 0.5093 ns |  14.157 ns | 0.0036 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:MostUsername      |  14.338 ns | 0.2946 ns | 0.4840 ns |  14.036 ns | 0.0036 |      56 B |
+| RedactEmailAddress_String       | 17:Sh(...)cters [22] |  13.917 ns | 0.0624 ns | 0.0488 ns |  13.922 ns | 0.0035 |      56 B |
+| RedactEmailAddress_String       | 17:Sh(...)cters [22] |  14.609 ns | 0.3212 ns | 0.5454 ns |  14.243 ns | 0.0035 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:Sh(...)cters [22] |  14.733 ns | 0.3098 ns | 0.5002 ns |  14.438 ns | 0.0035 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:Sh(...)cters [22] |  14.865 ns | 0.3121 ns | 0.4950 ns |  14.538 ns | 0.0035 |      56 B |
+| RedactEmailAddress_String       | 17:Username          |  14.174 ns | 0.3067 ns | 0.5124 ns |  13.844 ns | 0.0035 |      56 B |
+| RedactEmailAddress_String       | 17:Username          |  13.750 ns | 0.1606 ns | 0.1254 ns |  13.703 ns | 0.0035 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:Username          |  14.595 ns | 0.3025 ns | 0.5756 ns |  14.237 ns | 0.0035 |      56 B |
+| RedactEmailAddress_ReadOnlySpan | 17:Username          |  14.474 ns | 0.3000 ns | 0.5013 ns |  14.160 ns | 0.0035 |      56 B |
+| RedactEmailAddress_String       | 318:All              | 128.924 ns | 0.5947 ns | 0.7303 ns | 128.807 ns | 0.0422 |     664 B |
+| RedactEmailAddress_ReadOnlySpan | 318:All              | 129.699 ns | 2.6132 ns | 4.4375 ns | 126.745 ns | 0.0422 |     664 B |
+| RedactEmailAddress_String       | 318:F(...)rname [21] | 128.177 ns | 2.5721 ns | 4.5048 ns | 125.357 ns | 0.0422 |     664 B |
+| RedactEmailAddress_ReadOnlySpan | 318:F(...)rname [21] | 128.910 ns | 2.5925 ns | 4.3315 ns | 126.216 ns | 0.0422 |     664 B |
+| RedactEmailAddress_String       | 318:FixedLength      | 117.304 ns | 2.3749 ns | 3.4060 ns | 114.578 ns |      - |         - |
+| RedactEmailAddress_ReadOnlySpan | 318:FixedLength      | 102.297 ns | 2.0510 ns | 3.1931 ns | 100.183 ns |      - |         - |
+| RedactEmailAddress_String       | 318:Full             |  99.826 ns | 0.7465 ns | 0.5828 ns |  99.648 ns | 0.0423 |     664 B |
+| RedactEmailAddress_ReadOnlySpan | 318:Full             | 100.724 ns | 0.2766 ns | 0.4224 ns | 100.706 ns | 0.0423 |     664 B |
+| RedactEmailAddress_String       | 318:Middle           | 111.189 ns | 0.7570 ns | 0.6321 ns | 111.278 ns | 0.0423 |     664 B |
+| RedactEmailAddress_ReadOnlySpan | 318:Middle           | 110.589 ns | 0.3984 ns | 0.3532 ns | 110.490 ns | 0.0423 |     664 B |
+| RedactEmailAddress_String       | 318:MostUsername     | 130.085 ns | 2.5979 ns | 4.6846 ns | 127.418 ns | 0.0422 |     664 B |
+| RedactEmailAddress_ReadOnlySpan | 318:MostUsername     | 122.570 ns | 0.5049 ns | 0.4959 ns | 122.626 ns | 0.0422 |     664 B |
+| RedactEmailAddress_String       | 318:S(...)cters [23] | 119.110 ns | 0.6926 ns | 0.5407 ns | 119.170 ns | 0.0422 |     664 B |
+| RedactEmailAddress_ReadOnlySpan | 318:S(...)cters [23] | 119.233 ns | 1.8352 ns | 1.6269 ns | 119.123 ns | 0.0422 |     664 B |
+| RedactEmailAddress_String       | 318:Username         | 123.808 ns | 2.4436 ns | 4.0150 ns | 122.053 ns | 0.0422 |     664 B |
+| RedactEmailAddress_ReadOnlySpan | 318:Username         | 125.629 ns | 2.5236 ns | 4.2852 ns | 122.996 ns | 0.0422 |     664 B |
+| RedactEmailAddress_String       | 32:All               |  16.259 ns | 0.3519 ns | 0.5682 ns |  15.951 ns | 0.0056 |      88 B |
+| RedactEmailAddress_ReadOnlySpan | 32:All               |  15.956 ns | 0.0421 ns | 0.0328 ns |  15.955 ns | 0.0056 |      88 B |
+| RedactEmailAddress_String       | 32:FirstHalfUsername |  21.469 ns | 0.3864 ns | 0.3017 ns |  21.384 ns | 0.0056 |      88 B |
+| RedactEmailAddress_ReadOnlySpan | 32:FirstHalfUsername |  21.974 ns | 0.4475 ns | 0.7719 ns |  21.467 ns | 0.0056 |      88 B |
+| RedactEmailAddress_String       | 32:FixedLength       |  13.193 ns | 0.2926 ns | 0.3701 ns |  13.006 ns |      - |         - |
+| RedactEmailAddress_ReadOnlySpan | 32:FixedLength       |  12.617 ns | 0.0475 ns | 0.0566 ns |  12.626 ns |      - |         - |
+| RedactEmailAddress_String       | 32:Full              |  17.327 ns | 0.0696 ns | 0.0581 ns |  17.312 ns | 0.0056 |      88 B |
+| RedactEmailAddress_ReadOnlySpan | 32:Full              |  17.230 ns | 0.3521 ns | 0.5882 ns |  16.844 ns | 0.0056 |      88 B |
+| RedactEmailAddress_String       | 32:Middle            |  24.143 ns | 0.5058 ns | 0.8023 ns |  23.583 ns | 0.0056 |      88 B |
+| RedactEmailAddress_ReadOnlySpan | 32:Middle            |  23.742 ns | 0.0593 ns | 0.0495 ns |  23.748 ns | 0.0056 |      88 B |
+| RedactEmailAddress_String       | 32:MostUsername      |  17.268 ns | 0.0785 ns | 0.0613 ns |  17.252 ns | 0.0056 |      88 B |
+| RedactEmailAddress_ReadOnlySpan | 32:MostUsername      |  17.945 ns | 0.3698 ns | 0.6178 ns |  17.520 ns | 0.0056 |      88 B |
+| RedactEmailAddress_String       | 32:Sh(...)cters [22] |  18.566 ns | 0.4013 ns | 0.6705 ns |  18.086 ns | 0.0056 |      88 B |
+| RedactEmailAddress_ReadOnlySpan | 32:Sh(...)cters [22] |  18.525 ns | 0.3785 ns | 0.6219 ns |  18.142 ns | 0.0056 |      88 B |
+| RedactEmailAddress_String       | 32:Username          |  16.733 ns | 0.0719 ns | 0.0600 ns |  16.721 ns | 0.0056 |      88 B |
+| RedactEmailAddress_ReadOnlySpan | 32:Username          |  18.146 ns | 0.3741 ns | 0.6040 ns |  17.754 ns | 0.0056 |      88 B |

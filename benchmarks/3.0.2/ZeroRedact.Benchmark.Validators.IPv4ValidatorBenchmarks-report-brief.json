@@ -1,0 +1,220 @@
+{
+   "Title":"ZeroRedact.Benchmark.Validators.IPv4ValidatorBenchmarks-20261203-230053",
+   "HostEnvironmentInfo":{
+      "BenchmarkDotNetCaption":"BenchmarkDotNet",
+      "BenchmarkDotNetVersion":"0.15.8",
+      "OsVersion":"Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2)",
+      "ProcessorName":"Intel Core Ultra 7 265KF",
+      "PhysicalProcessorCount":1,
+      "PhysicalCoreCount":20,
+      "LogicalCoreCount":20,
+      "RuntimeVersion":".NET 10.0.11 (10.0.11, 10.0.1126.37416)",
+      "Architecture":"X64",
+      "HasAttachedDebugger":false,
+      "HasRyuJit":true,
+      "Configuration":"RELEASE",
+      "DotNetCliVersion":"10.0.400",
+      "ChronometerFrequency":{
+         "Hertz":10000000
+      },
+      "HardwareTimerKind":"Unknown"
+   },
+   "Benchmarks":[
+      {
+         "DisplayInfo":"IPv4ValidatorBenchmarks.ValidateIPv4Addresses: DefaultJob [ipAddress=10.0.0.1]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"IPv4ValidatorBenchmarks",
+         "Method":"ValidateIPv4Addresses",
+         "MethodTitle":"ValidateIPv4Addresses",
+         "Parameters":"ipAddress=10.0.0.1",
+         "FullName":"ZeroRedact.Benchmark.Validators.IPv4ValidatorBenchmarks.ValidateIPv4Addresses(ipAddress: \"10.0.0.1\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               3.310336172580719,3.2448552548885345,3.2632634043693542,3.692568838596344,3.2437555491924286,3.5234592854976654,3.267018496990204,3.4544527530670166,3.2284237444400787,3.244893252849579,3.5745374858379364,3.489498794078827,3.267943859100342,3.702593594789505,3.3017635345458984,3.235882520675659,3.8464710116386414,3.735382854938507,3.2266423106193542,3.2254360616207123,3.219939023256302,3.223155438899994,3.5332992672920227,3.243163228034973,3.383883088827133,3.2757043838500977,3.2672353088855743,3.2649241387844086,3.737221658229828,3.241962194442749,3.6742009222507477,3.251376748085022,3.244435042142868,3.4959763288497925,3.29165980219841,3.2139256596565247,3.2563909888267517,3.213438391685486,3.2221175730228424,3.3409059047698975,3.524545580148697,3.3643968403339386,3.2493464648723602,3.2480597496032715,3.507295250892639,3.2348863780498505,3.235050290822983,3.2455869019031525,3.490186482667923,3.5071663558483124,3.2420866191387177,3.242023289203644,3.5102777183055878,3.5117387771606445,3.4326158463954926,3.4790389239788055
+            ],
+            "N":56,
+            "Min":3.213438391685486,
+            "LowerFence":2.8590744361281395,
+            "Q1":3.2428940758109093,
+            "Median":3.267589583992958,
+            "Mean":3.369614202529192,
+            "Q3":3.4987738355994225,
+            "UpperFence":3.8825934752821922,
+            "Max":3.8464710116386414,
+            "InterquartileRange":0.2558797597885132,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.022596894366808316,
+            "Variance":0.028594699561382823,
+            "StandardDeviation":0.1690996734514376,
+            "Skewness":1.0320481159205237,
+            "Kurtosis":2.932743834963823,
+            "ConfidenceInterval":{
+               "N":56,
+               "Mean":3.369614202529192,
+               "StandardError":0.022596894366808316,
+               "Level":12,
+               "Margin":0.07855580646313728,
+               "Lower":3.2910583960660547,
+               "Upper":3.4481700089923293
+            },
+            "Percentiles":{
+               "P0":3.213438391685486,
+               "P25":3.2428940758109093,
+               "P50":3.267589583992958,
+               "P67":3.451177217066288,
+               "P80":3.5102777183055878,
+               "P85":3.524274006485939,
+               "P90":3.624369204044342,
+               "P95":3.7107909098267555,
+               "P100":3.8464710116386414
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":134217728,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"IPv4ValidatorBenchmarks.ValidateIPv4Addresses: DefaultJob [ipAddress=192.168.1.1]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"IPv4ValidatorBenchmarks",
+         "Method":"ValidateIPv4Addresses",
+         "MethodTitle":"ValidateIPv4Addresses",
+         "Parameters":"ipAddress=192.168.1.1",
+         "FullName":"ZeroRedact.Benchmark.Validators.IPv4ValidatorBenchmarks.ValidateIPv4Addresses(ipAddress: \"192.168.1.1\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               5.891292542219162,5.734232813119888,5.680721998214722,5.8265648782253265,5.423291772603989,5.767433345317841,5.8922551572322845,5.800207704305649,5.53656667470932,5.489066988229752,5.838334560394287,5.3745560348033905,5.606747418642044,5.605609714984894,6.032052636146545,5.064253509044647,6.230364739894867,5.710116773843765,5.961809307336807,5.626942962408066,5.62940388917923,5.679944157600403,5.555345863103867,5.9018634259700775,5.850477516651154,5.985396355390549,5.736982077360153,6.068150699138641,5.572081357240677,5.489831417798996,5.647674202919006,5.658014863729477,5.023880302906036,6.1061665415763855,5.805987119674683,5.6080058217048645,5.250972509384155,5.700839310884476,5.778680741786957,5.735424160957336,5.552200973033905,5.7030342519283295,5.842405557632446,6.074830889701843,5.547318607568741,5.872742086648941
+            ],
+            "N":46,
+            "Min":5.023880302906036,
+            "LowerFence":5.178469326347113,
+            "Q1":5.580463446676731,
+            "Median":5.706575512886047,
+            "Mean":5.705871222459751,
+            "Q3":5.848459526896477,
+            "UpperFence":6.250453647226095,
+            "Max":6.230364739894867,
+            "InterquartileRange":0.26799608021974564,
+            "LowerOutliers":[
+               5.023880302906036,5.064253509044647
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               5.023880302906036,5.064253509044647
+            ],
+            "StandardError":0.03627592436231095,
+            "Variance":0.06053336366364485,
+            "StandardDeviation":0.24603528946808595,
+            "Skewness":-0.5260908334020663,
+            "Kurtosis":3.676242214982314,
+            "ConfidenceInterval":{
+               "N":46,
+               "Mean":5.705871222459751,
+               "StandardError":0.03627592436231095,
+               "Level":12,
+               "Margin":0.1277003758424879,
+               "Lower":5.5781708466172635,
+               "Upper":5.833571598302239
+            },
+            "Percentiles":{
+               "P0":5.023880302906036,
+               "P25":5.580463446676731,
+               "P50":5.706575512886047,
+               "P67":5.809073783457279,
+               "P80":5.891292542219162,
+               "P85":5.91684989631176,
+               "P90":6.008724495768547,
+               "P95":6.073160842061043,
+               "P100":6.230364739894867
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":134217728,
+            "BytesAllocatedPerOperation":0
+         }
+      },{
+         "DisplayInfo":"IPv4ValidatorBenchmarks.ValidateIPv4Addresses: DefaultJob [ipAddress=8.8.8.8]",
+         "Namespace":"ZeroRedact.Benchmark.Validators",
+         "Type":"IPv4ValidatorBenchmarks",
+         "Method":"ValidateIPv4Addresses",
+         "MethodTitle":"ValidateIPv4Addresses",
+         "Parameters":"ipAddress=8.8.8.8",
+         "FullName":"ZeroRedact.Benchmark.Validators.IPv4ValidatorBenchmarks.ValidateIPv4Addresses(ipAddress: \"8.8.8.8\")",
+         "HardwareIntrinsics":"AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni,SERIALIZE VectorSize=256",
+         "Statistics":{
+            "OriginalValues":[
+               3.856494277715683,3.633342683315277,3.862898051738739,3.5097338259220123,3.373228758573532,3.659990429878235,3.6032408475875854,3.377966582775116,3.5760216414928436,3.569285571575165,3.6423765122890472,3.446418046951294,3.403235971927643,3.614962100982666,3.445287048816681,3.482317179441452,3.6738887429237366,3.4182585775852203,3.571363538503647,3.595917671918869,3.483773022890091,3.657875210046768,3.387092798948288,3.7501558661460876,3.503400832414627,3.394119441509247,3.5959482192993164,3.531518578529358,3.592269867658615,3.3770352602005005,3.429609537124634,3.532661497592926
+            ],
+            "N":32,
+            "Min":3.373228758573532,
+            "LowerFence":3.1740833073854446,
+            "Q1":3.441367670893669,
+            "Median":3.5509735345840454,
+            "Mean":3.5484902560710907,
+            "Q3":3.619557246565819,
+            "UpperFence":3.8868416100740433,
+            "Max":3.862898051738739,
+            "InterquartileRange":0.17818957567214966,
+            "LowerOutliers":[
+               
+            ],
+            "UpperOutliers":[
+               
+            ],
+            "AllOutliers":[
+               
+            ],
+            "StandardError":0.023137168850293918,
+            "Variance":0.01713051463702436,
+            "StandardDeviation":0.13088359193200788,
+            "Skewness":0.5896006206201891,
+            "Kurtosis":2.7943774384868862,
+            "ConfidenceInterval":{
+               "N":32,
+               "Mean":3.5484902560710907,
+               "StandardError":0.023137168850293918,
+               "Level":12,
+               "Margin":0.08406789301839797,
+               "Lower":3.4644223630526927,
+               "Upper":3.6325581490894887
+            },
+            "Percentiles":{
+               "P0":3.373228758573532,
+               "P25":3.441367670893669,
+               "P50":3.5509735345840454,
+               "P67":3.5959411934018135,
+               "P80":3.640569746494293,
+               "P85":3.6586155369877815,
+               "P90":3.6724989116191864,
+               "P95":3.7980081513524055,
+               "P100":3.862898051738739
+            }
+         },
+         "Memory":{
+            "Gen0Collections":0,
+            "Gen1Collections":0,
+            "Gen2Collections":0,
+            "TotalOperations":134217728,
+            "BytesAllocatedPerOperation":0
+         }
+      }
+   ]
+}

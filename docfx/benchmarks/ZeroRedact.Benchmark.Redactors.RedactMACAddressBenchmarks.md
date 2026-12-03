@@ -74,11 +74,11 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th><th class="number-col">3.0.2</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactMACAddress_String</td><td class="number-col">28.200 ns</td><td class="number-col">23.560 ns</td><td class="number-col">24.206 ns</td><td class="number-col">24.441 ns</td><td class="number-col">18.422 ns</td><td class="number-col">14.415 ns</td><td class="number-col">13.283 ns</td></tr><tr><td class="method-col">RedactMACAddress_ReadOnlySpan</td><td class="number-col">24.459 ns</td><td class="number-col">23.148 ns</td><td class="number-col">23.548 ns</td><td class="number-col">23.046 ns</td><td class="number-col">23.248 ns</td><td class="number-col">15.237 ns</td><td class="number-col">15.193 ns</td></tr>
+            <tr><td class="method-col">RedactMACAddress_String</td><td class="number-col">28.200 ns</td><td class="number-col">23.560 ns</td><td class="number-col">24.206 ns</td><td class="number-col">24.441 ns</td><td class="number-col">18.422 ns</td><td class="number-col">14.415 ns</td><td class="number-col">13.283 ns</td><td class="number-col">15.733 ns</td></tr><tr><td class="method-col">RedactMACAddress_ReadOnlySpan</td><td class="number-col">24.459 ns</td><td class="number-col">23.148 ns</td><td class="number-col">23.548 ns</td><td class="number-col">23.046 ns</td><td class="number-col">23.248 ns</td><td class="number-col">15.237 ns</td><td class="number-col">15.193 ns</td><td class="number-col">15.880 ns</td></tr>
         </tbody>
     </table>
 </div>
@@ -95,17 +95,17 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th><th class="number-col">3.0.2</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactMACAddress_String</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td></tr><tr><td class="method-col">RedactMACAddress_ReadOnlySpan</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td></tr>
+            <tr><td class="method-col">RedactMACAddress_String</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td></tr><tr><td class="method-col">RedactMACAddress_ReadOnlySpan</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td><td class="number-col">56 B</td></tr>
         </tbody>
     </table>
 </div>
 
 <script>
-    const versions_ZeroRedact_Benchmark_Redactors_RedactMACAddressBenchmarks = ["2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0", "3.0.1"];
+    const versions_ZeroRedact_Benchmark_Redactors_RedactMACAddressBenchmarks = ["2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0", "3.0.1", "3.0.2"];
     
     // Duration Chart
     new Chart(document.getElementById('durationChart_ZeroRedact_Benchmark_Redactors_RedactMACAddressBenchmarks'), {
@@ -115,14 +115,14 @@
             datasets: [
             {
                 label: 'RedactMACAddress_String',
-                data: [28.20, 23.56, 24.21, 24.44, 18.42, 14.42, 13.28],
+                data: [28.20, 23.56, 24.21, 24.44, 18.42, 14.42, 13.28, 15.73],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
                 tension: 0.1
             },
             {
                 label: 'RedactMACAddress_ReadOnlySpan',
-                data: [24.46, 23.15, 23.55, 23.05, 23.25, 15.24, 15.19],
+                data: [24.46, 23.15, 23.55, 23.05, 23.25, 15.24, 15.19, 15.88],
                 borderColor: '#36A2EB',
                 backgroundColor: '#36A2EB33',
                 tension: 0.1
@@ -168,14 +168,14 @@
             datasets: [
             {
                 label: 'RedactMACAddress_String',
-                data: [56, 56, 56, 56, 56, 56, 56],
+                data: [56, 56, 56, 56, 56, 56, 56, 56],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
                 tension: 0.1
             },
             {
                 label: 'RedactMACAddress_ReadOnlySpan',
-                data: [56, 56, 56, 56, 56, 56, 56],
+                data: [56, 56, 56, 56, 56, 56, 56, 56],
                 borderColor: '#36A2EB',
                 backgroundColor: '#36A2EB33',
                 tension: 0.1

@@ -1,28 +1,28 @@
 ```
 
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.8655/25H2/2025Update/HudsonValley2)
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2)
 Intel Core Ultra 7 265KF 3.90GHz, 1 CPU, 20 logical and 20 physical cores
-.NET SDK 10.0.300-preview.0.26177.108
-  [Host]     : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v3
-  DefaultJob : .NET 10.0.5 (10.0.5, 10.0.526.15411), X64 RyuJIT x86-64-v3
+.NET SDK 10.0.400
+  [Host]     : .NET 10.0.11 (10.0.11, 10.0.1126.37416), X64 RyuJIT x86-64-v3
+  DefaultJob : .NET 10.0.11 (10.0.11, 10.0.1126.37416), X64 RyuJIT x86-64-v3
 
 
 ```
 | Method                         | PhoneNumberInput | Mean      | Error     | StdDev    | Median    | Gen0   | Allocated |
 |------------------------------- |----------------- |----------:|----------:|----------:|----------:|-------:|----------:|
-| RedactPhoneNumber_String       | 12:All           | 12.301 ns | 0.2761 ns | 0.4048 ns | 12.041 ns | 0.0031 |      48 B |
-| RedactPhoneNumber_ReadOnlySpan | 12:All           | 13.815 ns | 0.0467 ns | 0.0390 ns | 13.810 ns | 0.0031 |      48 B |
-| RedactPhoneNumber_String       | 12:FixedLength   |  8.799 ns | 0.0192 ns | 0.0150 ns |  8.801 ns |      - |         - |
-| RedactPhoneNumber_ReadOnlySpan | 12:FixedLength   | 10.525 ns | 0.0294 ns | 0.0275 ns | 10.523 ns |      - |         - |
-| RedactPhoneNumber_String       | 12:Full          | 13.912 ns | 0.0683 ns | 0.0639 ns | 13.890 ns | 0.0030 |      48 B |
-| RedactPhoneNumber_ReadOnlySpan | 12:Full          | 15.378 ns | 0.0611 ns | 0.0510 ns | 15.371 ns | 0.0030 |      48 B |
-| RedactPhoneNumber_String       | 12:ShowLastFour  | 14.278 ns | 0.0512 ns | 0.0479 ns | 14.268 ns | 0.0030 |      48 B |
-| RedactPhoneNumber_ReadOnlySpan | 12:ShowLastFour  | 15.389 ns | 0.0878 ns | 0.0779 ns | 15.392 ns | 0.0030 |      48 B |
-| RedactPhoneNumber_String       | 17:All           | 12.771 ns | 0.0469 ns | 0.0366 ns | 12.763 ns | 0.0036 |      56 B |
-| RedactPhoneNumber_ReadOnlySpan | 17:All           | 13.902 ns | 0.2858 ns | 0.4189 ns | 13.648 ns | 0.0036 |      56 B |
-| RedactPhoneNumber_String       | 17:FixedLength   |  9.333 ns | 0.0225 ns | 0.0210 ns |  9.332 ns |      - |         - |
-| RedactPhoneNumber_ReadOnlySpan | 17:FixedLength   | 10.327 ns | 0.0341 ns | 0.0319 ns | 10.323 ns |      - |         - |
-| RedactPhoneNumber_String       | 17:Full          | 18.637 ns | 0.3973 ns | 0.4575 ns | 18.820 ns | 0.0035 |      56 B |
-| RedactPhoneNumber_ReadOnlySpan | 17:Full          | 20.491 ns | 0.3964 ns | 0.3893 ns | 20.616 ns | 0.0035 |      56 B |
-| RedactPhoneNumber_String       | 17:ShowLastFour  | 15.929 ns | 0.0431 ns | 0.0382 ns | 15.935 ns | 0.0035 |      56 B |
-| RedactPhoneNumber_ReadOnlySpan | 17:ShowLastFour  | 17.354 ns | 0.3621 ns | 0.5848 ns | 17.383 ns | 0.0035 |      56 B |
+| RedactPhoneNumber_String       | 12:All           | 11.851 ns | 0.1295 ns | 0.1011 ns | 11.828 ns | 0.0031 |      48 B |
+| RedactPhoneNumber_ReadOnlySpan | 12:All           | 13.239 ns | 0.2796 ns | 0.4516 ns | 12.909 ns | 0.0031 |      48 B |
+| RedactPhoneNumber_String       | 12:FixedLength   |  8.938 ns | 0.1779 ns | 0.1664 ns |  8.919 ns |      - |         - |
+| RedactPhoneNumber_ReadOnlySpan | 12:FixedLength   |  9.877 ns | 0.2084 ns | 0.3119 ns |  9.668 ns |      - |         - |
+| RedactPhoneNumber_String       | 12:Full          | 15.701 ns | 0.3350 ns | 0.5778 ns | 15.359 ns | 0.0030 |      48 B |
+| RedactPhoneNumber_ReadOnlySpan | 12:Full          | 14.755 ns | 0.0913 ns | 0.0762 ns | 14.769 ns | 0.0030 |      48 B |
+| RedactPhoneNumber_String       | 12:ShowLastFour  | 16.855 ns | 0.3669 ns | 0.6130 ns | 16.446 ns | 0.0030 |      48 B |
+| RedactPhoneNumber_ReadOnlySpan | 12:ShowLastFour  | 16.434 ns | 0.3381 ns | 0.5742 ns | 16.081 ns | 0.0030 |      48 B |
+| RedactPhoneNumber_String       | 17:All           | 14.029 ns | 0.3063 ns | 0.6188 ns | 13.993 ns | 0.0035 |      56 B |
+| RedactPhoneNumber_ReadOnlySpan | 17:All           | 14.061 ns | 0.2934 ns | 0.5365 ns | 13.753 ns | 0.0036 |      56 B |
+| RedactPhoneNumber_String       | 17:FixedLength   | 12.159 ns | 0.2717 ns | 0.6867 ns | 12.349 ns |      - |         - |
+| RedactPhoneNumber_ReadOnlySpan | 17:FixedLength   | 11.057 ns | 0.2353 ns | 0.3664 ns | 10.810 ns |      - |         - |
+| RedactPhoneNumber_String       | 17:Full          | 18.719 ns | 0.0866 ns | 0.0723 ns | 18.688 ns | 0.0035 |      56 B |
+| RedactPhoneNumber_ReadOnlySpan | 17:Full          | 19.966 ns | 0.4130 ns | 0.6901 ns | 19.405 ns | 0.0035 |      56 B |
+| RedactPhoneNumber_String       | 17:ShowLastFour  | 18.348 ns | 0.3965 ns | 0.6944 ns | 17.882 ns | 0.0035 |      56 B |
+| RedactPhoneNumber_ReadOnlySpan | 17:ShowLastFour  | 18.345 ns | 0.3807 ns | 0.6465 ns | 18.085 ns | 0.0035 |      56 B |

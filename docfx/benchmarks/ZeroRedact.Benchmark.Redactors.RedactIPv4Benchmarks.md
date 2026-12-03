@@ -74,11 +74,11 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th><th class="number-col">3.0.2</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactIPv4_String</td><td class="number-col">22.475 ns</td><td class="number-col">21.087 ns</td><td class="number-col">22.737 ns</td><td class="number-col">22.644 ns</td><td class="number-col">17.264 ns</td><td class="number-col">13.413 ns</td><td class="number-col">12.656 ns</td></tr><tr><td class="method-col">RedactIPv4_ReadOnlySpan</td><td class="number-col">22.773 ns</td><td class="number-col">22.734 ns</td><td class="number-col">22.627 ns</td><td class="number-col">22.756 ns</td><td class="number-col">22.307 ns</td><td class="number-col">13.664 ns</td><td class="number-col">13.841 ns</td></tr>
+            <tr><td class="method-col">RedactIPv4_String</td><td class="number-col">22.475 ns</td><td class="number-col">21.087 ns</td><td class="number-col">22.737 ns</td><td class="number-col">22.644 ns</td><td class="number-col">17.264 ns</td><td class="number-col">13.413 ns</td><td class="number-col">12.656 ns</td><td class="number-col">13.796 ns</td></tr><tr><td class="method-col">RedactIPv4_ReadOnlySpan</td><td class="number-col">22.773 ns</td><td class="number-col">22.734 ns</td><td class="number-col">22.627 ns</td><td class="number-col">22.756 ns</td><td class="number-col">22.307 ns</td><td class="number-col">13.664 ns</td><td class="number-col">13.841 ns</td><td class="number-col">14.154 ns</td></tr>
         </tbody>
     </table>
 </div>
@@ -95,17 +95,17 @@
         <thead>
             <tr>
                 <th class="method-col">Method</th>
-                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th>
+                <th class="number-col">2.1.0</th><th class="number-col">2.2.0</th><th class="number-col">2.3.0</th><th class="number-col">2.4.0</th><th class="number-col">2.4.1</th><th class="number-col">3.0.0</th><th class="number-col">3.0.1</th><th class="number-col">3.0.2</th>
             </tr>
         </thead>
         <tbody>
-            <tr><td class="method-col">RedactIPv4_String</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td></tr><tr><td class="method-col">RedactIPv4_ReadOnlySpan</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td></tr>
+            <tr><td class="method-col">RedactIPv4_String</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td></tr><tr><td class="method-col">RedactIPv4_ReadOnlySpan</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td><td class="number-col">48 B</td></tr>
         </tbody>
     </table>
 </div>
 
 <script>
-    const versions_ZeroRedact_Benchmark_Redactors_RedactIPv4Benchmarks = ["2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0", "3.0.1"];
+    const versions_ZeroRedact_Benchmark_Redactors_RedactIPv4Benchmarks = ["2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.4.1", "3.0.0", "3.0.1", "3.0.2"];
     
     // Duration Chart
     new Chart(document.getElementById('durationChart_ZeroRedact_Benchmark_Redactors_RedactIPv4Benchmarks'), {
@@ -115,14 +115,14 @@
             datasets: [
             {
                 label: 'RedactIPv4_String',
-                data: [22.47, 21.09, 22.74, 22.64, 17.26, 13.41, 12.66],
+                data: [22.47, 21.09, 22.74, 22.64, 17.26, 13.41, 12.66, 13.80],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
                 tension: 0.1
             },
             {
                 label: 'RedactIPv4_ReadOnlySpan',
-                data: [22.77, 22.73, 22.63, 22.76, 22.31, 13.66, 13.84],
+                data: [22.77, 22.73, 22.63, 22.76, 22.31, 13.66, 13.84, 14.15],
                 borderColor: '#36A2EB',
                 backgroundColor: '#36A2EB33',
                 tension: 0.1
@@ -168,14 +168,14 @@
             datasets: [
             {
                 label: 'RedactIPv4_String',
-                data: [48, 48, 48, 48, 48, 48, 48],
+                data: [48, 48, 48, 48, 48, 48, 48, 48],
                 borderColor: '#FF6384',
                 backgroundColor: '#FF638433',
                 tension: 0.1
             },
             {
                 label: 'RedactIPv4_ReadOnlySpan',
-                data: [48, 48, 48, 48, 48, 48, 48],
+                data: [48, 48, 48, 48, 48, 48, 48, 48],
                 borderColor: '#36A2EB',
                 backgroundColor: '#36A2EB33',
                 tension: 0.1
