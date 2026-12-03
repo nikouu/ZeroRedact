@@ -7,10 +7,10 @@ var redactor = new Redactor();
 var macAddress = "00:B0:D0:63:C2:26";
 
 // Uses default redactor (Full)
-// returns "****:****:****:****:****:****:****:****"
+// returns "**:**:**:**:**:**"
 var fullRedaction = redactor.RedactMACAddress(macAddress);
 
-// returns "***************************************"
+// returns "*****************"
 var allOptions = new MACAddressRedactorOptions { RedactorType = MACAddressRedaction.All };
 var allRedaction = redactor.RedactMACAddress(macAddress, allOptions);
 
@@ -18,7 +18,7 @@ var allRedaction = redactor.RedactMACAddress(macAddress, allOptions);
 var fixedLengthOptions = new MACAddressRedactorOptions { RedactorType = MACAddressRedaction.FixedLength };
 var fixedLengthRedaction = redactor.RedactMACAddress(macAddress, fixedLengthOptions);
 
-// returns "****:****:****:****:****:****:****:130B"
+// returns "**:**:**:**:**:26"
 var showLastByteOptions = new MACAddressRedactorOptions { RedactorType = MACAddressRedaction.ShowLastByte };
 var showLastByteRedaction = redactor.RedactMACAddress(macAddress, showLastByteOptions);
 ```

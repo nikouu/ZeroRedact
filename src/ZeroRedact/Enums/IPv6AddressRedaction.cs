@@ -12,13 +12,13 @@
         All,
 
         /// <summary>
-        /// The IPv4 address is redacted with a fixed length.
+        /// The IPv6 address is redacted with a fixed length.
         /// </summary>
         /// <remarks>Example: "2001:0000:130F:0000:0000:09C0:876A:130B" becomes "********"</remarks> 
         FixedLength,
 
         /// <summary>
-        /// The IPv4 address is redacted, preserving symbols.
+        /// The IPv6 address is redacted, preserving symbols.
         /// </summary>
         /// <remarks>Example: "2001:0000:130F:0000:0000:09C0:876A:130B" becomes "****:****:****:****:****:****:****:****"</remarks> 
         Full,

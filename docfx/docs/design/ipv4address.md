@@ -13,3 +13,4 @@ The decision making to include a redaction type:
 
 ## Notes
 - Subnets aren't supported
+- An address can have a port. `ShowLastOctet` shows the last octet and the port: `192.168.1.1:8080` gives `***.***.*.1:8080`.

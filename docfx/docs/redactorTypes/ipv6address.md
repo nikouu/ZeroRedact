@@ -20,5 +20,5 @@ var fixedLengthRedaction = redactor.RedactIPv6Address(ipv6Address, fixedLengthOp
 
 // returns "****:****:****:****:****:****:****:130B"
 var showLastQuartetOptions = new IPv6AddressRedactorOptions { RedactorType = IPv6AddressRedaction.ShowLastQuartet };
-var showLastQuartetRedaction = redactor.RedactIPv6Address(ipv4Address, showLastQuartetOptions);
+var showLastQuartetRedaction = redactor.RedactIPv6Address(ipv6Address, showLastQuartetOptions);
 ```

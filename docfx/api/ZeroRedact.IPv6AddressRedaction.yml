@@ -83,7 +83,7 @@ items:
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
-  summary: The IPv4 address is redacted with a fixed length.
+  summary: The IPv6 address is redacted with a fixed length.
   remarks: 'Example: "2001:0000:130F:0000:0000:09C0:876A:130B" becomes "********"'
   example: []
   syntax:
@@ -112,7 +112,7 @@ items:
   assemblies:
   - ZeroRedact
   namespace: ZeroRedact
-  summary: The IPv4 address is redacted, preserving symbols.
+  summary: The IPv6 address is redacted, preserving symbols.
   remarks: 'Example: "2001:0000:130F:0000:0000:09C0:876A:130B" becomes "****:****:****:****:****:****:****:****"'
   example: []
   syntax:

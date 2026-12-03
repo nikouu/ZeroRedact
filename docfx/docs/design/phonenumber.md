@@ -29,6 +29,7 @@ With fewer than four digits the type's contract ("show the last four") is unsati
 - [E.164](https://en.wikipedia.org/wiki/E.164) phone number format preferred, but it should be fine without
 - Example formats via [Why You Should Care About Phone Number Formatting In Your CRM (and How to Fix Them)](https://blog.insycle.com/phone-number-formatting-crm)
 - The validation checks for redacting will not care which characters are used as separators, or if there are characters to indicate area code
+- Only the digits 0 to 9 are accepted. A number with letters, with other digits (for example, Arabic-Indic digits) or with most emoji gives a fixed width redaction.
 - Phone number research
 	- [Microsoft - Globalization for telephone number formats](https://learn.microsoft.com/en-us/globalization/locale/telephone-numbers)
 	- [Microsoft - Canonical address format for phone numbers](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc728034(v=ws.10)?redirectedfrom=MSDN)

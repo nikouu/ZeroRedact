@@ -76,7 +76,15 @@ However, any invalid options will throw an exception, whether they are passed to
 
 ## Data validation
 
-ZeroRedact is not a data validation tool. Data is only validated enough to perform successful redactions. For example:
+ZeroRedact is not a data validation tool. It checks the format of the data, so that a partial redaction does not show the wrong part. It does not check that the data is real. For example, `999.999.999.999` has the format of an IPv4 address and gives `***.***.***.***`.
+
+The check is different for each type:
+- IPv4, IPv6 and MAC addresses must have the correct structure. Other text, such as a hostname or an address with extra spaces, gives a fixed width redaction.
+- Phone numbers can have any symbol as a separator, but only the digits 0 to 9.
+- Credit card numbers must have 12 to 19 digits, with only spaces and dashes as separators.
+- Email addresses have a loose check.
+
+For example, with email addresses:
 1. "email@example.com" is valid and will be redacted with the requested redaction type
 1. "emailexample.com" is not a valid email due to no "@" and will be redacted with a fixed width redaction as the "@" symbol is important for redacting
 1. "Call me @ your earliest convenience. Thanks." is not a valid email, but will be redacted with the requested redaction type

@@ -13,3 +13,5 @@ The decision making to include a redaction type:
 
 ## Notes
 - Subnets aren't supported
+- An address can end with an IPv4 address. `ShowLastQuartet` then shows only the last octet: `::ffff:192.168.1.1` gives `::****:***.***.*.1`.
+- An address can have a zone. Each redaction type hides the zone. With `ShowLastQuartet`, `fe80::1%eth0` gives `****::1%****`.

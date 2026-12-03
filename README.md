@@ -54,7 +54,7 @@ var dateResult = redactor.RedactDate(new DateTime(2023, 6, 15), dateOptions);
 
 // returns "###-###-####"
 var phoneNumberOptions = new PhoneNumberRedactorOptions { RedactionCharacter = '#' };
-var phoneNumberResult = redactor.RedactPhoneNumber("212-456-7890");
+var phoneNumberResult = redactor.RedactPhoneNumber("212-456-7890", phoneNumberOptions);
 
 // returns "@@@.@.@.146"
 var ipv4AddressOptions = new IPv4AddressRedactorOptions
