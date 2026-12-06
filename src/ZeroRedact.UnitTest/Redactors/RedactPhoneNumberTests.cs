@@ -1,330 +1,326 @@
-﻿namespace ZeroRedact.UnitTest.Redactors
+﻿using static ZeroRedact.PhoneNumberRedaction;
+
+namespace ZeroRedact.UnitTest.Redactors
 {
     [TestClass]
     public class RedactPhoneNumberTests
     {
-        private static IEnumerable<object[]> All_TestData()
-        {
-            yield return new object[] { "", "" };
-            yield return new object[] { null!, "" };
-            yield return new object[] { "15551hello234567", "********" };
+        private readonly Redactor _redactor = new();
 
-            yield return new object[] { "+15551234567", "************" };
-            yield return new object[] { "+441632960961", "*************" };
-            yield return new object[] { "+8613712345678", "**************" };
+        private static readonly Row<PhoneNumberRedaction>[] Valid =
+        [
+            new("+15551234567")
+            {
+                { All, "************" },
+                { FixedLength, "********" },
+                { Full, "+***********" },
+                { ShowLastFour, "+*******4567" },
+            },
+            new("+441632960961")
+            {
+                { All, "*************" },
+                { FixedLength, "********" },
+                { Full, "+************" },
+                { ShowLastFour, "+********0961" },
+            },
+            new("+8613712345678")
+            {
+                { All, "**************" },
+                { FixedLength, "********" },
+                { Full, "+*************" },
+                { ShowLastFour, "+*********5678" },
+            },
+            new("+1 (555) 123-4567")
+            {
+                { All, "*****************" },
+                { FixedLength, "********" },
+                { Full, "+* (***) ***-****" },
+                { ShowLastFour, "+* (***) ***-4567" },
+            },
+            new("+1 555 123 4567")
+            {
+                { All, "***************" },
+                { FixedLength, "********" },
+                { Full, "+* *** *** ****" },
+                { ShowLastFour, "+* *** *** 4567" },
+            },
+            new("+1-555-123-4567")
+            {
+                { All, "***************" },
+                { FixedLength, "********" },
+                { Full, "+*-***-***-****" },
+                { ShowLastFour, "+*-***-***-4567" },
+            },
+            new("+44 1632 960961")
+            {
+                { All, "***************" },
+                { FixedLength, "********" },
+                { Full, "+** **** ******" },
+                { ShowLastFour, "+** **** **0961" },
+            },
+            new("+44-1632-960961")
+            {
+                { All, "***************" },
+                { FixedLength, "********" },
+                { Full, "+**-****-******" },
+                { ShowLastFour, "+**-****-**0961" },
+            },
+            new("+86 137 1234 5678")
+            {
+                { All, "*****************" },
+                { FixedLength, "********" },
+                { Full, "+** *** **** ****" },
+                { ShowLastFour, "+** *** **** 5678" },
+            },
+            new("+81-3-1234-5678")
+            {
+                { All, "***************" },
+                { FixedLength, "********" },
+                { Full, "+**-*-****-****" },
+                { ShowLastFour, "+**-*-****-5678" },
+            },
+            new("5551234567")
+            {
+                { All, "**********" },
+                { FixedLength, "********" },
+                { Full, "**********" },
+                { ShowLastFour, "******4567" },
+            },
+            new("(555) 123-4567")
+            {
+                { All, "**************" },
+                { FixedLength, "********" },
+                { Full, "(***) ***-****" },
+                { ShowLastFour, "(***) ***-4567" },
+            },
+            new("555-123-4567")
+            {
+                { All, "************" },
+                { FixedLength, "********" },
+                { Full, "***-***-****" },
+                { ShowLastFour, "***-***-4567" },
+            },
+            new("555.123.4567")
+            {
+                { All, "************" },
+                { FixedLength, "********" },
+                { Full, "***.***.****" },
+                { ShowLastFour, "***.***.4567" },
+            },
+            new("555 123 4567")
+            {
+                { All, "************" },
+                { FixedLength, "********" },
+                { Full, "*** *** ****" },
+                { ShowLastFour, "*** *** 4567" },
+            },
+            new("555123456")
+            {
+                { All, "*********" },
+                { FixedLength, "********" },
+                { Full, "*********" },
+                { ShowLastFour, "*****3456" },
+            },
+            new("555 123 456")
+            {
+                { All, "***********" },
+                { FixedLength, "********" },
+                { Full, "*** *** ***" },
+                { ShowLastFour, "*** **3 456" },
+            },
+            new("(555) 123-456")
+            {
+                { All, "*************" },
+                { FixedLength, "********" },
+                { Full, "(***) ***-***" },
+                { ShowLastFour, "(***) **3-456" },
+            },
+            new("555-123-456")
+            {
+                { All, "***********" },
+                { FixedLength, "********" },
+                { Full, "***-***-***" },
+                { ShowLastFour, "***-**3-456" },
+            },
+            new("555.123.456")
+            {
+                { All, "***********" },
+                { FixedLength, "********" },
+                { Full, "***.***.***" },
+                { ShowLastFour, "***.**3.456" },
+            },
+            new("+33 1 23 45 67 89")
+            {
+                { All, "*****************" },
+                { FixedLength, "********" },
+                { Full, "+** * ** ** ** **" },
+                { ShowLastFour, "+** * ** ** 67 89" },
+            },
+            new("+49 30 123456")
+            {
+                { All, "*************" },
+                { FixedLength, "********" },
+                { Full, "+** ** ******" },
+                { ShowLastFour, "+** ** **3456" },
+            },
+            new("+91-9876543210")
+            {
+                { All, "**************" },
+                { FixedLength, "********" },
+                { Full, "+**-**********" },
+                { ShowLastFour, "+**-******3210" },
+            },
+            new("+81-90-1234-5678")
+            {
+                { All, "****************" },
+                { FixedLength, "********" },
+                { Full, "+**-**-****-****" },
+                { ShowLastFour, "+**-**-****-5678" },
+            },
+            new("+61 2 1234 5678")
+            {
+                { All, "***************" },
+                { FixedLength, "********" },
+                { Full, "+** * **** ****" },
+                { ShowLastFour, "+** * **** 5678" },
+            },
+            new("+55 11 91234-5678")
+            {
+                { All, "*****************" },
+                { FixedLength, "********" },
+                { Full, "+** ** *****-****" },
+                { ShowLastFour, "+** ** *****-5678" },
+            },
+            new("+27 21 123 4567")
+            {
+                { All, "***************" },
+                { FixedLength, "********" },
+                { Full, "+** ** *** ****" },
+                { ShowLastFour, "+** ** *** 4567" },
+            },
+            new("+34 612 34 56 78")
+            {
+                { All, "****************" },
+                { FixedLength, "********" },
+                { Full, "+** *** ** ** **" },
+                { ShowLastFour, "+** *** ** 56 78" },
+            },
+            new("+39 06 1234 5678")
+            {
+                { All, "****************" },
+                { FixedLength, "********" },
+                { Full, "+** ** **** ****" },
+                { ShowLastFour, "+** ** **** 5678" },
+            },
+            new("+7 495 123-45-67")
+            {
+                { All, "****************" },
+                { FixedLength, "********" },
+                { Full, "+* *** ***-**-**" },
+                { ShowLastFour, "+* *** ***-45-67" },
+            },
+            new("4111 1111 1111 1111")
+            {
+                { All, "*******************" },
+                { FixedLength, "********" },
+                { Full, "**** **** **** ****" },
+                { ShowLastFour, "**** **** **** 1111" },
+            },
+            new("2023/06/15")
+            {
+                { All, "**********" },
+                { FixedLength, "********" },
+                { Full, "****/**/**" },
+                { ShowLastFour, "****/06/15" },
+            },
+            new("100.100.100.100")
+            {
+                { All, "***************" },
+                { FixedLength, "********" },
+                { Full, "***.***.***.***" },
+                { ShowLastFour, "***.***.**0.100" },
+            },
+            new("911")
+            {
+                { All, "***" },
+                { FixedLength, "********" },
+                { Full, "***" },
+                { ShowLastFour, "***" },
+            },
+            new("12")
+            {
+                { All, "**" },
+                { FixedLength, "********" },
+                { Full, "**" },
+                { ShowLastFour, "**" },
+            },
+            new("1-2")
+            {
+                { All, "***" },
+                { FixedLength, "********" },
+                { Full, "*-*" },
+                { ShowLastFour, "*-*" },
+            },
+            new("5")
+            {
+                { All, "*" },
+                { FixedLength, "********" },
+                { Full, "*" },
+                { ShowLastFour, "*" },
+            },
+            new("1 2 3")
+            {
+                { All, "*****" },
+                { FixedLength, "********" },
+                { Full, "* * *" },
+                { ShowLastFour, "* * *" },
+            },
+            new("(555)")
+            {
+                { All, "*****" },
+                { FixedLength, "********" },
+                { Full, "(***)" },
+                { ShowLastFour, "(***)" },
+            },
+            new("1234")
+            {
+                { All, "****" },
+                { FixedLength, "********" },
+                { Full, "****" },
+                { ShowLastFour, "1234" },
+            },
+            new("12 34")
+            {
+                { All, "*****" },
+                { FixedLength, "********" },
+                { Full, "** **" },
+                { ShowLastFour, "12 34" },
+            },
+        ];
 
-            yield return new object[] { "+1 (555) 123-4567", "*****************" };
-            yield return new object[] { "+1 555 123 4567", "***************" };
-            yield return new object[] { "+1-555-123-4567", "***************" };
-            yield return new object[] { "+44 1632 960961", "***************" };
-            yield return new object[] { "+44-1632-960961", "***************" };
-            yield return new object[] { "+86 137 1234 5678", "*****************" };
-            yield return new object[] { "+81-3-1234-5678", "***************" };
+        private static readonly string[] Invalid =
+        [
+            "15551hello234567",
+            "email@example.com",
+            "2001:0db8:85a3:0000:0000:8a2e:0370:7334",
+            "00:1A:2B:FF:FE:3C:4D:5E",
+            "abc123 !@#",
+            "\u0660\u0662\u0661 \u0665\u0665\u0665 \u0661\u0662\u0663\u0664",
+            "\U0001D7CE\U0001D7D0\U0001D7CF \U0001D7D3\U0001D7D3\U0001D7D3 \U0001D7CF\U0001D7D0\U0001D7D1\U0001D7D2",
+            "\u24EA\u2461\u2460 \u2464\u2464\u2464 \u2460\u2461\u2462\u2463",
+        ];
 
-            yield return new object[] { "5551234567", "**********" };
-            yield return new object[] { "(555) 123-4567", "**************" };
-            yield return new object[] { "555-123-4567", "************" };
-            yield return new object[] { "555.123.4567", "************" };
-            yield return new object[] { "555 123 4567", "************" };
-            yield return new object[] { "555123456", "*********" };
-            yield return new object[] { "555 123 456", "***********" };
-            yield return new object[] { "(555) 123-456", "*************" };
-            yield return new object[] { "555-123-456", "***********" };
-            yield return new object[] { "555.123.456", "***********" };
-
-            yield return new object[] { "+33 1 23 45 67 89", "*****************" };
-            yield return new object[] { "+49 30 123456", "*************" };
-            yield return new object[] { "+91-9876543210", "**************" };
-            yield return new object[] { "+81-90-1234-5678", "****************" };
-            yield return new object[] { "+61 2 1234 5678", "***************" };
-            yield return new object[] { "+55 11 91234-5678", "*****************" };
-            yield return new object[] { "+27 21 123 4567", "***************" };
-            yield return new object[] { "+34 612 34 56 78", "****************" };
-            yield return new object[] { "+39 06 1234 5678", "****************" };
-            yield return new object[] { "+7 495 123-45-67", "****************" };
-
-            yield return new object[] { "4111 1111 1111 1111", "*******************" };
-            yield return new object[] { "2023/06/15", "**********" };
-            yield return new object[] { "email@example.com", "********" };
-            yield return new object[] { "100.100.100.100", "***************" };
-            yield return new object[] { "2001:0db8:85a3:0000:0000:8a2e:0370:7334", "********" };
-            yield return new object[] { "00:1A:2B:FF:FE:3C:4D:5E", "********" };
-            yield return new object[] { "abc123 !@#", "********" };
-        }
-
-        private static IEnumerable<object[]> FixedLength_TestData()
-        {
-            yield return new object[] { "", "" };
-            yield return new object[] { null!, "" };
-            yield return new object[] { "15551hello234567", "********" };
-
-            yield return new object[] { "+15551234567", "********" };
-            yield return new object[] { "+441632960961", "********" };
-            yield return new object[] { "+8613712345678", "********" };
-
-            yield return new object[] { "+1 (555) 123-4567", "********" };
-            yield return new object[] { "+1 555 123 4567", "********" };
-            yield return new object[] { "+1-555-123-4567", "********" };
-            yield return new object[] { "+44 1632 960961", "********" };
-            yield return new object[] { "+44-1632-960961", "********" };
-            yield return new object[] { "+86 137 1234 5678", "********" };
-            yield return new object[] { "+81-3-1234-5678", "********" };
-
-            yield return new object[] { "5551234567", "********" };
-            yield return new object[] { "(555) 123-4567", "********" };
-            yield return new object[] { "555-123-4567", "********" };
-            yield return new object[] { "555.123.4567", "********" };
-            yield return new object[] { "555 123 4567", "********" };
-            yield return new object[] { "555123456", "********" };
-            yield return new object[] { "555 123 456", "********" };
-            yield return new object[] { "(555) 123-456", "********" };
-            yield return new object[] { "555-123-456", "********" };
-            yield return new object[] { "555.123.456", "********" };
-
-            yield return new object[] { "+33 1 23 45 67 89", "********" };
-            yield return new object[] { "+49 30 123456", "********" };
-            yield return new object[] { "+91-9876543210", "********" };
-            yield return new object[] { "+81-90-1234-5678", "********" };
-            yield return new object[] { "+61 2 1234 5678", "********" };
-            yield return new object[] { "+55 11 91234-5678", "********" };
-            yield return new object[] { "+27 21 123 4567", "********" };
-            yield return new object[] { "+34 612 34 56 78", "********" };
-            yield return new object[] { "+39 06 1234 5678", "********" };
-            yield return new object[] { "+7 495 123-45-67", "********" };
-
-            yield return new object[] { "4111 1111 1111 1111", "********" };
-            yield return new object[] { "2023/06/15", "********" };
-            yield return new object[] { "email@example.com", "********" };
-            yield return new object[] { "100.100.100.100", "********" };
-            yield return new object[] { "2001:0db8:85a3:0000:0000:8a2e:0370:7334", "********" };
-            yield return new object[] { "00:1A:2B:FF:FE:3C:4D:5E", "********" };
-            yield return new object[] { "abc123 !@#", "********" };
-        }
-
-        private static IEnumerable<object[]> Full_TestData()
-        {
-            yield return new object[] { "", "" };
-            yield return new object[] { null!, "" };
-            yield return new object[] { "15551hello234567", "********" };
-
-            yield return new object[] { "+15551234567", "+***********" };
-            yield return new object[] { "+441632960961", "+************" };
-            yield return new object[] { "+8613712345678", "+*************" };
-
-            yield return new object[] { "+1 (555) 123-4567", "+* (***) ***-****" };
-            yield return new object[] { "+1 555 123 4567", "+* *** *** ****" };
-            yield return new object[] { "+1-555-123-4567", "+*-***-***-****" };
-            yield return new object[] { "+44 1632 960961", "+** **** ******" };
-            yield return new object[] { "+44-1632-960961", "+**-****-******" };
-            yield return new object[] { "+86 137 1234 5678", "+** *** **** ****" };
-            yield return new object[] { "+81-3-1234-5678", "+**-*-****-****" };
-
-            yield return new object[] { "5551234567", "**********" };
-            yield return new object[] { "(555) 123-4567", "(***) ***-****" };
-            yield return new object[] { "555-123-4567", "***-***-****" };
-            yield return new object[] { "555.123.4567", "***.***.****" };
-            yield return new object[] { "555 123 4567", "*** *** ****" };
-            yield return new object[] { "555123456", "*********" };
-            yield return new object[] { "555 123 456", "*** *** ***" };
-            yield return new object[] { "(555) 123-456", "(***) ***-***" };
-            yield return new object[] { "555-123-456", "***-***-***" };
-            yield return new object[] { "555.123.456", "***.***.***" };
-
-            yield return new object[] { "+33 1 23 45 67 89", "+** * ** ** ** **" };
-            yield return new object[] { "+49 30 123456", "+** ** ******" };
-            yield return new object[] { "+91-9876543210", "+**-**********" };
-            yield return new object[] { "+81-90-1234-5678", "+**-**-****-****" };
-            yield return new object[] { "+61 2 1234 5678", "+** * **** ****" };
-            yield return new object[] { "+55 11 91234-5678", "+** ** *****-****" };
-            yield return new object[] { "+27 21 123 4567", "+** ** *** ****" };
-            yield return new object[] { "+34 612 34 56 78", "+** *** ** ** **" };
-            yield return new object[] { "+39 06 1234 5678", "+** ** **** ****" };
-            yield return new object[] { "+7 495 123-45-67", "+* *** ***-**-**" };
-            yield return new object[] { "\u0660\u0662\u0661 \u0665\u0665\u0665 \u0661\u0662\u0663\u0664", "********" };
-            yield return new object[] { "\U0001D7CE\U0001D7D0\U0001D7CF \U0001D7D3\U0001D7D3\U0001D7D3 \U0001D7CF\U0001D7D0\U0001D7D1\U0001D7D2", "********" };
-            yield return new object[] { "\u24EA\u2461\u2460 \u2464\u2464\u2464 \u2460\u2461\u2462\u2463", "********" };
-
-            yield return new object[] { "4111 1111 1111 1111", "**** **** **** ****" };
-            yield return new object[] { "2023/06/15", "****/**/**" };
-            yield return new object[] { "email@example.com", "********" };
-            yield return new object[] { "100.100.100.100", "***.***.***.***" };
-            yield return new object[] { "2001:0db8:85a3:0000:0000:8a2e:0370:7334", "********" };
-            yield return new object[] { "00:1A:2B:FF:FE:3C:4D:5E", "********" };
-            yield return new object[] { "abc123 !@#", "********" };
-        }
-
-        private static IEnumerable<object[]> ShowLastFour_TestData()
-        {
-            yield return new object[] { "", "" };
-            yield return new object[] { null!, "" };
-            yield return new object[] { "15551hello234567", "********" };
-
-            yield return new object[] { "911", "***" };
-            yield return new object[] { "12", "**" };
-            yield return new object[] { "1-2", "*-*" };
-            yield return new object[] { "5", "*" };
-
-            yield return new object[] { "1 2 3", "* * *" };
-            yield return new object[] { "(555)", "(***)" };
-            yield return new object[] { "1234", "1234" };
-            yield return new object[] { "12 34", "12 34" };
-
-            yield return new object[] { "+15551234567", "+*******4567" };
-            yield return new object[] { "+441632960961", "+********0961" };
-            yield return new object[] { "+8613712345678", "+*********5678" };
-
-            yield return new object[] { "+1 (555) 123-4567", "+* (***) ***-4567" };
-            yield return new object[] { "+1 555 123 4567", "+* *** *** 4567" };
-            yield return new object[] { "+1-555-123-4567", "+*-***-***-4567" };
-            yield return new object[] { "+44 1632 960961", "+** **** **0961" };
-            yield return new object[] { "+44-1632-960961", "+**-****-**0961" };
-            yield return new object[] { "+86 137 1234 5678", "+** *** **** 5678" };
-            yield return new object[] { "+81-3-1234-5678", "+**-*-****-5678" };
-
-            yield return new object[] { "5551234567", "******4567" };
-            yield return new object[] { "(555) 123-4567", "(***) ***-4567" };
-            yield return new object[] { "555-123-4567", "***-***-4567" };
-            yield return new object[] { "555.123.4567", "***.***.4567" };
-            yield return new object[] { "555 123 4567", "*** *** 4567" };
-            yield return new object[] { "555123456", "*****3456" };
-            yield return new object[] { "555 123 456", "*** **3 456" };
-            yield return new object[] { "(555) 123-456", "(***) **3-456" };
-            yield return new object[] { "555-123-456", "***-**3-456" };
-            yield return new object[] { "555.123.456", "***.**3.456" };
-
-            yield return new object[] { "+33 1 23 45 67 89", "+** * ** ** 67 89" };
-            yield return new object[] { "+49 30 123456", "+** ** **3456" };
-            yield return new object[] { "+91-9876543210", "+**-******3210" };
-            yield return new object[] { "+81-90-1234-5678", "+**-**-****-5678" };
-            yield return new object[] { "+61 2 1234 5678", "+** * **** 5678" };
-            yield return new object[] { "+55 11 91234-5678", "+** ** *****-5678" };
-            yield return new object[] { "+27 21 123 4567", "+** ** *** 4567" };
-            yield return new object[] { "+34 612 34 56 78", "+** *** ** 56 78" };
-            yield return new object[] { "+39 06 1234 5678", "+** ** **** 5678" };
-            yield return new object[] { "+7 495 123-45-67", "+* *** ***-45-67" };
-            yield return new object[] { "\u0660\u0662\u0661 \u0665\u0665\u0665 \u0661\u0662\u0663\u0664", "********" };
-            yield return new object[] { "\U0001D7CE\U0001D7D0\U0001D7CF \U0001D7D3\U0001D7D3\U0001D7D3 \U0001D7CF\U0001D7D0\U0001D7D1\U0001D7D2", "********" };
-            yield return new object[] { "\u24EA\u2461\u2460 \u2464\u2464\u2464 \u2460\u2461\u2462\u2463", "********" };
-
-            yield return new object[] { "4111 1111 1111 1111", "**** **** **** 1111" };
-            yield return new object[] { "2023/06/15", "****/06/15" };
-            yield return new object[] { "email@example.com", "********" };
-            yield return new object[] { "100.100.100.100", "***.***.**0.100" };
-            yield return new object[] { "2001:0db8:85a3:0000:0000:8a2e:0370:7334", "********" };
-            yield return new object[] { "00:1A:2B:FF:FE:3C:4D:5E", "********" };
-            yield return new object[] { "abc123 !@#", "********" };
-        }
-
-        [TestMethod]
-        [DynamicData(nameof(All_TestData))]
-        public void RedactPhoneNumber_All_ShouldReturnRedactedPhoneNumber_String(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            string result = redactor.RedactPhoneNumber(input, new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.All });
-
-            // Assert
-            Assert.AreEqual(expected, result);
-        }
-
-        [TestMethod]
-        [DynamicData(nameof(All_TestData))]
-        public void RedactPhoneNumber_All_ShouldReturnRedactedPhoneNumber_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactPhoneNumber(input.AsSpan(), new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.All });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData))]
-        public void RedactPhoneNumber_FixedLength_ShouldReturnRedactedPhoneNumber_String(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            string result = redactor.RedactPhoneNumber(input, new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.FixedLength });
-
-            // Assert
-            Assert.AreEqual(expected, result);
-        }
-
-        [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData))]
-        public void RedactPhoneNumber_FixedLength_ShouldReturnRedactedPhoneNumber_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactPhoneNumber(input.AsSpan(), new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.FixedLength });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
-        [DynamicData(nameof(Full_TestData))]
-        public void RedactPhoneNumber_Full_ShouldReturnRedactedPhoneNumber_String(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            string result = redactor.RedactPhoneNumber(input, new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.Full });
-
-            // Assert
-            Assert.AreEqual(expected, result);
-        }
-
-        [TestMethod]
-        [DynamicData(nameof(Full_TestData))]
-        public void RedactPhoneNumber_Full_ShouldReturnRedactedPhoneNumber_ReadOnlySpan(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            var result = redactor.RedactPhoneNumber(input.AsSpan(), new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.Full });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
-        }
-
-        [TestMethod]
-        [DynamicData(nameof(ShowLastFour_TestData))]
-        public void RedactPhoneNumber_ShowLastFour_ShouldReturnRedactedPhoneNumber_String(string input, string expected)
-        {
-            // Arrange
-            var redactor = new Redactor();
-
-            // Act
-            string result = redactor.RedactPhoneNumber(input, new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.ShowLastFour });
-
-            // Assert
-            Assert.AreEqual(expected, result);
-        }
+        public static IEnumerable<(PhoneNumberRedaction, string?, string)> Cases()
+            => RedactionCases.Build(Valid, Invalid);
 
         [TestMethod]
-        [DynamicData(nameof(ShowLastFour_TestData))]
-        public void RedactPhoneNumber_ShowLastFour_ShouldReturnRedactedPhoneNumber_ReadOnlySpan(string input, string expected)
+        [DynamicData(nameof(Cases))]
+        public void RedactPhoneNumber_ShouldReturnExpected(PhoneNumberRedaction mode, string? input, string expected)
         {
-            // Arrange
-            var redactor = new Redactor();
+            var options = new PhoneNumberRedactorOptions { RedactorType = mode };
 
-            // Act
-            var result = redactor.RedactPhoneNumber(input.AsSpan(), new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.ShowLastFour });
-
-            // Assert
-            Assert.AreEqual(expected, result.ToString());
+            Assert.AreEqual(expected, _redactor.RedactPhoneNumber(input!, options));
+            Assert.AreEqual(expected, _redactor.RedactPhoneNumber(input.AsSpan(), options).ToString());
         }
     }
 }
