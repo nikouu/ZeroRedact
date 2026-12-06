@@ -5,22 +5,22 @@ namespace ZeroRedact.UnitTest.Validators
     [TestClass]
     public class EmailAddressValidatorTests
     {
-        public static IEnumerable<object[]> ValidEmailAddresses()
-        {
-            yield return new object[] { "test@example.com" };
-            yield return new object[] { "user.name+tag+sorting@example.com" };
-            yield return new object[] { "x@example.com" };
-            yield return new object[] { "example-indeed@strange-example.com" };
-        }
+        public static string[] ValidEmailAddresses =>
+        [
+            "test@example.com",
+            "user.name+tag+sorting@example.com",
+            "x@example.com",
+            "example-indeed@strange-example.com",
+        ];
 
-        public static IEnumerable<object[]> InvalidEmailAddresses()
-        {
-            yield return new object[] { "plainaddress" };
-            yield return new object[] { "@missingusername.com" };
-            yield return new object[] { "username@com" };
-            yield return new object[] { "username@" };
-            yield return new object[] { "username@." };
-        }
+        public static string[] InvalidEmailAddresses =>
+        [
+            "plainaddress",
+            "@missingusername.com",
+            "username@com",
+            "username@",
+            "username@.",
+        ];
 
         [TestMethod]
         [DynamicData(nameof(ValidEmailAddresses))]
