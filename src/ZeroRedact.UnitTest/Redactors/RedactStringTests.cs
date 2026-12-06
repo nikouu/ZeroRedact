@@ -128,10 +128,12 @@ namespace ZeroRedact.UnitTest.Redactors
         [DynamicData(nameof(Cases))]
         public void RedactString_ShouldReturnExpected(StringRedaction mode, string? input, string expected)
         {
+            var original = RedactionCases.Copy(input);
             var options = new StringRedactorOptions { RedactorType = mode };
 
             Assert.AreEqual(expected, _redactor.RedactString(input!, options));
             Assert.AreEqual(expected, _redactor.RedactString(input.AsSpan(), options).ToString());
+            Assert.AreEqual(original, input);
         }
     }
 }

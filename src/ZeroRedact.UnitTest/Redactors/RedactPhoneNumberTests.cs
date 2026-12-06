@@ -317,10 +317,12 @@ namespace ZeroRedact.UnitTest.Redactors
         [DynamicData(nameof(Cases))]
         public void RedactPhoneNumber_ShouldReturnExpected(PhoneNumberRedaction mode, string? input, string expected)
         {
+            var original = RedactionCases.Copy(input);
             var options = new PhoneNumberRedactorOptions { RedactorType = mode };
 
             Assert.AreEqual(expected, _redactor.RedactPhoneNumber(input!, options));
             Assert.AreEqual(expected, _redactor.RedactPhoneNumber(input.AsSpan(), options).ToString());
+            Assert.AreEqual(original, input);
         }
     }
 }

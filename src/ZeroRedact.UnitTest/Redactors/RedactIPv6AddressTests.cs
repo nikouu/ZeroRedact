@@ -101,10 +101,12 @@ namespace ZeroRedact.UnitTest.Redactors
         [DynamicData(nameof(Cases))]
         public void RedactIPv6Address_ShouldReturnExpected(IPv6AddressRedaction mode, string? input, string expected)
         {
+            var original = RedactionCases.Copy(input);
             var options = new IPv6AddressRedactorOptions { RedactorType = mode };
 
             Assert.AreEqual(expected, _redactor.RedactIPv6Address(input!, options));
             Assert.AreEqual(expected, _redactor.RedactIPv6Address(input.AsSpan(), options).ToString());
+            Assert.AreEqual(original, input);
         }
     }
 }

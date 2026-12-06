@@ -345,10 +345,12 @@ namespace ZeroRedact.UnitTest.Redactors
         [DynamicData(nameof(Cases))]
         public void RedactEmailAddress_ShouldReturnExpected(EmailAddressRedaction mode, string? input, string expected)
         {
+            var original = RedactionCases.Copy(input);
             var options = new EmailAddressRedactorOptions { RedactorType = mode };
 
             Assert.AreEqual(expected, _redactor.RedactEmailAddress(input!, options));
             Assert.AreEqual(expected, _redactor.RedactEmailAddress(input.AsSpan(), options).ToString());
+            Assert.AreEqual(original, input);
         }
     }
 }

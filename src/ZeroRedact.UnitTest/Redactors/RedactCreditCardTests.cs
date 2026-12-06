@@ -135,10 +135,12 @@ namespace ZeroRedact.UnitTest.Redactors
         [DynamicData(nameof(Cases))]
         public void RedactCreditCard_ShouldReturnExpected(CreditCardRedaction mode, string? input, string expected)
         {
+            var original = RedactionCases.Copy(input);
             var options = new CreditCardRedactorOptions { RedactorType = mode };
 
             Assert.AreEqual(expected, _redactor.RedactCreditCard(input!, options));
             Assert.AreEqual(expected, _redactor.RedactCreditCard(input.AsSpan(), options).ToString());
+            Assert.AreEqual(original, input);
         }
     }
 }

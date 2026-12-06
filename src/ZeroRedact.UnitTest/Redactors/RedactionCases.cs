@@ -9,6 +9,12 @@
 
     public static class RedactionCases
     {
+        // A separate copy of the input, to check that redaction does not write into the input string.
+        // https://stackoverflow.com/a/10779478
+        // https://x.com/dotMorten/status/1848485810556879026
+        public static string? Copy(string? input)
+            => input is null ? null : new string(input.AsSpan());
+
         // Each mode is tested with each input. Empty input gives "", invalid input gives the fixed-length redaction.
         public static IEnumerable<(TMode Mode, string? Input, string Expected)> Build<TMode>(Row<TMode>[] valid, string[] invalid)
             where TMode : struct, Enum

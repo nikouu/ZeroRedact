@@ -61,10 +61,12 @@ namespace ZeroRedact.UnitTest.Redactors
         [DynamicData(nameof(Cases))]
         public void RedactMACAddress_ShouldReturnExpected(MACAddressRedaction mode, string? input, string expected)
         {
+            var original = RedactionCases.Copy(input);
             var options = new MACAddressRedactorOptions { RedactorType = mode };
 
             Assert.AreEqual(expected, _redactor.RedactMACAddress(input!, options));
             Assert.AreEqual(expected, _redactor.RedactMACAddress(input.AsSpan(), options).ToString());
+            Assert.AreEqual(original, input);
         }
     }
 }
