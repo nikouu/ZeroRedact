@@ -149,7 +149,6 @@
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void StringRedactorOptions_ShouldThrowException_WhenFixedLengthSizeIsZero()
         {
             // Arrange
@@ -162,14 +161,11 @@
                 }
             };
 
-            // Act
-            var redactor = new Redactor(options);
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new Redactor(options));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void StringRedactorOptions_ShouldThrowException_WhenFixedLengthSizeIsNegative()
         {
             // Arrange
@@ -182,23 +178,18 @@
                 }
             };
 
-            // Act
-            var redactor = new Redactor(options);
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new Redactor(options));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void StringRedactorOptions_WhenMethodFixedLengthSizeIsNegative_ShouldThrowException()
         {
             // Arrange
             var redactor = new Redactor();
 
-            // Act
-            redactor.RedactString("Hello, World!", new StringRedactorOptions { RedactorType = StringRedaction.FixedLength, FixedLengthSize = -1 });
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => redactor.RedactString("Hello, World!", new StringRedactorOptions { RedactorType = StringRedaction.FixedLength, FixedLengthSize = -1 }));
         }
 
         [TestMethod]

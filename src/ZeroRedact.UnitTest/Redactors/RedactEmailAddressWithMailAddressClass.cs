@@ -198,7 +198,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactEmailAddress_All_ShouldReturnRedactedEmailAddress_MailAddress(string input, string expected)
         {
             // Arrange
@@ -212,7 +212,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactEmailAddress_FixedLength_ShouldReturnRedactedEmailAddress_MailAddress(string input, string expected)
         {
             // Arrange
@@ -226,7 +226,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactEmailAddress_Full_ShouldReturnRedactedEmailAddress_MailAddress(string input, string expected)
         {
             // Arrange
@@ -240,7 +240,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactEmailAddress_DefaultFull_ShouldReturnRedactedEmailAddress_MailAddress(string input, string expected)
         {
             // Arrange
@@ -254,7 +254,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(Username_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Username_TestData))]
         public void RedactEmailAddress_Username_ShouldReturnRedactedEmailAddress_MailAddress(string input, string expected)
         {
             // Arrange
@@ -268,7 +268,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(HalfUsername_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(HalfUsername_TestData))]
         public void RedactEmailAddress_HalfUsername_ShouldReturnRedactedEmailAddress_MailAddress(string input, string expected)
         {
             // Arrange
@@ -282,7 +282,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(Middle_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Middle_TestData))]
         public void RedactEmailAddress_Middle_ShouldReturnRedactedEmailAddress_MailAddress(string input, string expected)
         {
             // Arrange
@@ -296,7 +296,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(MostUsername_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(MostUsername_TestData))]
         public void RedactEmailAddress_MostUsername_ShouldReturnRedactedEmailAddress_MailAddress(string input, string expected)
         {
             // Arrange
@@ -310,7 +310,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowFirstCharacters_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowFirstCharacters_TestData))]
         public void RedactEmailAddress_ShowFirstCharacters_ShouldReturnRedactedEmailAddress_MailAddress(string input, string expected)
         {
             // Arrange

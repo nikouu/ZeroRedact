@@ -36,7 +36,7 @@ namespace ZeroRedact.UnitTest.Validators
         }
 
         [TestMethod]
-        [DynamicData(nameof(ValidIPv4Addresses), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ValidIPv4Addresses))]
         public void IsValidForRedaction_ShouldReturnTrue_ForValidIPv4Addresses(string input)
         {
             bool result = IPv4Validator.IsValidForRedaction(input.AsSpan());
@@ -44,7 +44,7 @@ namespace ZeroRedact.UnitTest.Validators
         }
 
         [TestMethod]
-        [DynamicData(nameof(InvalidIPv4Addresses), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(InvalidIPv4Addresses))]
         public void IsValidForRedaction_ShouldReturnFalse_ForInvalidIPv4Addresses(string input)
         {
             bool result = IPv4Validator.IsValidForRedaction(input.AsSpan());

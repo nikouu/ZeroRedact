@@ -97,7 +97,7 @@
 
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactIpv6_All_ShouldReturnRedactedRedactIPv6_String(string input, string expected)
         {
             // Arrange
@@ -111,7 +111,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactIpv6_All_ShouldReturnRedactedRedactIPv6_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -125,7 +125,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactIpv6_FixedLength_ShouldReturnRedactedRedactIPv6_String(string input, string expected)
         {
             // Arrange
@@ -139,7 +139,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactIpv6_FixedLength_ShouldReturnRedactedRedactIPv6_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -153,7 +153,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactIpv6_Full_ShouldReturnRedactedRedactIPv6_String(string input, string expected)
         {
             // Arrange
@@ -167,7 +167,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactIpv6_Full_ShouldReturnRedactedRedactIPv6_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -181,7 +181,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowLastQuartet_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowLastQuartet_TestData))]
         public void RedactIpv6_ShowLastQuartet_ShouldReturnRedactedRedactIPv6_String(string input, string expected)
         {
             // Arrange
@@ -195,7 +195,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowLastQuartet_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowLastQuartet_TestData))]
         public void RedactIpv6_ShowLastQuartet_ShouldReturnRedactedRedactIPv6_ReadOnlySpan(string input, string expected)
         {
             // Arrange

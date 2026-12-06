@@ -52,7 +52,7 @@ namespace ZeroRedact.UnitTest.Validators
         }
 
         [TestMethod]
-        [DynamicData(nameof(ValidIPv6Addresses), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ValidIPv6Addresses))]
         public void IsValidForRedaction_ShouldReturnTrue_ForValidIPv6Addresses(string input)
         {
             bool result = IPv6Validator.IsValidForRedaction(input.AsSpan());
@@ -60,7 +60,7 @@ namespace ZeroRedact.UnitTest.Validators
         }
 
         [TestMethod]
-        [DynamicData(nameof(InvalidIPv6Addresses), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(InvalidIPv6Addresses))]
         public void IsValidForRedaction_ShouldReturnFalse_ForInvalidIPv6Addresses(string input)
         {
             bool result = IPv6Validator.IsValidForRedaction(input.AsSpan());

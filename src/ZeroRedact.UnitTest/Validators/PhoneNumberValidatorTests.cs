@@ -27,7 +27,7 @@ namespace ZeroRedact.UnitTest.Validators
         }
 
         [TestMethod]
-        [DynamicData(nameof(ValidPhoneNumbers), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ValidPhoneNumbers))]
         public void IsValidForRedaction_ShouldReturnTrue_ForValidPhoneNumbers(string input)
         {
             bool result = PhoneNumberValidator.IsValidForRedaction(input.AsSpan());
@@ -35,7 +35,7 @@ namespace ZeroRedact.UnitTest.Validators
         }
 
         [TestMethod]
-        [DynamicData(nameof(InvalidPhoneNumbers), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(InvalidPhoneNumbers))]
         public void IsValidForRedaction_ShouldReturnFalse_ForInvalidPhoneNumbers(string input)
         {
             bool result = PhoneNumberValidator.IsValidForRedaction(input.AsSpan());

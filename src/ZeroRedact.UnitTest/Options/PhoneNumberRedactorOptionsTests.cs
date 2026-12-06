@@ -149,7 +149,6 @@
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void PhoneNumberRedactorOptions_WhenFixedLengthSizeIsZero_ShouldThrowException()
         {
             // Arrange
@@ -162,14 +161,11 @@
                 }
             };
 
-            // Act
-            var redactor = new Redactor(options);
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new Redactor(options));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void PhoneNumberRedactorOptions_WhenFixedLengthSizeIsNegative_ShouldThrowException()
         {
             // Arrange
@@ -182,23 +178,18 @@
                 }
             };
 
-            // Act
-            var redactor = new Redactor(options);
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new Redactor(options));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void PhoneNumberRedactorOptions_WhenMethodFixedLengthSizeIsNegative_ShouldThrowException()
         {
             // Arrange
             var redactor = new Redactor();
 
-            // Act
-            redactor.RedactPhoneNumber("123-456-7890", new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.FixedLength, FixedLengthSize = -1 });
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => redactor.RedactPhoneNumber("123-456-7890", new PhoneNumberRedactorOptions { RedactorType = PhoneNumberRedaction.FixedLength, FixedLengthSize = -1 }));
         }
 
         [TestMethod]

@@ -129,7 +129,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactString_AllRedaction_ShouldReturnRedactedString_String(string input, string expected)
         {
             // Act
@@ -140,7 +140,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactString_AllRedaction_ShouldReturnRedactedString_ReadOnlySpan(string input, string expected)
         {
             // Act
@@ -151,7 +151,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactString_FixedLength_ShouldReturnRedactedString_String(string input, string expected)
         {
             // Act
@@ -162,7 +162,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactString_FixedLength_ShouldReturnRedactedString_ReadOnlySpan(string input, string expected)
         {
             // Act
@@ -173,7 +173,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(FirstHalf_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FirstHalf_TestData))]
         public void RedactString_FirstHalf_ShouldReturnRedactedString_String(string input, string expected)
         {
             // Act
@@ -184,7 +184,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(FirstHalf_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FirstHalf_TestData))]
         public void RedactString_FirstHalf_ShouldReturnRedactedString_ReadOnlySpan(string input, string expected)
         {
             // Act
@@ -195,7 +195,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(SecondHalf_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(SecondHalf_TestData))]
         public void RedactString_SecondHalf_ShouldReturnRedactedString_String(string input, string expected)
         {
             // Act
@@ -206,7 +206,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(SecondHalf_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(SecondHalf_TestData))]
         public void RedactString_SecondHalf_ShouldReturnRedactedString_ReadOnlySpan(string input, string expected)
         {
             // Act
@@ -217,7 +217,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(IgnoreSymbols_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(IgnoreSymbols_TestData))]
         public void RedactString_IgnoreSymbols_ShouldReturnCorrectString_String(string input, string expected)
         {
             // Act
@@ -228,7 +228,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(IgnoreSymbols_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(IgnoreSymbols_TestData))]
         public void RedactString_IgnoreSymbols_ShouldReturnCorrectString_ReadOnlySpan(string input, string expected)
         {
             // Act
@@ -239,7 +239,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowFirstAndLast_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowFirstAndLast_TestData))]
         public void RedactString_ShowFirstAndLast_ShouldReturnCorrectString_String(string input, string expected)
         {
             // Act
@@ -250,7 +250,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowFirstAndLast_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowFirstAndLast_TestData))]
         public void RedactString_ShowFirstAndLast_ShouldReturnCorrectString_ReadOnlySpan(string input, string expected)
         {
             // Act

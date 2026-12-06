@@ -23,7 +23,7 @@ namespace ZeroRedact.UnitTest.Validators
         }
 
         [TestMethod]
-        [DynamicData(nameof(ValidEmailAddresses), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ValidEmailAddresses))]
         public void IsValidForRedaction_ShouldReturnTrue_ForValidEmailAddresses(string input)
         {
             bool result = EmailAddressValidator.IsValidForRedaction(input.AsSpan());
@@ -31,7 +31,7 @@ namespace ZeroRedact.UnitTest.Validators
         }
 
         [TestMethod]
-        [DynamicData(nameof(InvalidEmailAddresses), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(InvalidEmailAddresses))]
         public void IsValidForRedaction_ShouldReturnFalse_ForInvalidEmailAddresses(string input)
         {
             bool result = EmailAddressValidator.IsValidForRedaction(input.AsSpan());

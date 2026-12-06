@@ -149,7 +149,6 @@
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void IPv4AddressRedactorOptions_WhenFixedLengthSizeIsZero_ShouldThrowException()
         {
             // Arrange
@@ -162,14 +161,11 @@
                 }
             };
 
-            // Act
-            var redactor = new Redactor(options);
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new Redactor(options));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void IPv4AddressRedactorOptions_WhenFixedLengthSizeIsNegative_ShouldThrowException()
         {
             // Arrange
@@ -182,23 +178,18 @@
                 }
             };
 
-            // Act
-            var redactor = new Redactor(options);
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new Redactor(options));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void IPv4AddressRedactorOptions_WhenMethodFixedLengthSizeIsNegative_ShouldThrowException()
         {
             // Arrange
             var redactor = new Redactor();
 
-            // Act
-            redactor.RedactIPv4Address("192.168.1.1", new IPv4AddressRedactorOptions { RedactorType = IPv4AddressRedaction.FixedLength, FixedLengthSize = -1 });
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => redactor.RedactIPv4Address("192.168.1.1", new IPv4AddressRedactorOptions { RedactorType = IPv4AddressRedaction.FixedLength, FixedLengthSize = -1 }));
         }
 
         [TestMethod]

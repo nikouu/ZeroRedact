@@ -149,7 +149,6 @@
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void MACAddressRedactorOptions_WhenFixedLengthSizeIsZero_ShouldThrowException()
         {
             // Arrange
@@ -162,14 +161,11 @@
                 }
             };
 
-            // Act
-            var redactor = new Redactor(options);
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new Redactor(options));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void MACAddressRedactorOptions_WhenFixedLengthSizeIsNegative_ShouldThrowException()
         {
             // Arrange
@@ -182,23 +178,18 @@
                 }
             };
 
-            // Act
-            var redactor = new Redactor(options);
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new Redactor(options));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void MACAddressRedactorOptions_WhenMethodFixedLengthSizeIsNegative_ShouldThrowException()
         {
             // Arrange
             var redactor = new Redactor();
 
-            // Act
-            redactor.RedactMACAddress("00:1A:2B:3C:4D:5E", new MACAddressRedactorOptions { RedactorType = MACAddressRedaction.FixedLength, FixedLengthSize = -1 });
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => redactor.RedactMACAddress("00:1A:2B:3C:4D:5E", new MACAddressRedactorOptions { RedactorType = MACAddressRedaction.FixedLength, FixedLengthSize = -1 }));
         }
 
         [TestMethod]

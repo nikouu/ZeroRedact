@@ -76,7 +76,6 @@
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RedactorOptions_WhenFixedLengthSizeIsZero_ShouldThrowException()
         {
             // Arrange
@@ -85,15 +84,15 @@
                 FixedLengthSize = 0
             };
 
-            // Act
-            var Redactor = new Redactor(options);
-            var redactedString = Redactor.RedactString("test");
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
+            {
+                var Redactor = new Redactor(options);
+                var redactedString = Redactor.RedactString("test");
+            });
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RedactorOptions_WhenFixedLengthSizeIsNegative_ShouldThrowException()
         {
             // Arrange
@@ -102,11 +101,12 @@
                 FixedLengthSize = -1
             };
 
-            // Act
-            var Redactor = new Redactor(options);
-            var redactedString = Redactor.RedactString("test");
-
-            // Assert is handled by ExpectedException
+            // Act and assert
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
+            {
+                var Redactor = new Redactor(options);
+                var redactedString = Redactor.RedactString("test");
+            });
         }
     }
 }

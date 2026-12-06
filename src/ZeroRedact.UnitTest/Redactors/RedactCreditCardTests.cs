@@ -149,7 +149,7 @@
 
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactCreditCard_All_ShouldReturnRedactedCreditCard_String(string input, string expected)
         {
             // Arrange
@@ -163,7 +163,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactCreditCard_All_ShouldReturnRedactedCreditCard_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -177,7 +177,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactCreditCard_FixedLength_ShouldReturnRedactedCreditCard_String(string input, string expected)
         {
             // Arrange
@@ -191,7 +191,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactCreditCard_FixedLength_ShouldReturnRedactedCreditCard_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -205,7 +205,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactCreditCard_Full_ShouldReturnRedactedCreditCard_String(string input, string expected)
         {
             // Arrange
@@ -219,7 +219,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactCreditCard_Full_ShouldReturnRedactedCreditCard_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -234,7 +234,7 @@
 
 
         [TestMethod]
-        [DynamicData(nameof(ShowLastFour_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowLastFour_TestData))]
         public void RedactCreditCard_ShowLastFour_ShouldReturnRedactedCreditCard_String(string input, string expected)
         {
             // Arrange
@@ -248,7 +248,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowLastFour_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowLastFour_TestData))]
         public void RedactCreditCard_ShowLastFour_ShouldReturnRedactedCreditCard_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -262,7 +262,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowFirstSixLastFour_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowFirstSixLastFour_TestData))]
         public void RedactCreditCard_ShowFirstSixLastFour_ShouldReturnRedactedCreditCard_String(string input, string expected)
         {
             // Arrange
@@ -276,7 +276,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowFirstSixLastFour_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowFirstSixLastFour_TestData))]
         public void RedactCreditCard_ShowFirstSixLastFour_ShouldReturnRedactedCreditCard_ReadOnlySpan(string input, string expected)
         {
             // Arrange

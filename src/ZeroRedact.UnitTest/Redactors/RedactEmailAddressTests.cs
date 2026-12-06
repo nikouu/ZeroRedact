@@ -405,7 +405,7 @@
 
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactEmailAddressAddress_All_ShouldReturnRedactedEmailAddress_String(string input, string expected)
         {
             // Arrange
@@ -419,7 +419,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactEmailAddressAddress_All_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -433,7 +433,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactEmailAddressAddress_Full_ShouldReturnRedactedEmailAddress_String(string input, string expected)
         {
             // Arrange
@@ -447,7 +447,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactEmailAddressAddress_Full_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -461,7 +461,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactEmailAddressAddress_FixedLength_ShouldReturnRedactedEmailAddress_String(string input, string expected)
         {
             // Arrange
@@ -475,7 +475,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactEmailAddressAddress_FixedLength_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -489,7 +489,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Username_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Username_TestData))]
         public void RedactEmailAddressAddress_Username_ShouldReturnRedactedEmailAddress_String(string input, string expected)
         {
             // Arrange
@@ -503,7 +503,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Username_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Username_TestData))]
         public void RedactEmailAddressAddress_Username_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -517,7 +517,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(HalfUsername_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(HalfUsername_TestData))]
         public void RedactEmailAddressAddress_HalfUsername_ShouldReturnRedactedEmailAddress_String(string input, string expected)
         {
             // Arrange
@@ -531,7 +531,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(HalfUsername_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(HalfUsername_TestData))]
         public void RedactEmailAddressAddress_HalfUsername_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -545,7 +545,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Middle_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Middle_TestData))]
         public void RedactEmailAddressAddress_Middle_ShouldReturnRedactedEmailAddress_String(string input, string expected)
         {
             // Arrange
@@ -559,7 +559,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Middle_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Middle_TestData))]
         public void RedactEmailAddressAddress_Middle_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -573,7 +573,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(MostUsername_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(MostUsername_TestData))]
         public void RedactEmailAddressAddress_MostUsername_ShouldReturnRedactedEmailAddress_String(string input, string expected)
         {
             // Arrange
@@ -587,7 +587,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(MostUsername_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(MostUsername_TestData))]
         public void RedactEmailAddressAddress_MostUsername_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -601,7 +601,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowFirstCharacters_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowFirstCharacters_TestData))]
         public void RedactEmailAddressAddress_ShowFirstCharacters_ShouldReturnRedactedEmailAddress_String(string input, string expected)
         {
             // Arrange
@@ -615,7 +615,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowFirstCharacters_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowFirstCharacters_TestData))]
         public void RedactEmailAddressAddress_ShowFirstCharacters_ShouldReturnRedactedEmailAddress_ReadOnlySpan(string input, string expected)
         {
             // Arrange

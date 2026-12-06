@@ -82,7 +82,7 @@ namespace ZeroRedact.UnitTest.ServiceRegistration
             void Act() => services.AddZeroRedact();
 
             // Assert
-            Assert.ThrowsException<ArgumentNullException>(Act);
+            Assert.ThrowsExactly<ArgumentNullException>(Act);
         }
 
         [TestMethod]
@@ -96,7 +96,7 @@ namespace ZeroRedact.UnitTest.ServiceRegistration
             void Act() => services.AddZeroRedact(options);
 
             // Assert
-            Assert.ThrowsException<ArgumentNullException>(Act);
+            Assert.ThrowsExactly<ArgumentNullException>(Act);
         }
     }
 }

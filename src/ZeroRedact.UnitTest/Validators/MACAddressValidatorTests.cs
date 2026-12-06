@@ -37,7 +37,7 @@ namespace ZeroRedact.UnitTest.Validators
         }
 
         [TestMethod]
-        [DynamicData(nameof(ValidMACAddresses), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ValidMACAddresses))]
         public void IsValidForRedaction_ShouldReturnTrue_ForValidMACAddresses(string input)
         {
             bool result = MACAddressValidator.IsValidForRedaction(input.AsSpan());
@@ -45,7 +45,7 @@ namespace ZeroRedact.UnitTest.Validators
         }
 
         [TestMethod]
-        [DynamicData(nameof(InvalidMACAddresses), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(InvalidMACAddresses))]
         public void IsValidForRedaction_ShouldReturnFalse_ForInvalidMACAddresses(string input)
         {
             bool result = MACAddressValidator.IsValidForRedaction(input.AsSpan());

@@ -414,7 +414,7 @@
 
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactIpv4_All_ShouldReturnRedactedRedactIPv4_String(string input, string expected)
         {
             // Arrange
@@ -428,7 +428,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactIpv4_All_ShouldReturnRedactedRedactIPv4_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -442,7 +442,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactIpv4_FixedLength_ShouldReturnRedactedRedactIPv4_String(string input, string expected)
         {
             // Arrange
@@ -456,7 +456,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactIpv4_FixedLength_ShouldReturnRedactedRedactIPv4_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -470,7 +470,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactIpv4_Full_ShouldReturnRedactedRedactIPv4_String(string input, string expected)
         {
             // Arrange
@@ -484,7 +484,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactIpv4_Full_ShouldReturnRedactedRedactIPv4_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -498,7 +498,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowLastOctet_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowLastOctet_TestData))]
         public void RedactIpv4_ShowLastOctet_ShouldReturnRedactedRedactIPv4_String(string input, string expected)
         {
             // Arrange
@@ -512,7 +512,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowLastOctet_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowLastOctet_TestData))]
         public void RedactIpv4_ShowLastOctet_ShouldReturnRedactedRedactIPv4_ReadOnlySpan(string input, string expected)
         {
             // Arrange

@@ -225,7 +225,7 @@ namespace ZeroRedact.UnitTest.Redactors
 
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactDate_All_ShouldReturnRedactedDate(string? cultureName, int year, int month, int day, string expected)
         {
             // Arrange
@@ -242,7 +242,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactDate_FixedLength_ShouldReturnRedactedDate(string? cultureName, int year, int month, int day, string expected)
         {
             // Arrange
@@ -259,7 +259,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactDate_Full_ShouldReturnRedactedDate(string? cultureName, int year, int month, int day, string expected)
         {
             // Arrange
@@ -276,7 +276,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(Day_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Day_TestData))]
         public void RedactDate_Day_ShouldReturnRedactedDate(string? cultureName, int year, int month, int day, string expected)
         {
             // Arrange
@@ -293,7 +293,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(Month_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Month_TestData))]
         public void RedactDate_Month_ShouldReturnRedactedDate(string? cultureName, int year, int month, int day, string expected)
         {
             // Arrange
@@ -311,7 +311,7 @@ namespace ZeroRedact.UnitTest.Redactors
 
 
         [TestMethod]
-        [DynamicData(nameof(Year_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Year_TestData))]
         public void RedactDate_Year_ShouldReturnRedactedDate(string? cultureName, int year, int month, int day, string expected)
         {
             // Arrange
@@ -328,7 +328,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(DayAndMonth_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(DayAndMonth_TestData))]
         public void RedactDate_DayAndMonth_ShouldReturnRedactedDate(string? cultureName, int year, int month, int day, string expected)
         {
             // Arrange
@@ -345,7 +345,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(MonthAndYear_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(MonthAndYear_TestData))]
         public void RedactDate_MonthAndYear_ShouldReturnRedactedDate(string? cultureName, int year, int month, int day, string expected)
         {
             // Arrange
@@ -362,7 +362,7 @@ namespace ZeroRedact.UnitTest.Redactors
         }
 
         [TestMethod]
-        [DynamicData(nameof(DayAndYear_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(DayAndYear_TestData))]
         public void RedactDate_DayAndYear_ShouldReturnRedactedDate(string? cultureName, int year, int month, int day, string expected)
         {
             // Arrange

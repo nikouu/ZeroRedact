@@ -21,7 +21,7 @@ namespace ZeroRedact.UnitTest.Validators
         }
 
         [TestMethod]
-        [DynamicData(nameof(ValidCreditCardNumbers), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ValidCreditCardNumbers))]
         public void IsValidForRedaction_ShouldReturnTrue_ForValidCreditCardNumbers(string input)
         {
             bool result = CreditCardValidator.IsValidForRedaction(input.AsSpan());
@@ -29,7 +29,7 @@ namespace ZeroRedact.UnitTest.Validators
         }
 
         [TestMethod]
-        [DynamicData(nameof(InvalidCreditCardNumbers), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(InvalidCreditCardNumbers))]
         public void IsValidForRedaction_ShouldReturnFalse_ForInvalidCreditCardNumbers(string input)
         {
             bool result = CreditCardValidator.IsValidForRedaction(input.AsSpan());

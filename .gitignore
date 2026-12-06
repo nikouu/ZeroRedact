@@ -399,3 +399,6 @@ FodyWeavers.xsd
 
 # Docfx
 docfx/_site/
+
+# Public API snapshot test output
+*.received.txt

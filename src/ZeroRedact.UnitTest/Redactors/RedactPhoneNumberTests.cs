@@ -216,7 +216,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactPhoneNumber_All_ShouldReturnRedactedPhoneNumber_String(string input, string expected)
         {
             // Arrange
@@ -230,7 +230,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactPhoneNumber_All_ShouldReturnRedactedPhoneNumber_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -244,7 +244,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactPhoneNumber_FixedLength_ShouldReturnRedactedPhoneNumber_String(string input, string expected)
         {
             // Arrange
@@ -258,7 +258,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactPhoneNumber_FixedLength_ShouldReturnRedactedPhoneNumber_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -272,7 +272,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactPhoneNumber_Full_ShouldReturnRedactedPhoneNumber_String(string input, string expected)
         {
             // Arrange
@@ -286,7 +286,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactPhoneNumber_Full_ShouldReturnRedactedPhoneNumber_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -300,7 +300,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowLastFour_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowLastFour_TestData))]
         public void RedactPhoneNumber_ShowLastFour_ShouldReturnRedactedPhoneNumber_String(string input, string expected)
         {
             // Arrange
@@ -314,7 +314,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowLastFour_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowLastFour_TestData))]
         public void RedactPhoneNumber_ShowLastFour_ShouldReturnRedactedPhoneNumber_ReadOnlySpan(string input, string expected)
         {
             // Arrange

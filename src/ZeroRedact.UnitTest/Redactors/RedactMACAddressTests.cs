@@ -83,7 +83,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactMac_All_ShouldReturnRedactedMacAddress_String(string input, string expected)
         {
             // Arrange
@@ -97,7 +97,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(All_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(All_TestData))]
         public void RedactMac_All_ShouldReturnRedactedMacAddress_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -111,7 +111,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactMac_FixedLength_ShouldReturnRedactedMacAddress_String(string input, string expected)
         {
             // Arrange
@@ -125,7 +125,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(FixedLength_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(FixedLength_TestData))]
         public void RedactMac_FixedLength_ShouldReturnRedactedMacAddress_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -139,7 +139,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactMac_Full_ShouldReturnRedactedMacAddress_String(string input, string expected)
         {
             // Arrange
@@ -153,7 +153,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(Full_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(Full_TestData))]
         public void RedactMac_Full_ShouldReturnRedactedMacAddress_ReadOnlySpan(string input, string expected)
         {
             // Arrange
@@ -167,7 +167,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowLastByte_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowLastByte_TestData))]
         public void RedactMac_ShowLastByte_ShouldReturnRedactedMacAddress_String(string input, string expected)
         {
             // Arrange
@@ -181,7 +181,7 @@
         }
 
         [TestMethod]
-        [DynamicData(nameof(ShowLastByte_TestData), DynamicDataSourceType.Method)]
+        [DynamicData(nameof(ShowLastByte_TestData))]
         public void RedactMac_ShowLastByte_ShouldReturnRedactedMacAddress_ReadOnlySpan(string input, string expected)
         {
             // Arrange
