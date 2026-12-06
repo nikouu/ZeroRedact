@@ -109,7 +109,7 @@ Keeps project light, easier to maintain, easier to get approved by having Micros
 
 ## Unicode
 
-Unicode is currently not supported. While single width unicode may work such as "かわいい猫" (Japanese for "cute cat")
+Full Unicode is currently not supported. However, single width Unicode within the BMP (Basic Multilingual Plane) will work; such as "かわいい猫" (Japanese for "cute cat")
 ```csharp
 var redactor = new Redactor();
 
@@ -117,7 +117,7 @@ var redactor = new Redactor();
 var result = redactor.RedactString("かわいい猫");
 ```
 
-However, when using multiple code points for a single character, such as the three code point character "葛󠄀" ("Kuzdu" or Chinese arrowroot), we get an unexpected result:
+Limitations begin when using multiple code points for a single character, such as the three code point character "葛󠄀" ("Kuzdu" or Chinese arrowroot), we get an unexpected result:
 ```csharp
 var redactor = new Redactor();
 
