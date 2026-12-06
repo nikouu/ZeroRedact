@@ -5,20 +5,20 @@ namespace ZeroRedact.UnitTest.Validators
     [TestClass]
     public class CreditCardValidatorTests
     {
-        public static IEnumerable<object[]> ValidCreditCardNumbers()
-        {
-            yield return new object[] { "4111 1111 1111 1111" };
-            yield return new object[] { "4111-1111-1111-1111" };
-            yield return new object[] { "4111 1111 1111 111" };
-            yield return new object[] { "4111 1111 1111 11" };
-        }
+        public static string[] ValidCreditCardNumbers =>
+        [
+            "4111 1111 1111 1111",
+            "4111-1111-1111-1111",
+            "4111 1111 1111 111",
+            "4111 1111 1111 11",
+        ];
 
-        public static IEnumerable<object[]> InvalidCreditCardNumbers()
-        {
-            yield return new object[] { "4111" };
-            yield return new object[] { "4111 1111 1111 111X" };
-            yield return new object[] { "4111_1111_1111_1111" };
-        }
+        public static string[] InvalidCreditCardNumbers =>
+        [
+            "4111",
+            "4111 1111 1111 111X",
+            "4111_1111_1111_1111",
+        ];
 
         [TestMethod]
         [DynamicData(nameof(ValidCreditCardNumbers))]
