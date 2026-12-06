@@ -1,7 +1,4 @@
-﻿#pragma warning disable CS8600 // Converting null literal or possible null value to non-nullable type.
-#pragma warning disable CS8602 // Dereference of a possibly null reference.
-#pragma warning disable CS8604 // Possible null reference argument.
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 
 namespace ZeroRedact.UnitTest.ServiceRegistration
 {
@@ -40,7 +37,7 @@ namespace ZeroRedact.UnitTest.ServiceRegistration
             Assert.AreEqual(ServiceLifetime.Singleton, serviceDescriptor.Lifetime);
 
             // ImplementationInstance because the instance is created at the time
-            Assert.AreEqual(typeof(Redactor), serviceDescriptor.ImplementationInstance.GetType());
+            Assert.IsInstanceOfType<Redactor>(serviceDescriptor.ImplementationInstance);
         }
 
         [TestMethod]
@@ -76,7 +73,7 @@ namespace ZeroRedact.UnitTest.ServiceRegistration
         public void AddZeroRedact_WithNoOptions_WithNullService_ShouldThrowArgumentNullException()
         {
             // Arrange
-            IServiceCollection services = null;
+            IServiceCollection services = null!;
 
             // Act
             void Act() => services.AddZeroRedact();
@@ -89,7 +86,7 @@ namespace ZeroRedact.UnitTest.ServiceRegistration
         public void AddZeroRedact_WithOptions_WithNullService_ShouldThrowArgumentNullException()
         {
             // Arrange
-            IServiceCollection services = null;
+            IServiceCollection services = null!;
             var options = new RedactorOptions();
 
             // Act
