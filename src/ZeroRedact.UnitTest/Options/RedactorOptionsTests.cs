@@ -13,7 +13,8 @@ namespace ZeroRedact.UnitTest.Options
         private const char CallCharacter = 'C';
         private const int CallLength = 7;
 
-        private static readonly string[] LevelSettings = ["none", "character", "length", "both"];
+        private static readonly string[] TopSettings = ["none", "character", "length", "both"];
+        private static readonly string[] TypeSettings = [.. TopSettings, "fixed length", "fixed length, character", "fixed length, length", "fixed length, both"];
         private static readonly string[] CallSettings = ["no options", "empty options", "fixed length", "fixed length, character", "fixed length, length", "fixed length, both"];
 
         private static readonly IOptionsType[] Types =
@@ -140,9 +141,9 @@ namespace ZeroRedact.UnitTest.Options
         {
             foreach (var type in Types)
             {
-                foreach (var top in LevelSettings)
+                foreach (var top in TopSettings)
                 {
-                    foreach (var typeLevel in LevelSettings)
+                    foreach (var typeLevel in TypeSettings)
                     {
                         foreach (var call in CallSettings)
                         {
@@ -182,8 +183,9 @@ namespace ZeroRedact.UnitTest.Options
                 ?? LengthOf(top, TopLength)
                 ?? Constants.DefaultFixedLengthSize;
 
-            // Without a fixed-length mode in the call, the default mode of the type is used, and the length has no effect.
-            var expected = call.StartsWith("fixed length")
+            // Each call setting that sets a mode sets the fixed-length mode. Without a mode in the call, the mode of the type level is used,
+            // then the default mode of the type. The length has an effect only in the fixed-length mode.
+            var expected = IsFixedLength(call) || IsFixedLength(typeLevel)
                 ? new string(character, length)
                 : type.DefaultOutput.Replace(Constants.DefaultRedactionCharacter, character);
 
@@ -223,6 +225,9 @@ namespace ZeroRedact.UnitTest.Options
         // The length that a setting gives, or null when the setting does not set a length.
         private static int? LengthOf(string setting, int value)
             => setting is "length" or "both" or "fixed length, length" or "fixed length, both" ? value : null;
+
+        private static bool IsFixedLength(string setting)
+            => setting.StartsWith("fixed length");
 
         private interface IOptionsType
         {
@@ -284,7 +289,7 @@ namespace ZeroRedact.UnitTest.Options
             {
                 "no options" => calls(redactor, null),
                 "empty options" => calls(redactor, new TOptions()),
-                _ => calls(redactor, Set(withMode(new TOptions(), fixedLength), call, CallCharacter, CallLength)),
+                _ => calls(redactor, Set(new TOptions(), call, CallCharacter, CallLength)),
             };
 
             public Func<string>[] CallsWithLength(Redactor redactor, int length)
@@ -292,6 +297,11 @@ namespace ZeroRedact.UnitTest.Options
 
             private TOptions Set(TOptions options, string setting, char character, int length)
             {
+                if (IsFixedLength(setting))
+                {
+                    options = withMode(options, fixedLength);
+                }
+
                 if (CharacterOf(setting, character) is { } c)
                 {
                     options = withCharacter(options, c);

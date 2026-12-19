@@ -7,40 +7,28 @@ namespace ZeroRedact
     {
         /// <inheritdoc />
         public string RedactDate(DateTime date)
-           => RedactDateInternal(DateOnly.FromDateTime(date));
+           => RedactDateInternal(DateOnly.FromDateTime(date), _dateOptions);
 
         /// <inheritdoc />
         public string RedactDate(DateTime date, DateRedactorOptions redactorOptions)
-            => RedactDateInternal(DateOnly.FromDateTime(date), redactorOptions);
+            => RedactDateInternal(DateOnly.FromDateTime(date), redactorOptions.Resolve(_dateOptions));
 
         /// <inheritdoc />
         public string RedactDate(DateOnly date)
-            => RedactDateInternal(date);
+            => RedactDateInternal(date, _dateOptions);
 
         /// <inheritdoc />
         public string RedactDate(DateOnly date, DateRedactorOptions redactorOptions)
-            => RedactDateInternal(date, redactorOptions);
+            => RedactDateInternal(date, redactorOptions.Resolve(_dateOptions));
 
-        private string RedactDateInternal(DateOnly date)
-        {
-            var internalOptions = new InternalDateRedactorOptions(_baseRedactorOptions);
-            return RedactDateInternal(date, internalOptions);
-        }
-
-        private string RedactDateInternal(DateOnly date, in DateRedactorOptions options)
-        {
-            var internalOptions = new InternalDateRedactorOptions(_baseRedactorOptions, options);
-            return RedactDateInternal(date, internalOptions);
-        }
-
-        private string RedactDateInternal(DateOnly date, in InternalDateRedactorOptions options)
+        private string RedactDateInternal(DateOnly date, in ResolvedOptions<DateRedaction> options)
         {
             try
             {
                 return options.RedactorType switch
                 {
                     DateRedaction.All => CreateAllDateRedaction(date, options.RedactionCharacter),
-                    DateRedaction.FixedLength => CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize),
+                    DateRedaction.FixedLength => options.FixedLengthRedaction,
                     DateRedaction.Full => CreateFullDateRedaction(date, options.RedactionCharacter),
                     DateRedaction.Day => CreateDateRedaction(date, "d", options.RedactionCharacter),
                     DateRedaction.Month => CreateDateRedaction(date, "m", options.RedactionCharacter),
@@ -53,7 +41,7 @@ namespace ZeroRedact
             }
             catch
             {
-                return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                return options.FixedLengthRedaction;
             }
         }
 

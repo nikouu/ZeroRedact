@@ -10,41 +10,29 @@ namespace ZeroRedact
     {
         /// <inheritdoc />
         public string RedactEmailAddress(string emailAddress)
-            => RedactEmailAddressInternal(emailAddress);
+            => RedactEmailInternal(emailAddress, _emailAddressOptions);
 
         /// <inheritdoc />
         public string RedactEmailAddress(string emailAddress, EmailAddressRedactorOptions redactorOptions)
-            => RedactEmailAddressInternal(emailAddress, redactorOptions);
+            => RedactEmailInternal(emailAddress, redactorOptions.Resolve(_emailAddressOptions));
 
         /// <inheritdoc />
         public ReadOnlySpan<char> RedactEmailAddress(ReadOnlySpan<char> emailAddress)
-            => RedactEmailAddressInternal(emailAddress);
+            => RedactEmailInternal(emailAddress, _emailAddressOptions);
         /// <inheritdoc />
         /// 
         public ReadOnlySpan<char> RedactEmailAddress(ReadOnlySpan<char> emailAddress, EmailAddressRedactorOptions redactorOptions)
-            => RedactEmailAddressInternal(emailAddress, redactorOptions);
+            => RedactEmailInternal(emailAddress, redactorOptions.Resolve(_emailAddressOptions));
 
         /// <inheritdoc />
         public string RedactEmailAddress(MailAddress emailAddress)
-            => RedactEmailAddressInternal(emailAddress.Address);
+            => RedactEmailInternal(emailAddress.Address, _emailAddressOptions);
 
         /// <inheritdoc />
         public string RedactEmailAddress(MailAddress emailAddress, EmailAddressRedactorOptions redactorOptions)
-            => RedactEmailAddressInternal(emailAddress.Address, redactorOptions);
+            => RedactEmailInternal(emailAddress.Address, redactorOptions.Resolve(_emailAddressOptions));
 
-        private string RedactEmailAddressInternal(ReadOnlySpan<char> emailAddress)
-        {
-            var internalOptions = new InternalEmailAddressRedactorOptions(_baseRedactorOptions);
-            return RedactEmailInternal(emailAddress, internalOptions);
-        }
-
-        private string RedactEmailAddressInternal(ReadOnlySpan<char> emailAddress, in EmailAddressRedactorOptions options)
-        {
-            var internalOptions = new InternalEmailAddressRedactorOptions(_baseRedactorOptions, options);
-            return RedactEmailInternal(emailAddress, internalOptions);
-        }
-
-        private static string RedactEmailInternal(ReadOnlySpan<char> emailAddress, in InternalEmailAddressRedactorOptions options)
+        private static string RedactEmailInternal(ReadOnlySpan<char> emailAddress, in ResolvedOptions<EmailAddressRedaction> options)
         {
             try
             {
@@ -58,13 +46,13 @@ namespace ZeroRedact
 
                 if (!EmailAddressValidator.IsValidForRedaction(emailAddress))
                 {
-                    return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                    return options.FixedLengthRedaction;
                 }
 
                 return options.RedactorType switch
                 {
                     EmailAddressRedaction.All => CreateAllRedaction(options.RedactionCharacter, emailAddress.Length),
-                    EmailAddressRedaction.FixedLength => CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize),
+                    EmailAddressRedaction.FixedLength => options.FixedLengthRedaction,
                     EmailAddressRedaction.Full => CreateFullEmailRedaction(emailAddress, options.RedactionCharacter),
                     EmailAddressRedaction.Username => CreateUsernameRedaction(emailAddress, options.RedactionCharacter),
                     EmailAddressRedaction.FirstHalfUsername => CreateHalfUsernameRedaction(emailAddress, options.RedactionCharacter),
@@ -76,7 +64,7 @@ namespace ZeroRedact
             }
             catch
             {
-                return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                return options.FixedLengthRedaction;
             }
         }
 

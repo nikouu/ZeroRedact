@@ -1,5 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using ZeroRedact.Options.Internal;
 
 namespace ZeroRedact
 {
@@ -9,15 +10,20 @@ namespace ZeroRedact
     [SkipLocalsInit]
     public sealed partial class Redactor : IRedactor
     {
-        // Both constructors assign this. If it was defaulted here, it would be assigned twice
-        private readonly RedactorOptions _baseRedactorOptions;
+        private readonly ResolvedOptions<CreditCardRedaction> _creditCardOptions;
+        private readonly ResolvedOptions<DateRedaction> _dateOptions;
+        private readonly ResolvedOptions<EmailAddressRedaction> _emailAddressOptions;
+        private readonly ResolvedOptions<IPv4AddressRedaction> _ipv4AddressOptions;
+        private readonly ResolvedOptions<IPv6AddressRedaction> _ipv6AddressOptions;
+        private readonly ResolvedOptions<MACAddressRedaction> _macAddressOptions;
+        private readonly ResolvedOptions<PhoneNumberRedaction> _phoneNumberOptions;
+        private readonly ResolvedOptions<StringRedaction> _stringOptions;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Redactor"/> class.
         /// </summary>
-        public Redactor()
+        public Redactor() : this(Constants.DefaultRedactorOptions)
         {
-            _baseRedactorOptions = Constants.DefaultRedactorOptions;
         }
 
         /// <summary>
@@ -37,7 +43,14 @@ namespace ZeroRedact
             ArgumentOutOfRangeException.ThrowIfLessThan(options.PhoneNumberRedactorOptions.FixedLengthSize, 1);
             ArgumentOutOfRangeException.ThrowIfLessThan(options.StringRedactorOptions.FixedLengthSize, 1);
 
-            _baseRedactorOptions = options;
+            _creditCardOptions = options.CreditCardRedactorOptions.Resolve(options);
+            _dateOptions = options.DateRedactorOptions.Resolve(options);
+            _emailAddressOptions = options.EmailAddressRedactorOptions.Resolve(options);
+            _ipv4AddressOptions = options.IPv4AddressRedactorOptions.Resolve(options);
+            _ipv6AddressOptions = options.IPv6AddressRedactorOptions.Resolve(options);
+            _macAddressOptions = options.MACAddressRedactorOptions.Resolve(options);
+            _phoneNumberOptions = options.PhoneNumberRedactorOptions.Resolve(options);
+            _stringOptions = options.StringRedactorOptions.Resolve(options);
         }
 
         private static string CreateAllRedaction(char character, int length)
@@ -45,7 +58,7 @@ namespace ZeroRedact
             return new string(character, length);
         }
 
-        private static string CreateFixedLengthRedaction(char character, int length)
+        internal static string CreateFixedLengthRedaction(char character, int length)
         {
             if (character == Constants.DefaultRedactionCharacter && length == Constants.DefaultFixedLengthSize)
             {

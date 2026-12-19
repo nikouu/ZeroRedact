@@ -9,33 +9,21 @@ namespace ZeroRedact
     {
         /// <inheritdoc />
         public string RedactMACAddress(string macAddress)
-            => RedactMACAddressInternal(macAddress);
+            => RedactMACAddressInternal(macAddress, _macAddressOptions);
 
         /// <inheritdoc />
         public string RedactMACAddress(string macAddress, MACAddressRedactorOptions redactorOptions)
-            => RedactMACAddressInternal(macAddress, redactorOptions);
+            => RedactMACAddressInternal(macAddress, redactorOptions.Resolve(_macAddressOptions));
 
         /// <inheritdoc />
         public ReadOnlySpan<char> RedactMACAddress(ReadOnlySpan<char> macAddress)
-            => RedactMACAddressInternal(macAddress);
+            => RedactMACAddressInternal(macAddress, _macAddressOptions);
 
         /// <inheritdoc />
         public ReadOnlySpan<char> RedactMACAddress(ReadOnlySpan<char> macAddress, MACAddressRedactorOptions redactorOptions)
-            => RedactMACAddressInternal(macAddress, redactorOptions);
+            => RedactMACAddressInternal(macAddress, redactorOptions.Resolve(_macAddressOptions));
 
-        private string RedactMACAddressInternal(ReadOnlySpan<char> macAddress)
-        {
-            var internalOptions = new InternalMACAddressRedactorOptions(_baseRedactorOptions);
-            return RedactMACAddressInternal(macAddress, internalOptions);
-        }
-
-        private string RedactMACAddressInternal(ReadOnlySpan<char> macAddress, in MACAddressRedactorOptions options)
-        {
-            var internalOptions = new InternalMACAddressRedactorOptions(_baseRedactorOptions, options);
-            return RedactMACAddressInternal(macAddress, internalOptions);
-        }
-
-        private static string RedactMACAddressInternal(ReadOnlySpan<char> macAddress, in InternalMACAddressRedactorOptions options)
+        private static string RedactMACAddressInternal(ReadOnlySpan<char> macAddress, in ResolvedOptions<MACAddressRedaction> options)
         {
             try
             {
@@ -46,13 +34,13 @@ namespace ZeroRedact
 
                 if (!MACAddressValidator.IsValidForRedaction(macAddress))
                 {
-                    return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                    return options.FixedLengthRedaction;
                 }
 
                 return options.RedactorType switch
                 {
                     MACAddressRedaction.All => CreateFixedLengthRedaction(options.RedactionCharacter, macAddress.Length),
-                    MACAddressRedaction.FixedLength => CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize),
+                    MACAddressRedaction.FixedLength => options.FixedLengthRedaction,
                     MACAddressRedaction.Full => CreateFullRedactionWithSymbols(macAddress, options.RedactionCharacter),
                     MACAddressRedaction.ShowLastByte => CreateShowLastByteRedaction(macAddress, options.RedactionCharacter),
                     _ => throw new NotImplementedException()
@@ -60,7 +48,7 @@ namespace ZeroRedact
             }
             catch
             {
-                return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                return options.FixedLengthRedaction;
             }
         }
 

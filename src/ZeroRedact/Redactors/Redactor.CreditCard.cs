@@ -9,33 +9,21 @@ namespace ZeroRedact
     {
         /// <inheritdoc />
         public string RedactCreditCard(string creditCardNumber)
-            => RedactCreditCardInternal(creditCardNumber);
+            => RedactCreditCardInternal(creditCardNumber, _creditCardOptions);
 
         /// <inheritdoc />
         public string RedactCreditCard(string creditCardNumber, CreditCardRedactorOptions redactorOptions)
-            => RedactCreditCardInternal(creditCardNumber, redactorOptions);
+            => RedactCreditCardInternal(creditCardNumber, redactorOptions.Resolve(_creditCardOptions));
 
         /// <inheritdoc />
         public ReadOnlySpan<char> RedactCreditCard(ReadOnlySpan<char> creditCardNumber)
-            => RedactCreditCardInternal(creditCardNumber);
+            => RedactCreditCardInternal(creditCardNumber, _creditCardOptions);
 
         /// <inheritdoc />
         public ReadOnlySpan<char> RedactCreditCard(ReadOnlySpan<char> creditCardNumber, CreditCardRedactorOptions redactorOptions)
-        => RedactCreditCardInternal(creditCardNumber, redactorOptions);
+        => RedactCreditCardInternal(creditCardNumber, redactorOptions.Resolve(_creditCardOptions));
 
-        private string RedactCreditCardInternal(ReadOnlySpan<char> creditCardNumber)
-        {
-            var internalOptions = new InternalCreditCardRedactorOptions(_baseRedactorOptions);
-            return RedactCreditCardInternal(creditCardNumber, internalOptions);
-        }
-
-        private string RedactCreditCardInternal(ReadOnlySpan<char> creditCardNumber, in CreditCardRedactorOptions options)
-        {
-            var internalOptions = new InternalCreditCardRedactorOptions(_baseRedactorOptions, options);
-            return RedactCreditCardInternal(creditCardNumber, internalOptions);
-        }
-
-        internal static string RedactCreditCardInternal(ReadOnlySpan<char> creditCardNumber, in InternalCreditCardRedactorOptions options)
+        internal static string RedactCreditCardInternal(ReadOnlySpan<char> creditCardNumber, in ResolvedOptions<CreditCardRedaction> options)
         {
             try
             {
@@ -47,13 +35,13 @@ namespace ZeroRedact
 
                 if (!CreditCardValidator.IsValidForRedaction(creditCardNumber))
                 {
-                    return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                    return options.FixedLengthRedaction;
                 }
 
                 return options.RedactorType switch
                 {
                     CreditCardRedaction.All => CreateAllRedaction(options.RedactionCharacter, creditCardNumber.Length),
-                    CreditCardRedaction.FixedLength => CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize),
+                    CreditCardRedaction.FixedLength => options.FixedLengthRedaction,
                     CreditCardRedaction.Full => CreateFullRedactionWithSymbols(creditCardNumber, options.RedactionCharacter),
                     CreditCardRedaction.ShowLastFour => CreateShowLastFourDigitRedaction(creditCardNumber, options.RedactionCharacter),
                     CreditCardRedaction.ShowFirstSixLastFour => CreateShowLastSixLastFourRedaction(creditCardNumber, options.RedactionCharacter),
@@ -62,7 +50,7 @@ namespace ZeroRedact
             }
             catch
             {
-                return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                return options.FixedLengthRedaction;
             }
         }
 

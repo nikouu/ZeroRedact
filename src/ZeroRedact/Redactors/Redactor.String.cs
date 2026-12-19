@@ -8,33 +8,21 @@ namespace ZeroRedact
     {
         /// <inheritdoc />
         public string RedactString(string value)
-            => RedactStringInternal(value);
+            => RedactStringInternal(value, _stringOptions);
 
         /// <inheritdoc />
         public string RedactString(string value, StringRedactorOptions redactorOptions)
-            => RedactStringInternal(value, redactorOptions);
+            => RedactStringInternal(value, redactorOptions.Resolve(_stringOptions));
 
         /// <inheritdoc />
         public ReadOnlySpan<char> RedactString(ReadOnlySpan<char> value)
-            => RedactStringInternal(value);
+            => RedactStringInternal(value, _stringOptions);
 
         /// <inheritdoc />
         public ReadOnlySpan<char> RedactString(ReadOnlySpan<char> value, StringRedactorOptions redactorOptions)
-            => RedactStringInternal(value, redactorOptions);
+            => RedactStringInternal(value, redactorOptions.Resolve(_stringOptions));
 
-        private string RedactStringInternal(ReadOnlySpan<char> value)
-        {
-            var internalOptions = new InternalStringRedactorOptions(_baseRedactorOptions);
-            return RedactStringInternal(value, internalOptions);
-        }
-
-        private string RedactStringInternal(ReadOnlySpan<char> value, in StringRedactorOptions options)
-        {
-            var internalOptions = new InternalStringRedactorOptions(_baseRedactorOptions, options);
-            return RedactStringInternal(value, internalOptions);
-        }
-
-        private static string RedactStringInternal(ReadOnlySpan<char> value, in InternalStringRedactorOptions options)
+        private static string RedactStringInternal(ReadOnlySpan<char> value, in ResolvedOptions<StringRedaction> options)
         {
             try
             {
@@ -46,7 +34,7 @@ namespace ZeroRedact
                 return options.RedactorType switch
                 {
                     StringRedaction.All => CreateAllRedaction(options.RedactionCharacter, value.Length),
-                    StringRedaction.FixedLength => CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize),
+                    StringRedaction.FixedLength => options.FixedLengthRedaction,
                     StringRedaction.FirstHalf => CreateFirstHalfStringRedaction(value, options.RedactionCharacter),
                     StringRedaction.SecondHalf => CreateSecondHalfStringRedaction(value, options.RedactionCharacter),
                     StringRedaction.IgnoreSymbols => CreateFullRedactionWithSymbols(value, options.RedactionCharacter),
@@ -56,7 +44,7 @@ namespace ZeroRedact
             }
             catch
             {
-                return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                return options.FixedLengthRedaction;
             }
         }
 

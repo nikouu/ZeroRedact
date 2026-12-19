@@ -1,4 +1,6 @@
-﻿namespace ZeroRedact
+﻿using ZeroRedact.Options.Internal;
+
+namespace ZeroRedact
 {
     /// <summary>
     /// String redactor options.
@@ -18,8 +20,6 @@
             init => _redactionCharacter = value;
         }
 
-        internal bool HasRedactionCharacter => _redactionCharacter.HasValue;
-
         /// <summary>
         /// The fixed length size of the redaction.
         /// </summary>
@@ -28,8 +28,6 @@
             get => _fixedLengthSize ?? Constants.DefaultFixedLengthSize;
             init => _fixedLengthSize = value;
         }
-
-        internal bool HasFixedLengthSize => _fixedLengthSize.HasValue;
 
         /// <summary>
         /// The type of redactor to apply.
@@ -40,11 +38,15 @@
             init => _redactorType = value;
         }
 
-        internal bool HasRedactorType => _redactorType.HasValue;
-
         /// <summary>
         /// Constructs a new <see cref="StringRedactorOptions"/> instance.
         /// </summary>
         public StringRedactorOptions() { }
+
+        internal ResolvedOptions<StringRedaction> Resolve(in RedactorOptions redactorOptions)
+            => new(redactorOptions, _redactionCharacter, _fixedLengthSize, RedactorType);
+
+        internal ResolvedOptions<StringRedaction> Resolve(in ResolvedOptions<StringRedaction> resolvedOptions)
+            => new(resolvedOptions, _redactionCharacter, _fixedLengthSize, _redactorType);
     }
 }

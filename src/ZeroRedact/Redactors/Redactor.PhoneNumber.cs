@@ -7,33 +7,21 @@ namespace ZeroRedact
     {
         /// <inheritdoc />
         public string RedactPhoneNumber(string phoneNumber)
-           => RedactPhoneNumberInternal(phoneNumber);
+           => RedactPhoneNumberInternal(phoneNumber, _phoneNumberOptions);
 
         /// <inheritdoc />
         public string RedactPhoneNumber(string phoneNumber, PhoneNumberRedactorOptions redactorOptions)
-            => RedactPhoneNumberInternal(phoneNumber, redactorOptions);
+            => RedactPhoneNumberInternal(phoneNumber, redactorOptions.Resolve(_phoneNumberOptions));
 
         /// <inheritdoc />
         public ReadOnlySpan<char> RedactPhoneNumber(ReadOnlySpan<char> phoneNumber)
-            => RedactPhoneNumberInternal(phoneNumber);
+            => RedactPhoneNumberInternal(phoneNumber, _phoneNumberOptions);
 
         /// <inheritdoc />
         public ReadOnlySpan<char> RedactPhoneNumber(ReadOnlySpan<char> phoneNumber, PhoneNumberRedactorOptions redactorOptions)
-            => RedactPhoneNumberInternal(phoneNumber, redactorOptions);
+            => RedactPhoneNumberInternal(phoneNumber, redactorOptions.Resolve(_phoneNumberOptions));
 
-        private string RedactPhoneNumberInternal(ReadOnlySpan<char> phoneNumber)
-        {
-            var internalOptions = new InternalPhoneNumberRedactorOptions(_baseRedactorOptions);
-            return RedactPhoneNumberInternal(phoneNumber, internalOptions);
-        }
-
-        private string RedactPhoneNumberInternal(ReadOnlySpan<char> phoneNumber, in PhoneNumberRedactorOptions redactorOptions)
-        {
-            var internalOptions = new InternalPhoneNumberRedactorOptions(_baseRedactorOptions, redactorOptions);
-            return RedactPhoneNumberInternal(phoneNumber, internalOptions);
-        }
-
-        private static string RedactPhoneNumberInternal(ReadOnlySpan<char> phoneNumber, in InternalPhoneNumberRedactorOptions options)
+        private static string RedactPhoneNumberInternal(ReadOnlySpan<char> phoneNumber, in ResolvedOptions<PhoneNumberRedaction> options)
         {
             try
             {
@@ -44,13 +32,13 @@ namespace ZeroRedact
 
                 if (!PhoneNumberValidator.IsValidForRedaction(phoneNumber))
                 {
-                    return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                    return options.FixedLengthRedaction;
                 }
 
                 return options.RedactorType switch
                 {
                     PhoneNumberRedaction.All => CreateFixedLengthRedaction(options.RedactionCharacter, phoneNumber.Length),
-                    PhoneNumberRedaction.FixedLength => CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize),
+                    PhoneNumberRedaction.FixedLength => options.FixedLengthRedaction,
                     PhoneNumberRedaction.Full => CreateFullRedactionWithSymbols(phoneNumber, options.RedactionCharacter),
                     PhoneNumberRedaction.ShowLastFour => CreateShowLastFourDigitRedaction(phoneNumber, options.RedactionCharacter),
                     _ => throw new NotImplementedException()
@@ -59,7 +47,7 @@ namespace ZeroRedact
             }
             catch
             {
-                return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                return options.FixedLengthRedaction;
             }
         }
     }

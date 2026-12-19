@@ -9,33 +9,21 @@ namespace ZeroRedact
     {
         /// <inheritdoc />
         public string RedactIPv6Address(string ipAddress)
-            => RedactIPv6Internal(ipAddress);
+            => RedactIPv6Internal(ipAddress, _ipv6AddressOptions);
 
         /// <inheritdoc />
         public string RedactIPv6Address(string ipAddress, IPv6AddressRedactorOptions redactorOptions)
-            => RedactIPv6Internal(ipAddress, redactorOptions);
+            => RedactIPv6Internal(ipAddress, redactorOptions.Resolve(_ipv6AddressOptions));
 
         /// <inheritdoc />
         public ReadOnlySpan<char> RedactIPv6Address(ReadOnlySpan<char> ipAddress)
-            => RedactIPv6Internal(ipAddress);
+            => RedactIPv6Internal(ipAddress, _ipv6AddressOptions);
 
         /// <inheritdoc />
         public ReadOnlySpan<char> RedactIPv6Address(ReadOnlySpan<char> ipAddress, IPv6AddressRedactorOptions redactorOptions)
-            => RedactIPv6Internal(ipAddress, redactorOptions);
+            => RedactIPv6Internal(ipAddress, redactorOptions.Resolve(_ipv6AddressOptions));
 
-        private string RedactIPv6Internal(ReadOnlySpan<char> ipAddress)
-        {
-            var internalOptions = new InternalIPv6AddressRedactorOptions(_baseRedactorOptions);
-            return RedactIPv6Internal(ipAddress, internalOptions);
-        }
-
-        private string RedactIPv6Internal(ReadOnlySpan<char> ipAddress, in IPv6AddressRedactorOptions options)
-        {
-            var internalOptions = new InternalIPv6AddressRedactorOptions(_baseRedactorOptions, options);
-            return RedactIPv6Internal(ipAddress, internalOptions);
-        }
-
-        private static string RedactIPv6Internal(ReadOnlySpan<char> ipAddress, in InternalIPv6AddressRedactorOptions options)
+        private static string RedactIPv6Internal(ReadOnlySpan<char> ipAddress, in ResolvedOptions<IPv6AddressRedaction> options)
         {
             try
             {
@@ -46,13 +34,13 @@ namespace ZeroRedact
 
                 if (!IPv6Validator.IsValidForRedaction(ipAddress))
                 {
-                    return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                    return options.FixedLengthRedaction;
                 }
 
                 return options.RedactorType switch
                 {
                     IPv6AddressRedaction.All => CreateFixedLengthRedaction(options.RedactionCharacter, ipAddress.Length),
-                    IPv6AddressRedaction.FixedLength => CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize),
+                    IPv6AddressRedaction.FixedLength => options.FixedLengthRedaction,
                     IPv6AddressRedaction.Full => CreateFullRedactionWithSymbols(ipAddress, options.RedactionCharacter),
                     IPv6AddressRedaction.ShowLastQuartet => CreateShowLastQuartetRedaction(ipAddress, options.RedactionCharacter),
                     _ => throw new NotImplementedException()
@@ -60,7 +48,7 @@ namespace ZeroRedact
             }
             catch
             {
-                return CreateFixedLengthRedaction(options.RedactionCharacter, options.FixedLengthSize);
+                return options.FixedLengthRedaction;
             }
         }
 

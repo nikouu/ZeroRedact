@@ -1,4 +1,6 @@
-﻿namespace ZeroRedact
+﻿using ZeroRedact.Options.Internal;
+
+namespace ZeroRedact
 {
     /// <summary>
     /// IPV4 address redactor options.
@@ -18,8 +20,6 @@
             init => _redactionCharacter = value;
         }
 
-        internal bool HasRedactionCharacter => _redactionCharacter.HasValue;
-
         /// <summary>
         /// The fixed length size of the redaction.
         /// </summary>
@@ -28,8 +28,6 @@
             get => _fixedLengthSize ?? Constants.DefaultFixedLengthSize;
             init => _fixedLengthSize = value;
         }
-
-        internal bool HasFixedLengthSize => _fixedLengthSize.HasValue;
 
         /// <summary>
         /// The type of redactor to apply.
@@ -40,11 +38,15 @@
             init => _redactorType = value;
         }
 
-        internal bool HasRedactorType => _redactorType.HasValue;
-
         /// <summary>
         /// Constructs a new <see cref="IPv4AddressRedactorOptions"/> instance.
         /// </summary>
         public IPv4AddressRedactorOptions() { }
+
+        internal ResolvedOptions<IPv4AddressRedaction> Resolve(in RedactorOptions redactorOptions)
+            => new(redactorOptions, _redactionCharacter, _fixedLengthSize, RedactorType);
+
+        internal ResolvedOptions<IPv4AddressRedaction> Resolve(in ResolvedOptions<IPv4AddressRedaction> resolvedOptions)
+            => new(resolvedOptions, _redactionCharacter, _fixedLengthSize, _redactorType);
     }
 }
