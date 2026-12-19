@@ -1,6 +1,4 @@
-﻿using System.Net.Mail;
-
-namespace ZeroRedact
+﻿namespace ZeroRedact
 {
     /// <summary>
     /// Implements redaction capabilities.
@@ -59,19 +57,6 @@ namespace ZeroRedact
         /// <param name="emailAddress">The email address to redact.</param>
         /// <param name="redactorOptions">The options to control redaction behavior.</param>
         ReadOnlySpan<char> RedactEmailAddress(ReadOnlySpan<char> emailAddress, EmailAddressRedactorOptions redactorOptions);
-
-        /// <summary>
-        /// Redacts the provided email address.
-        /// </summary>
-        /// <param name="emailAddress">The email address to redact.</param>
-        string RedactEmailAddress(MailAddress emailAddress);
-
-        /// <summary>
-        /// Redacts the provided email address.
-        /// </summary>
-        /// <param name="emailAddress">The email address to redact.</param>
-        /// <param name="redactorOptions">The options to control redaction behavior.</param>
-        string RedactEmailAddress(MailAddress emailAddress, EmailAddressRedactorOptions redactorOptions);
 
         /// <summary>
         /// Redacts the provided date.

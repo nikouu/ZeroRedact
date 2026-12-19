@@ -1,4 +1,4 @@
-﻿[assembly: System.Reflection.AssemblyMetadata("RepositoryUrl", "https://github.com/nikouu/ZeroRedact")]
+[assembly: System.Reflection.AssemblyMetadata("RepositoryUrl", "https://github.com/nikouu/ZeroRedact")]
 namespace ZeroRedact
 {
     public enum CreditCardRedaction
@@ -91,10 +91,8 @@ namespace ZeroRedact
         string RedactDate(System.DateTime date);
         string RedactDate(System.DateOnly date, ZeroRedact.DateRedactorOptions redactorOptions);
         string RedactDate(System.DateTime date, ZeroRedact.DateRedactorOptions redactorOptions);
-        string RedactEmailAddress(System.Net.Mail.MailAddress emailAddress);
         System.ReadOnlySpan<char> RedactEmailAddress(System.ReadOnlySpan<char> emailAddress);
         string RedactEmailAddress(string emailAddress);
-        string RedactEmailAddress(System.Net.Mail.MailAddress emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions);
         System.ReadOnlySpan<char> RedactEmailAddress(System.ReadOnlySpan<char> emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions);
         string RedactEmailAddress(string emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions);
         System.ReadOnlySpan<char> RedactIPv4Address(System.ReadOnlySpan<char> ipAddress);
@@ -159,10 +157,8 @@ namespace ZeroRedact
         public string RedactDate(System.DateTime date) { }
         public string RedactDate(System.DateOnly date, ZeroRedact.DateRedactorOptions redactorOptions) { }
         public string RedactDate(System.DateTime date, ZeroRedact.DateRedactorOptions redactorOptions) { }
-        public string RedactEmailAddress(System.Net.Mail.MailAddress emailAddress) { }
         public System.ReadOnlySpan<char> RedactEmailAddress(System.ReadOnlySpan<char> emailAddress) { }
         public string RedactEmailAddress(string emailAddress) { }
-        public string RedactEmailAddress(System.Net.Mail.MailAddress emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions) { }
         public System.ReadOnlySpan<char> RedactEmailAddress(System.ReadOnlySpan<char> emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions) { }
         public string RedactEmailAddress(string emailAddress, ZeroRedact.EmailAddressRedactorOptions redactorOptions) { }
         public System.ReadOnlySpan<char> RedactIPv4Address(System.ReadOnlySpan<char> ipAddress) { }

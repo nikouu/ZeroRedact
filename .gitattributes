@@ -1,0 +1,2 @@
+# The public API test writes the received file with LF. The verified file stays LF too, so the two files compare line by line.
+*.verified.txt text eol=lf

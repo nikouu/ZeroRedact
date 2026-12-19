@@ -1,5 +1,4 @@
-﻿using System.Net.Mail;
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using ZeroRedact.Options.Internal;
 using ZeroRedact.Validators;
@@ -24,21 +23,10 @@ namespace ZeroRedact
         public ReadOnlySpan<char> RedactEmailAddress(ReadOnlySpan<char> emailAddress, EmailAddressRedactorOptions redactorOptions)
             => RedactEmailInternal(emailAddress, redactorOptions.Resolve(_emailAddressOptions));
 
-        /// <inheritdoc />
-        public string RedactEmailAddress(MailAddress emailAddress)
-            => RedactEmailInternal(emailAddress.Address, _emailAddressOptions);
-
-        /// <inheritdoc />
-        public string RedactEmailAddress(MailAddress emailAddress, EmailAddressRedactorOptions redactorOptions)
-            => RedactEmailInternal(emailAddress.Address, redactorOptions.Resolve(_emailAddressOptions));
-
         private static string RedactEmailInternal(ReadOnlySpan<char> emailAddress, in ResolvedOptions<EmailAddressRedaction> options)
         {
             try
             {
-                // Previously there was a SkipValidation flag when MailAddress parsing was used.
-                // However due to a breaking change in .NET 10 this meant there was a diffence in behaviour
-                // between versions. To stay consistent the validation is used for all versions now.
                 if (emailAddress.IsEmpty)
                 {
                     return string.Empty;
